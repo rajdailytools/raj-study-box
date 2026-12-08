@@ -1,0 +1,8 @@
+{
+  "name": "RajStudyBox",
+  "description": "Free online study planners, educational calculators, quiz tools, flashcards, and learning utilities from the RajToolBox Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

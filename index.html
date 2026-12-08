@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajStudyBox – Free Online Study Tools, Planners &amp; Calculators</title>
+    <meta
+      name="description"
+      content="Plan your studies, track exam preparation, calculate grades and CGPA, create quizzes, and organize notes with 18 free online educational tools from RajStudyBox."
+    />
+    <meta name="author" content="Raj Singh Sengar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F766E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://rajstudybox.online/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajStudyBox" />
+    <meta property="og:title" content="RajStudyBox – Free Online Study Tools, Planners &amp; Calculators" />
+    <meta
+      property="og:description"
+      content="Plan your studies, track exam preparation, calculate grades and CGPA, create quizzes, and organize notes with 18 free online educational tools from RajStudyBox."
+    />
+    <meta property="og:url" content="https://rajstudybox.online/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajStudyBox – Free Online Study Tools, Planners &amp; Calculators" />
+    <meta
+      name="twitter:description"
+      content="Plan your studies, track exam preparation, calculate grades and CGPA, create quizzes, and organize notes with 18 free online educational tools from RajStudyBox."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rajstudybox_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Organization & WebSite Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://rajstudybox.online/#organization",
+            "name": "RajStudyBox",
+            "url": "https://rajstudybox.online",
+            "logo": "https://rajstudybox.online/favicon.svg",
+            "founder": {
+              "@type": "Person",
+              "name": "Raj Singh Sengar"
+            },
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "RajToolBox Network"
+            },
+            "description": "RajStudyBox is an educational tools platform and part of RajToolBox Network providing free online study planners, calculators, quiz makers, and learning utilities."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rajstudybox.online/#website",
+            "url": "https://rajstudybox.online",
+            "name": "RajStudyBox",
+            "publisher": {
+              "@id": "https://rajstudybox.online/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://rajstudybox.online/tools?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F0FDFA] text-[#102A27] dark:bg-[#071C1A] dark:text-[#ECFDF5] antialiased selection:bg-[#14B8A6]/25 selection:text-[#064E3B] dark:selection:text-[#A3E635]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
