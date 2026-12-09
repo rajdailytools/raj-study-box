@@ -11,6 +11,7 @@ interface SEOOptions {
   title: string;
   description: string;
   path: string;
+  noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   toolName?: string;
   faqs?: { question: string; answer: string }[];
@@ -30,6 +31,7 @@ export function useSEO({
   title,
   description,
   path,
+  noindex = false,
   breadcrumbs,
   toolName,
   faqs,
@@ -40,6 +42,7 @@ export function useSEO({
 
     document.title = title;
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
@@ -47,12 +50,18 @@ export function useSEO({
     upsertMeta('name', 'twitter:description', description);
 
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    if (noindex) {
+      if (canonicalLink) {
+        canonicalLink.remove();
+      }
+    } else {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalUrl);
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
 
     const graph: Record<string, unknown>[] = [];
 

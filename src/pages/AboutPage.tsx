@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Layers, GraduationCap, ArrowRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 
 export function AboutPage() {
   useSEO({
@@ -91,6 +92,9 @@ export function AboutPage() {
           </div>
         </div>
       </div>
+
+      {/* Adsterra 320x50 Banner – between Mission/Platform Overview and Three Pillars */}
+      <AdsterraBanner320x50 className="mb-12" />
 
       {/* Three Pillars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

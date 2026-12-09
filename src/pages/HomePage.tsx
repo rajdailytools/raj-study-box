@@ -22,6 +22,8 @@ import { ToolCard } from '../components/ToolCard';
 import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useSEO } from '../hooks/useSEO';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 
 const HERO_IMAGE_PATH = '/src/assets/images/hero_study_workspace_1796706178736.jpg';
 
@@ -439,6 +441,11 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Adsterra 320x50 Banner – between How It Works and More Utilities / FAQs */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <AdsterraBanner320x50 />
+      </div>
+
       {/* More Helpful Tools + FAQs */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -481,6 +488,8 @@ export function HomePage() {
               <span>Open complete tool directory</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+            {/* Adsterra 300x250 Banner – desktop left sidebar column, mobile inline flow */}
+            <AdsterraBanner300x250 className="pt-2" />
           </div>
 
           {/* FAQs */}

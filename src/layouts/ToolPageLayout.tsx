@@ -8,6 +8,8 @@ import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useSEO } from '../hooks/useSEO';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 
 interface ToolPageLayoutProps {
   tool: StudyToolMeta;
@@ -177,6 +179,9 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
               ))}
             </ul>
           </section>
+
+          {/* Adsterra 300x250 Banner – desktop right sidebar, mobile content flow */}
+          <AdsterraBanner300x250 key={`banner-300x250-${tool.slug}`} />
         </div>
       </div>
 
@@ -192,6 +197,9 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
         </div>
         <FaqAccordion items={tool.faqs} />
       </section>
+
+      {/* Adsterra 320x50 Banner – between FAQ and Related Study Tools */}
+      <AdsterraBanner320x50 key={`banner-320x50-${tool.slug}`} className="mb-14" />
 
       {/* 10. Related Tools */}
       {relatedTools.length > 0 && (

@@ -12,6 +12,7 @@ export function NotFoundPage() {
     description:
       'The page you are looking for could not be found on RajStudyBox. Browse all 18 free online study tools or return to the homepage.',
     path: '/404',
+    noindex: true,
   });
 
   const handleSearch = (e: React.FormEvent) => {
