@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { MonetagScripts } from '../components/ads/MonetagScripts';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const { pathname, search } = useLocation();
@@ -12,6 +13,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F0FDFA] text-[#102A27] dark:bg-[#071C1A] dark:text-[#ECFDF5]">
+      <MonetagScripts />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
