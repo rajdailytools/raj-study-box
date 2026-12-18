@@ -159,13 +159,13 @@ export function StudyHoursCalculator() {
       {/* Session Calculator Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs"
+        className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <h2 className="text-lg font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white">
             Log Study Session &amp; Subtract Breaks
           </h2>
-          <span className="text-sm font-mono font-semibold text-[#0F766E] dark:text-[#A3E635] tabular-nums">
+          <span className="text-sm font-mono font-semibold text-[#4F46E5] dark:text-[#EAB308] tabular-nums">
             Live Net Preview: {formatMinutesToHours(previewNet)}
           </span>
         </div>
@@ -174,7 +174,7 @@ export function StudyHoursCalculator() {
           <div>
             <label
               htmlFor="sh-day"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Day of Week
             </label>
@@ -182,7 +182,7 @@ export function StudyHoursCalculator() {
               id="sh-day"
               value={day}
               onChange={(e) => setDay(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             >
               {DAYS.map((d) => (
                 <option key={d} value={d}>
@@ -195,7 +195,7 @@ export function StudyHoursCalculator() {
           <div>
             <label
               htmlFor="sh-subject"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Subject / Focus
             </label>
@@ -205,14 +205,14 @@ export function StudyHoursCalculator() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Organic Chemistry"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="sh-start"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Start Time
             </label>
@@ -221,14 +221,14 @@ export function StudyHoursCalculator() {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="sh-end"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               End Time
             </label>
@@ -237,14 +237,14 @@ export function StudyHoursCalculator() {
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="sh-breaks"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Breaks (Minutes)
             </label>
@@ -255,7 +255,7 @@ export function StudyHoursCalculator() {
               max={600}
               value={breakMinutes}
               onChange={(e) => setBreakMinutes(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
         </div>
@@ -269,7 +269,7 @@ export function StudyHoursCalculator() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add to Study Log</span>
@@ -280,7 +280,7 @@ export function StudyHoursCalculator() {
               type="button"
               onClick={handleExport}
               disabled={logs.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -300,36 +300,36 @@ export function StudyHoursCalculator() {
 
       {/* Results Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-5">
-          <p className="text-xs font-medium text-teal-100/80">Weekly Net Study Time</p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#A3E635] mt-1">
+        <div className="rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-5">
+          <p className="text-xs font-medium text-indigo-100/80">Weekly Net Study Time</p>
+          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#EAB308] mt-1">
             {formatMinutesToHours(totalWeeklyNet)}
           </p>
-          <p className="text-xs text-teal-100/75 mt-1 tabular-nums">
+          <p className="text-xs text-indigo-100/75 mt-1 tabular-nums">
             {(totalWeeklyNet / 60).toFixed(2)} focused hours
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5">
-          <p className="text-xs font-medium text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5">
+          <p className="text-xs font-medium text-[#64748B] dark:text-indigo-200/70">
             Average per Active Day
           </p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#102A27] dark:text-white mt-1">
+          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#1E1B4B] dark:text-white mt-1">
             {formatMinutesToHours(avgActiveDay)}
           </p>
-          <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1 tabular-nums">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1 tabular-nums">
             Across {activeDays} active {activeDays === 1 ? 'day' : 'days'}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5">
-          <p className="text-xs font-medium text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5">
+          <p className="text-xs font-medium text-[#64748B] dark:text-indigo-200/70">
             Total Breaks Deducted
           </p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#0F766E] dark:text-[#14B8A6] mt-1">
+          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#4F46E5] dark:text-[#06B6D4] mt-1">
             {formatMinutesToHours(totalWeeklyBreaks)}
           </p>
-          <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1 tabular-nums">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1 tabular-nums">
             From {logs.length} logged {logs.length === 1 ? 'session' : 'sessions'}
           </p>
         </div>
@@ -337,8 +337,8 @@ export function StudyHoursCalculator() {
 
       {/* Daily Breakdown + Logged Sessions */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <h3 className="text-base font-bold text-[#102A27] dark:text-white mb-4">
+        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white mb-4">
             Daily Net Totals
           </h3>
           <div className="space-y-3">
@@ -348,14 +348,14 @@ export function StudyHoursCalculator() {
               return (
                 <div key={item.day} className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[#102A27] dark:text-teal-100">{item.day}</span>
-                    <span className="font-mono tabular-nums text-[#0F766E] dark:text-[#14B8A6]">
+                    <span className="text-[#1E1B4B] dark:text-indigo-100">{item.day}</span>
+                    <span className="font-mono tabular-nums text-[#4F46E5] dark:text-[#06B6D4]">
                       {item.minutes > 0 ? formatMinutesToHours(item.minutes) : '0m'}
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-[#F0FDFA] dark:bg-[#071C1A] overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#F5F7FF] dark:bg-[#0B1020] overflow-hidden">
                     <div
-                      className="h-full bg-[#0F766E] dark:bg-[#14B8A6] transition-all duration-300"
+                      className="h-full bg-[#4F46E5] dark:bg-[#06B6D4] transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -365,16 +365,16 @@ export function StudyHoursCalculator() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <h3 className="text-base font-bold text-[#102A27] dark:text-white mb-4">
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white mb-4">
             Logged Study Sessions
           </h3>
           {logs.length === 0 ? (
-            <div className="py-10 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-              <p className="text-sm font-semibold text-[#102A27] dark:text-white">
+            <div className="py-10 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+              <p className="text-sm font-semibold text-[#1E1B4B] dark:text-white">
                 No study sessions logged yet
               </p>
-              <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
+              <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
                 Enter your start time, end time, and breaks above to compute net study hours.
               </p>
             </div>
@@ -382,7 +382,7 @@ export function StudyHoursCalculator() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-teal-900/10 dark:border-teal-200/10 text-xs text-[#64748B] dark:text-teal-200/70">
+                  <tr className="border-b border-[#DCE3F2] dark:border-indigo-300/15 text-xs text-[#64748B] dark:text-indigo-200/70">
                     <th className="pb-2.5 pr-3 font-semibold">Day</th>
                     <th className="pb-2.5 pr-3 font-semibold">Subject</th>
                     <th className="pb-2.5 pr-3 font-semibold">Time</th>
@@ -391,22 +391,22 @@ export function StudyHoursCalculator() {
                     <th className="pb-2.5 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-teal-900/8 dark:divide-teal-200/10">
+                <tbody className="divide-y divide-[#DCE3F2] dark:divide-indigo-300/15">
                   {logs.map((entry) => (
                     <tr key={entry.id}>
-                      <td className="py-3 pr-3 font-medium text-[#102A27] dark:text-white whitespace-nowrap">
+                      <td className="py-3 pr-3 font-medium text-[#1E1B4B] dark:text-white whitespace-nowrap">
                         {entry.day.slice(0, 3)}
                       </td>
-                      <td className="py-3 pr-3 text-[#102A27] dark:text-teal-100">
+                      <td className="py-3 pr-3 text-[#1E1B4B] dark:text-indigo-100">
                         {entry.subject}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-xs tabular-nums text-[#64748B] dark:text-teal-200/75 whitespace-nowrap">
+                      <td className="py-3 pr-3 font-mono text-xs tabular-nums text-[#64748B] dark:text-indigo-200/75 whitespace-nowrap">
                         {entry.startTime}–{entry.endTime}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-xs tabular-nums text-[#64748B] dark:text-teal-200/75">
+                      <td className="py-3 pr-3 font-mono text-xs tabular-nums text-[#64748B] dark:text-indigo-200/75">
                         {entry.breakMinutes}m
                       </td>
-                      <td className="py-3 pr-3 font-mono text-xs font-bold tabular-nums text-[#0F766E] dark:text-[#A3E635] whitespace-nowrap">
+                      <td className="py-3 pr-3 font-mono text-xs font-bold tabular-nums text-[#4F46E5] dark:text-[#EAB308] whitespace-nowrap">
                         {formatMinutesToHours(entry.netMinutes)}
                       </td>
                       <td className="py-3 text-right">

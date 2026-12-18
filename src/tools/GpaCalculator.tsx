@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import { Plus, Trash2, Copy, Check, RotateCcw } from 'lucide-react';
 import { copyToClipboard, generateId } from '../utils/exportHelpers';
+import { COUNTRIES, type CountrySlug } from '../data/countries';
+import { COUNTRY_SCALE_PRESETS } from '../utils/academicScales';
 
 interface CourseRow {
   id: string;
@@ -8,30 +10,6 @@ interface CourseRow {
   credits: string;
   gradePoint: string;
 }
-
-type GpaScale = 4 | 10;
-
-const PRESETS_4: { label: string; points: number }[] = [
-  { label: 'A / A+ (4.0)', points: 4.0 },
-  { label: 'A- (3.7)', points: 3.7 },
-  { label: 'B+ (3.3)', points: 3.3 },
-  { label: 'B (3.0)', points: 3.0 },
-  { label: 'B- (2.7)', points: 2.7 },
-  { label: 'C+ (2.3)', points: 2.3 },
-  { label: 'C (2.0)', points: 2.0 },
-  { label: 'D (1.0)', points: 1.0 },
-  { label: 'F (0.0)', points: 0.0 },
-];
-
-const PRESETS_10: { label: string; points: number }[] = [
-  { label: 'O / A+ (10)', points: 10 },
-  { label: 'A (9)', points: 9 },
-  { label: 'B+ (8)', points: 8 },
-  { label: 'B (7)', points: 7 },
-  { label: 'C (6)', points: 6 },
-  { label: 'P (5)', points: 5 },
-  { label: 'F (0)', points: 0 },
-];
 
 const INITIAL_COURSES: CourseRow[] = [
   { id: 'c1', name: 'Calculus II', credits: '4', gradePoint: '3.7' },
@@ -41,20 +19,52 @@ const INITIAL_COURSES: CourseRow[] = [
 ];
 
 export function GpaCalculator() {
-  const [scale, setScale] = useState<GpaScale>(4);
+  const [countryPreset, setCountryPreset] = useState<CountrySlug>('usa');
+  const [customScale, setCustomScale] = useState('4');
   const [courses, setCourses] = useState<CourseRow[]>(INITIAL_COURSES);
   const [copied, setCopied] = useState(false);
 
-  const presets = scale === 4 ? PRESETS_4 : PRESETS_10;
+  const scale = useMemo(() => {
+    const parsed = Number(customScale);
+    return !Number.isNaN(parsed) && parsed > 0 ? parsed : 4;
+  }, [customScale]);
 
-  const handleScaleSwitch = (nextScale: GpaScale) => {
-    setScale(nextScale);
-    if (nextScale === 10) {
+  const presets = COUNTRY_SCALE_PRESETS[countryPreset].gpaPresets;
+
+  const handleCountrySelect = (slug: CountrySlug) => {
+    setCountryPreset(slug);
+    const preset = COUNTRY_SCALE_PRESETS[slug];
+    setCustomScale(String(preset.gpaMax));
+
+    if (preset.gpaMax === 10) {
       setCourses([
         { id: generateId(), name: 'Engineering Mathematics', credits: '4', gradePoint: '9' },
         { id: generateId(), name: 'Operating Systems', credits: '4', gradePoint: '10' },
         { id: generateId(), name: 'Database Systems', credits: '3', gradePoint: '8' },
-        { id: generateId(), name: 'Technical Communication', credits: '2', gradePoint: '9' },
+      ]);
+    } else if (preset.gpaMax === 7) {
+      setCourses([
+        { id: generateId(), name: 'Macroeconomics', credits: '6', gradePoint: '6' },
+        { id: generateId(), name: 'Econometrics', credits: '6', gradePoint: '7' },
+        { id: generateId(), name: 'Corporate Finance', credits: '6', gradePoint: '5' },
+      ]);
+    } else if (preset.gpaMax === 20) {
+      setCourses([
+        { id: generateId(), name: 'Mathématiques', credits: '5', gradePoint: '15.5' },
+        { id: generateId(), name: 'Physique', credits: '4', gradePoint: '14' },
+        { id: generateId(), name: 'Philosophie', credits: '3', gradePoint: '13' },
+      ]);
+    } else if (slug === 'germany') {
+      setCourses([
+        { id: generateId(), name: 'Analysis I', credits: '8', gradePoint: '1.7' },
+        { id: generateId(), name: 'Lineare Algebra', credits: '8', gradePoint: '2.0' },
+        { id: generateId(), name: 'Informatik', credits: '6', gradePoint: '1.3' },
+      ]);
+    } else if (preset.gpaMax === 5) {
+      setCourses([
+        { id: generateId(), name: 'Algorithms & Complexity', credits: '4', gradePoint: '4.5' },
+        { id: generateId(), name: 'Linear Systems', credits: '4', gradePoint: '5.0' },
+        { id: generateId(), name: 'Writing Seminar', credits: '4', gradePoint: '4.0' },
       ]);
     } else {
       setCourses(INITIAL_COURSES);
@@ -105,7 +115,7 @@ export function GpaCalculator() {
       }
       if (course.gradePoint.trim() === '' || Number.isNaN(gp) || gp < 0 || gp > scale) {
         errors.push(
-          `${course.name || `Course ${idx + 1}`}: Grade points must be between 0 and ${scale}.0.`
+          `${course.name || `Course ${idx + 1}`}: Grade points must be between 0 and ${scale}.`
         );
         return { ...course, qualityPoints: null as number | null };
       }
@@ -123,7 +133,7 @@ export function GpaCalculator() {
   const handleCopy = async () => {
     if (stats.gpa === null) return;
     const lines = [
-      `RAJSTUDYBOX WEIGHTED GPA SUMMARY (${scale}.0 Scale)`,
+      `RAJSTUDYBOX WEIGHTED GPA SUMMARY (${scale} Scale)`,
       ...stats.rows
         .filter((r) => r.qualityPoints !== null)
         .map(
@@ -132,7 +142,7 @@ export function GpaCalculator() {
         ),
       `Total Credits: ${stats.totalCredits}`,
       `Total Quality Points: ${stats.totalQualityPoints.toFixed(2)}`,
-      `Weighted GPA: ${stats.gpa.toFixed(2)} / ${scale}.00`,
+      `Weighted GPA: ${stats.gpa.toFixed(2)} / ${scale}`,
     ];
     const ok = await copyToClipboard(lines.join('\n'));
     if (ok) {
@@ -144,31 +154,40 @@ export function GpaCalculator() {
   return (
     <div className="space-y-6">
       {/* Main Input Card */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
-            <button
-              type="button"
-              onClick={() => handleScaleSwitch(4)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                scale === 4
-                  ? 'bg-[#0F766E] text-white'
-                  : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
-              }`}
-            >
-              4.0 Scale
-            </button>
-            <button
-              type="button"
-              onClick={() => handleScaleSwitch(10)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                scale === 10
-                  ? 'bg-[#0F766E] text-white'
-                  : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
-              }`}
-            >
-              10.0 Scale
-            </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div>
+              <label htmlFor="gpa-max-scale" className="block text-[11px] font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1">
+                Max Scale (Editable)
+              </label>
+              <input
+                id="gpa-max-scale"
+                type="number"
+                step="0.1"
+                min={1}
+                value={customScale}
+                onChange={(e) => setCustomScale(e.target.value)}
+                className="w-28 px-3 py-1.5 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono font-bold text-[#1E1B4B] dark:text-white"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-4 sm:pt-5">
+              {[4, 4.3, 5, 7, 10, 20].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setCustomScale(String(s))}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    Number(customScale) === s
+                      ? 'bg-[#4F46E5] text-white'
+                      : 'bg-[#F5F7FF] dark:bg-[#0B1020] text-[#64748B] dark:text-indigo-200/80 border border-[#DCE3F2] dark:border-indigo-300/15'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -176,9 +195,9 @@ export function GpaCalculator() {
               type="button"
               onClick={handleCopy}
               disabled={stats.gpa === null}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy Summary'}</span>
             </button>
             <button
@@ -192,15 +211,39 @@ export function GpaCalculator() {
           </div>
         </div>
 
+        {/* Country Scale Presets */}
+        <div>
+          <p className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/75 mb-2">
+            Country Scale Presets ({COUNTRY_SCALE_PRESETS[countryPreset].label})
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {COUNTRIES.map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                onClick={() => handleCountrySelect(c.slug)}
+                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition-colors ${
+                  countryPreset === c.slug
+                    ? 'bg-[#4F46E5] border-[#4F46E5] text-white'
+                    : 'bg-[#F5F7FF] dark:bg-[#0B1020] border-[#DCE3F2] dark:border-indigo-300/15 text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5]'
+                }`}
+              >
+                <span>{c.flag}</span>
+                <span>{c.shortName}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Courses */}
         <div className="space-y-3">
           {stats.rows.map((course, idx) => (
             <div
               key={course.id}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-3 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A]/60 border border-teal-900/8 dark:border-teal-200/10"
+              className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-3 rounded-xl bg-[#F5F7FF]/65 dark:bg-[#0B1020]/60 border border-[#DCE3F2] dark:border-indigo-300/15"
             >
               <div className="sm:col-span-4">
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`gpa-name-${course.id}`}>
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`gpa-name-${course.id}`}>
                   Course / Subject
                 </label>
                 <input
@@ -209,12 +252,12 @@ export function GpaCalculator() {
                   value={course.name}
                   onChange={(e) => updateCourse(course.id, 'name', e.target.value)}
                   placeholder={`Course ${idx + 1}`}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`gpa-cr-${course.id}`}>
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`gpa-cr-${course.id}`}>
                   Credits
                 </label>
                 <input
@@ -225,12 +268,12 @@ export function GpaCalculator() {
                   value={course.credits}
                   onChange={(e) => updateCourse(course.id, 'credits', e.target.value)}
                   placeholder="3"
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono tabular-nums text-[#102A27] dark:text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono tabular-nums text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`gpa-gp-${course.id}`}>
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`gpa-gp-${course.id}`}>
                   Grade Points
                 </label>
                 <input
@@ -241,14 +284,14 @@ export function GpaCalculator() {
                   step="0.01"
                   value={course.gradePoint}
                   onChange={(e) => updateCourse(course.id, 'gradePoint', e.target.value)}
-                  placeholder={scale === 4 ? '3.7' : '9'}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono tabular-nums text-[#102A27] dark:text-white"
+                  placeholder={String(scale)}
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono tabular-nums text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`gpa-preset-${course.id}`}>
-                  Quick Letter
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`gpa-preset-${course.id}`}>
+                  Quick Grade
                 </label>
                 <select
                   id={`gpa-preset-${course.id}`}
@@ -258,7 +301,7 @@ export function GpaCalculator() {
                       updateCourse(course.id, 'gradePoint', e.target.value);
                     }
                   }}
-                  className="w-full px-2.5 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-xs text-[#102A27] dark:text-white"
+                  className="w-full px-2.5 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs text-[#1E1B4B] dark:text-white"
                 >
                   <option value="">Select…</option>
                   {presets.map((p) => (
@@ -270,7 +313,7 @@ export function GpaCalculator() {
               </div>
 
               <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 pb-1">
-                <span className="font-mono text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] tabular-nums">
                   {course.qualityPoints !== null
                     ? `${course.qualityPoints.toFixed(1)} qp`
                     : '—'}
@@ -303,7 +346,7 @@ export function GpaCalculator() {
         <button
           type="button"
           onClick={addCourse}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Course</span>
@@ -312,34 +355,36 @@ export function GpaCalculator() {
 
       {/* Results Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-6">
-          <p className="text-xs font-semibold text-teal-100/80">Weighted GPA</p>
-          <p className="text-4xl font-extrabold font-mono tabular-nums text-[#A3E635] mt-2">
+        <div className="rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-6">
+          <p className="text-xs font-semibold text-indigo-100/80">Weighted GPA</p>
+          <p className="text-4xl font-extrabold font-mono tabular-nums text-[#EAB308] mt-2">
             {stats.gpa !== null ? stats.gpa.toFixed(2) : '—'}
           </p>
-          <p className="text-xs text-teal-100/80 mt-2">Out of {scale}.00 scale</p>
+          <p className="text-xs text-indigo-100/80 mt-2">
+            Out of {scale} scale · {COUNTRY_SCALE_PRESETS[countryPreset].disclaimer.split('.')[0]}.
+          </p>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <p className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/70">
             Total Credit Hours
           </p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#102A27] dark:text-white mt-2">
+          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#1E1B4B] dark:text-white mt-2">
             {stats.totalCredits}
           </p>
-          <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-2">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-2">
             Across {stats.validCount} counted {stats.validCount === 1 ? 'course' : 'courses'}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <p className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/70">
             Total Quality Points
           </p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#0F766E] dark:text-[#14B8A6] mt-2">
+          <p className="text-3xl font-extrabold font-mono tabular-nums text-[#4F46E5] dark:text-[#06B6D4] mt-2">
             {stats.totalQualityPoints.toFixed(2)}
           </p>
-          <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-2">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-2">
             Σ (Credits × Grade Points)
           </p>
         </div>
@@ -347,3 +392,4 @@ export function GpaCalculator() {
     </div>
   );
 }
+

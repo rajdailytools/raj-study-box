@@ -192,7 +192,7 @@ export function PomodoroStudyTimer() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Main Timer Stage */}
-      <div className="lg:col-span-8 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#064E3B] text-white p-6 sm:p-10 flex flex-col items-center text-center shadow-sm">
+      <div className="lg:col-span-8 rounded-2xl bg-gradient-to-br from-[#312E81] via-[#4F46E5] to-[#312E81] text-white p-6 sm:p-10 flex flex-col items-center text-center shadow-sm">
         {/* Mode Switcher */}
         <div
           role="tablist"
@@ -214,8 +214,8 @@ export function PomodoroStudyTimer() {
               onClick={() => switchMode(key)}
               className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                 mode === key
-                  ? 'bg-white text-[#064E3B]'
-                  : 'text-teal-100 hover:text-white'
+                  ? 'bg-white text-[#312E81]'
+                  : 'text-indigo-100 hover:text-white'
               }`}
             >
               {label}
@@ -231,7 +231,7 @@ export function PomodoroStudyTimer() {
           >
             {mins}:{secs}
           </div>
-          <p className="text-sm font-medium text-teal-100/85 mt-3">
+          <p className="text-sm font-medium text-indigo-100/85 mt-3">
             {mode === 'focus'
               ? 'Deep Focus Session'
               : mode === 'short'
@@ -243,7 +243,7 @@ export function PomodoroStudyTimer() {
         {/* Progress Bar */}
         <div className="w-full max-w-md h-2 rounded-full bg-white/15 overflow-hidden my-6">
           <div
-            className="h-full bg-[#A3E635] transition-all duration-500"
+            className="h-full bg-[#EAB308] transition-all duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -251,7 +251,7 @@ export function PomodoroStudyTimer() {
         {statusMessage && (
           <p
             role="status"
-            className="text-sm font-semibold text-[#A3E635] mb-5"
+            className="text-sm font-semibold text-[#EAB308] mb-5"
           >
             {statusMessage}
           </p>
@@ -265,7 +265,7 @@ export function PomodoroStudyTimer() {
               setStatusMessage('');
               setIsRunning((prev) => !prev);
             }}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#A3E635] hover:bg-[#bef264] text-[#064E3B] text-base font-extrabold transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#EAB308] hover:bg-[#bef264] text-[#312E81] text-base font-extrabold transition-colors shadow-sm"
           >
             {isRunning ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
             <span>{isRunning ? 'Pause' : 'Start Timer'}</span>
@@ -294,9 +294,9 @@ export function PomodoroStudyTimer() {
             className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
           >
             {settings.soundEnabled ? (
-              <Volume2 className="w-4 h-4 text-[#A3E635]" />
+              <Volume2 className="w-4 h-4 text-[#EAB308]" />
             ) : (
-              <VolumeX className="w-4 h-4 text-teal-200/70" />
+              <VolumeX className="w-4 h-4 text-indigo-200/70" />
             )}
             <span>{settings.soundEnabled ? 'Sound On' : 'Muted'}</span>
           </button>
@@ -305,12 +305,12 @@ export function PomodoroStudyTimer() {
 
       {/* Session Counter & Custom Durations */}
       <div className="lg:col-span-4 space-y-6">
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <p className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/70">
             Completed Focus Sessions
           </p>
           <div className="flex items-baseline justify-between gap-4 mt-2">
-            <span className="text-4xl font-extrabold font-mono tabular-nums text-[#0F766E] dark:text-[#A3E635]">
+            <span className="text-4xl font-extrabold font-mono tabular-nums text-[#4F46E5] dark:text-[#EAB308]">
               {sessionsCompleted}
             </span>
             <button
@@ -322,21 +322,21 @@ export function PomodoroStudyTimer() {
               Reset Counter
             </button>
           </div>
-          <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-2 tabular-nums">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-2 tabular-nums">
             Total focus logged: {sessionsCompleted * settings.focus} minutes · Long break every 4 sessions.
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-base font-bold text-[#102A27] dark:text-white flex items-center gap-2">
-              <Settings2 className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" />
+            <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white flex items-center gap-2">
+              <Settings2 className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4]" />
               <span>Timer Durations</span>
             </h2>
             <button
               type="button"
               onClick={() => setShowSettings((prev) => !prev)}
-              className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:underline"
+              className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline"
             >
               {showSettings ? 'Hide' : 'Edit'}
             </button>
@@ -345,20 +345,20 @@ export function PomodoroStudyTimer() {
           {!showSettings ? (
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-[#64748B] dark:text-teal-200/75">Focus session</dt>
-                <dd className="font-mono font-semibold tabular-nums text-[#102A27] dark:text-white">
+                <dt className="text-[#64748B] dark:text-indigo-200/75">Focus session</dt>
+                <dd className="font-mono font-semibold tabular-nums text-[#1E1B4B] dark:text-white">
                   {settings.focus} min
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#64748B] dark:text-teal-200/75">Short break</dt>
-                <dd className="font-mono font-semibold tabular-nums text-[#102A27] dark:text-white">
+                <dt className="text-[#64748B] dark:text-indigo-200/75">Short break</dt>
+                <dd className="font-mono font-semibold tabular-nums text-[#1E1B4B] dark:text-white">
                   {settings.short} min
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#64748B] dark:text-teal-200/75">Long break</dt>
-                <dd className="font-mono font-semibold tabular-nums text-[#102A27] dark:text-white">
+                <dt className="text-[#64748B] dark:text-indigo-200/75">Long break</dt>
+                <dd className="font-mono font-semibold tabular-nums text-[#1E1B4B] dark:text-white">
                   {settings.long} min
                 </dd>
               </div>
@@ -376,7 +376,7 @@ export function PomodoroStudyTimer() {
                   max={120}
                   value={draftFocus}
                   onChange={(e) => setDraftFocus(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono"
                 />
               </div>
               <div>
@@ -390,7 +390,7 @@ export function PomodoroStudyTimer() {
                   max={60}
                   value={draftShort}
                   onChange={(e) => setDraftShort(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono"
                 />
               </div>
               <div>
@@ -404,7 +404,7 @@ export function PomodoroStudyTimer() {
                   max={90}
                   value={draftLong}
                   onChange={(e) => setDraftLong(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono"
                 />
               </div>
 
@@ -417,7 +417,7 @@ export function PomodoroStudyTimer() {
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-xs font-semibold"
                 >
                   Save Durations
                 </button>
@@ -431,7 +431,7 @@ export function PomodoroStudyTimer() {
                     switchMode('focus', DEFAULT_SETTINGS);
                     setShowSettings(false);
                   }}
-                  className="px-3 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold"
+                  className="px-3 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold"
                 >
                   Defaults
                 </button>

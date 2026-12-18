@@ -70,6 +70,33 @@ const TOOL_COMPONENTS: Record<string, React.LazyExoticComponent<React.ComponentT
   'mcq-test-maker': lazy(() =>
     import('../tools/McqTestMaker').then((m) => ({ default: m.McqTestMaker }))
   ),
+  'daily-study-planner': lazy(() =>
+    import('../tools/DailyStudyPlanner').then((m) => ({ default: m.DailyStudyPlanner }))
+  ),
+  'weekly-study-planner': lazy(() =>
+    import('../tools/WeeklyStudyPlanner').then((m) => ({ default: m.WeeklyStudyPlanner }))
+  ),
+  'marks-calculator': lazy(() =>
+    import('../tools/MarksCalculator').then((m) => ({ default: m.MarksCalculator }))
+  ),
+  'cgpa-to-percentage-converter': lazy(() =>
+    import('../tools/CgpaToPercentageConverter').then((m) => ({
+      default: m.CgpaToPercentageConverter,
+    }))
+  ),
+  'percentage-to-cgpa-converter': lazy(() =>
+    import('../tools/PercentageToCgpaConverter').then((m) => ({
+      default: m.PercentageToCgpaConverter,
+    }))
+  ),
+  'required-attendance-calculator': lazy(() =>
+    import('../tools/RequiredAttendanceCalculator').then((m) => ({
+      default: m.RequiredAttendanceCalculator,
+    }))
+  ),
+  'study-goal-tracker': lazy(() =>
+    import('../tools/StudyGoalTracker').then((m) => ({ default: m.StudyGoalTracker }))
+  ),
 };
 
 function ToolLoadingState() {
@@ -77,10 +104,10 @@ function ToolLoadingState() {
     <div
       role="status"
       aria-live="polite"
-      className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-12 text-center"
+      className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-12 text-center"
     >
-      <div className="w-8 h-8 border-2 border-[#0F766E] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-      <p className="text-sm font-semibold text-[#64748B] dark:text-teal-200/75">
+      <div className="w-8 h-8 border-2 border-[#4F46E5] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+      <p className="text-sm font-semibold text-[#64748B] dark:text-indigo-200/75">
         Loading study tool...
       </p>
     </div>
@@ -91,7 +118,7 @@ export function ToolDetailPage({ slug }: { slug: string }) {
   const tool = getToolBySlug(slug);
   const ToolComponent = TOOL_COMPONENTS[slug];
 
-  if (!tool || !ToolComponent) {
+  if (!tool || tool.status !== 'published' || !ToolComponent) {
     return <NotFoundPage />;
   }
 
@@ -103,3 +130,4 @@ export function ToolDetailPage({ slug }: { slug: string }) {
     </ToolPageLayout>
   );
 }
+

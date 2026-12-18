@@ -38,8 +38,8 @@ export function AdsterraBanner300x250({ className = '' }: AdsterraBanner300x250P
       aria-label="Advertisement 300x250"
       className={`w-full max-w-full overflow-x-hidden flex flex-col items-center no-print ${className}`}
     >
-      <div className="w-full rounded-2xl bg-white/80 dark:bg-[#102B27]/80 border border-teal-900/8 dark:border-teal-200/10 p-4 flex flex-col items-center">
-        <p className="text-[11px] font-medium text-[#64748B] dark:text-teal-200/55 mb-2.5">
+      <div className="w-full rounded-2xl bg-white/85 dark:bg-[#121A33]/85 border border-[#DCE3F2] dark:border-indigo-300/15 p-4 flex flex-col items-center">
+        <p className="text-[11px] font-medium text-[#64748B] dark:text-indigo-200/60 mb-2.5">
           Advertisement
         </p>
         <div className="w-[300px] max-w-full h-[250px] flex items-center justify-center overflow-hidden">

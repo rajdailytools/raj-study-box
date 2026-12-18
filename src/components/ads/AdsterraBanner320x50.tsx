@@ -38,7 +38,7 @@ export function AdsterraBanner320x50({ className = '' }: AdsterraBanner320x50Pro
       aria-label="Advertisement 320x50"
       className={`w-full max-w-full overflow-x-hidden flex flex-col items-center no-print ${className}`}
     >
-      <p className="text-[11px] font-medium text-[#64748B] dark:text-teal-200/55 mb-2">
+      <p className="text-[11px] font-medium text-[#64748B] dark:text-indigo-200/60 mb-2">
         Advertisement
       </p>
       <div className="w-full max-w-[320px] h-[50px] flex items-center justify-center overflow-hidden">

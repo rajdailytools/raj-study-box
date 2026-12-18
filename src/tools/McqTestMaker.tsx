@@ -217,22 +217,22 @@ export function McqTestMaker() {
     return (
       <div className="space-y-6">
         {/* Sticky Timer Bar */}
-        <div className="sticky top-20 z-20 rounded-2xl bg-gradient-to-r from-[#064E3B] to-[#0F766E] text-white p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div className="sticky top-20 z-20 rounded-2xl bg-gradient-to-r from-[#312E81] to-[#4F46E5] text-white p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold">{test.title}</h2>
-            <p className="text-xs text-teal-100/85 tabular-nums">
+            <p className="text-xs text-indigo-100/85 tabular-nums">
               Answered {answeredCount} of {test.questions.length} questions
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 font-mono text-xl sm:text-2xl font-extrabold tabular-nums text-[#A3E635]">
+            <div className="flex items-center gap-2 font-mono text-xl sm:text-2xl font-extrabold tabular-nums text-[#EAB308]">
               <Clock className="w-5 h-5" />
               <span>{formattedClock}</span>
             </div>
             <button
               type="button"
               onClick={() => submitTest(false)}
-              className="px-4 py-2 rounded-xl bg-[#A3E635] hover:bg-[#bef264] text-[#064E3B] text-xs sm:text-sm font-extrabold transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#EAB308] hover:bg-[#bef264] text-[#312E81] text-xs sm:text-sm font-extrabold transition-colors"
             >
               Submit Test
             </button>
@@ -243,9 +243,9 @@ export function McqTestMaker() {
           {test.questions.map((q, idx) => (
             <div
               key={q.id}
-              className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 space-y-4"
+              className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 space-y-4"
             >
-              <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+              <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                 Q{idx + 1}. {q.prompt}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -260,8 +260,8 @@ export function McqTestMaker() {
                       }
                       className={`text-left px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${
                         selected
-                          ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                          : 'bg-[#F0FDFA]/50 dark:bg-[#071C1A] border-teal-900/12 dark:border-teal-200/15 hover:border-[#0F766E]'
+                          ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
+                          : 'bg-[#F5F7FF]/50 dark:bg-[#0B1020] border-[#DCE3F2] dark:border-indigo-300/20 hover:border-[#4F46E5]'
                       }`}
                     >
                       <span className="font-mono font-bold mr-2">
@@ -280,14 +280,14 @@ export function McqTestMaker() {
           <button
             type="button"
             onClick={() => submitTest(false)}
-            className="px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-bold transition-colors"
+            className="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-bold transition-colors"
           >
             Finish &amp; Submit Test
           </button>
           <button
             type="button"
             onClick={() => setPhase('editor')}
-            className="px-4 py-3 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold"
+            className="px-4 py-3 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold"
           >
             Cancel &amp; Back to Editor
           </button>
@@ -299,22 +299,22 @@ export function McqTestMaker() {
   if (phase === 'results') {
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold text-[#A3E635]">
+            <p className="text-xs font-semibold text-[#EAB308]">
               {autoSubmitted ? 'Time Expired — Auto-Submitted' : 'Test Completed'}
             </p>
             <h2 className="text-2xl font-extrabold mt-1">{test.title}</h2>
-            <p className="text-sm text-teal-100/85 mt-1 tabular-nums">
+            <p className="text-sm text-indigo-100/85 mt-1 tabular-nums">
               Correct: {correctCount} · Incorrect / Unanswered:{' '}
               {test.questions.length - correctCount}
             </p>
           </div>
           <div className="text-left sm:text-right">
-            <p className="text-4xl font-extrabold font-mono tabular-nums text-[#A3E635]">
+            <p className="text-4xl font-extrabold font-mono tabular-nums text-[#EAB308]">
               {correctCount} / {test.questions.length}
             </p>
-            <p className="text-sm font-mono font-semibold text-teal-100 mt-1 tabular-nums">
+            <p className="text-sm font-mono font-semibold text-indigo-100 mt-1 tabular-nums">
               {scorePct}% Accuracy
             </p>
           </div>
@@ -327,16 +327,16 @@ export function McqTestMaker() {
             return (
               <div
                 key={q.id}
-                className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 space-y-3"
+                className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+                  <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                     Q{idx + 1}. {q.prompt}
                   </h3>
                   <span
                     className={`inline-flex items-center gap-1 text-xs font-bold shrink-0 ${
                       isCorrect
-                        ? 'text-[#0F766E] dark:text-[#A3E635]'
+                        ? 'text-[#4F46E5] dark:text-[#EAB308]'
                         : 'text-red-600 dark:text-red-400'
                     }`}
                   >
@@ -366,7 +366,7 @@ export function McqTestMaker() {
                             ? 'bg-emerald-50 dark:bg-emerald-950/45 border-emerald-600 text-emerald-900 dark:text-emerald-200 font-semibold'
                             : isWrongPick
                               ? 'bg-red-50 dark:bg-red-950/40 border-red-500 text-red-900 dark:text-red-200'
-                              : 'bg-[#F0FDFA]/40 dark:bg-[#071C1A] border-teal-900/8 dark:border-teal-200/10 text-[#64748B] dark:text-teal-200/75'
+                              : 'bg-[#F5F7FF]/40 dark:bg-[#0B1020] border-[#DCE3F2] dark:border-indigo-300/15 text-[#64748B] dark:text-indigo-200/75'
                         }`}
                       >
                         <span className="font-mono font-bold mr-2">
@@ -386,7 +386,7 @@ export function McqTestMaker() {
           <button
             type="button"
             onClick={handleStartTest}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Retake Timed Test</span>
@@ -394,7 +394,7 @@ export function McqTestMaker() {
           <button
             type="button"
             onClick={() => setPhase('editor')}
-            className="px-5 py-2.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold"
+            className="px-5 py-2.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold"
           >
             Back to Test Editor
           </button>
@@ -406,7 +406,7 @@ export function McqTestMaker() {
   return (
     <div className="space-y-6">
       {/* Test Configuration */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs no-print space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs no-print space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
             <label htmlFor="mcq-title" className="block text-xs font-semibold mb-1.5">
@@ -420,7 +420,7 @@ export function McqTestMaker() {
                 setTest((prev) => ({ ...prev, title: e.target.value }))
               }
               placeholder="e.g. Midterm Physics MCQ Exam"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold text-[#102A27] dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold text-[#1E1B4B] dark:text-white"
             />
           </div>
 
@@ -440,17 +440,17 @@ export function McqTestMaker() {
                   durationMinutes: Math.max(1, Number(e.target.value) || 1),
                 }))
               }
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono tabular-nums text-[#102A27] dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono tabular-nums text-[#1E1B4B] dark:text-white"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-teal-900/10 dark:border-teal-200/10">
+        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#DCE3F2] dark:border-indigo-300/15">
           <button
             type="button"
             onClick={handleStartTest}
             disabled={test.questions.length === 0}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-bold transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-bold transition-colors disabled:opacity-40"
           >
             <Play className="w-4 h-4" />
             <span>Start Timed Test ({test.durationMinutes}m)</span>
@@ -459,7 +459,7 @@ export function McqTestMaker() {
             type="button"
             onClick={handleExportTestPaper}
             disabled={test.questions.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold hover:border-[#0F766E] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold hover:border-[#4F46E5] disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Test + Answer Key</span>
@@ -468,7 +468,7 @@ export function McqTestMaker() {
             type="button"
             onClick={() => window.print()}
             disabled={test.questions.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold hover:border-[#0F766E] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold hover:border-[#4F46E5] disabled:opacity-40"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Question Paper</span>
@@ -479,10 +479,10 @@ export function McqTestMaker() {
       {/* Add / Edit MCQ Form */}
       <form
         onSubmit={handleSaveQuestion}
-        className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs no-print space-y-4"
+        className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs no-print space-y-4"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
             {editingId ? 'Edit MCQ Question' : 'Add Four-Option MCQ Question'}
           </h2>
           {editingId && (
@@ -513,7 +513,7 @@ export function McqTestMaker() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Write your multiple-choice question..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
           />
         </div>
 
@@ -533,7 +533,7 @@ export function McqTestMaker() {
                 checked={correctIndex === idx}
                 onChange={() => setCorrectIndex(idx)}
                 aria-label={`Set Option ${letter} as correct`}
-                className="accent-[#0F766E] w-4 h-4 shrink-0"
+                className="accent-[#4F46E5] w-4 h-4 shrink-0"
               />
               <span className="font-mono text-xs font-bold text-[#64748B] w-4">
                 {letter}.
@@ -543,7 +543,7 @@ export function McqTestMaker() {
                 value={val}
                 onChange={(e) => setter(e.target.value)}
                 placeholder={`Option ${letter}`}
-                className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
               />
             </div>
           ))}
@@ -557,7 +557,7 @@ export function McqTestMaker() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>{editingId ? 'Save Question' : 'Add Question to Test'}</span>
@@ -565,13 +565,13 @@ export function McqTestMaker() {
       </form>
 
       {/* Printable Question Sheet & Management List */}
-      <div className="print-container rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-teal-900/10 dark:border-teal-200/10">
+      <div className="print-container rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#DCE3F2] dark:border-indigo-300/15">
           <div>
-            <h2 className="text-lg font-extrabold text-[#102A27] dark:text-white">
+            <h2 className="text-lg font-extrabold text-[#1E1B4B] dark:text-white">
               {test.title || 'Untitled MCQ Test'}
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-teal-200/75 font-mono tabular-nums mt-0.5">
+            <p className="text-xs text-[#64748B] dark:text-indigo-200/75 font-mono tabular-nums mt-0.5">
               {test.questions.length} Questions · {test.durationMinutes} Minutes
             </p>
           </div>
@@ -587,11 +587,11 @@ export function McqTestMaker() {
         </div>
 
         {test.questions.length === 0 ? (
-          <div className="py-10 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-            <p className="text-sm font-semibold text-[#102A27] dark:text-white">
+          <div className="py-10 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+            <p className="text-sm font-semibold text-[#1E1B4B] dark:text-white">
               No MCQ questions added yet
             </p>
-            <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
+            <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
               Use the form above to build a four-option multiple-choice exam.
             </p>
           </div>
@@ -600,10 +600,10 @@ export function McqTestMaker() {
             {test.questions.map((q, idx) => (
               <li
                 key={q.id}
-                className="rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-4 space-y-2.5"
+                className="rounded-xl bg-[#F5F7FF]/50 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-4 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm sm:text-base font-bold text-[#102A27] dark:text-white">
+                  <p className="text-sm sm:text-base font-bold text-[#1E1B4B] dark:text-white">
                     Q{idx + 1}. {q.prompt}
                   </p>
                   <div className="flex items-center gap-1 shrink-0 no-print">
@@ -611,7 +611,7 @@ export function McqTestMaker() {
                       type="button"
                       onClick={() => handleEditQuestion(q)}
                       aria-label={`Edit question ${idx + 1}`}
-                      className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F766E]"
+                      className="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5]"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -625,7 +625,7 @@ export function McqTestMaker() {
                     </button>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-[#102A27]/85 dark:text-teal-100/85">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-[#1E1B4B]/85 dark:text-indigo-100/85">
                   {q.options.map((opt, oi) => (
                     <p key={oi}>
                       <span className="font-mono font-semibold mr-1.5">
@@ -635,7 +635,7 @@ export function McqTestMaker() {
                     </p>
                   ))}
                 </div>
-                <p className="text-xs font-semibold text-[#0F766E] dark:text-[#A3E635] no-print">
+                <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#EAB308] no-print">
                   Answer Key: Option {String.fromCharCode(65 + q.correctIndex)}
                 </p>
               </li>

@@ -23,6 +23,11 @@ import {
   BookOpen,
   HelpCircle,
   Clock,
+  Sparkles,
+  School,
+  ArrowLeftRight,
+  CalendarCheck,
+  TrendingUp,
 } from 'lucide-react';
 import type { ToolIconName } from '../data/tools';
 import type { ToolCategory } from '../data/categories';
@@ -46,15 +51,25 @@ const TOOL_ICON_MAP = {
   Layers,
   CircleHelp,
   CheckSquare,
+  ArrowLeftRight,
+  CalendarCheck,
+  CalendarDays,
+  TrendingUp,
+  Calculator,
 };
 
 const CATEGORY_ICON_MAP = {
   CalendarDays,
   Target,
   Calculator,
-  BookOpen,
-  HelpCircle,
+  UserCheck,
   Clock,
+  Sparkles,
+  FileText,
+  BookOpen,
+  GraduationCap,
+  School,
+  HelpCircle,
 };
 
 export function ToolIcon({
@@ -64,7 +79,7 @@ export function ToolIcon({
   name: ToolIconName;
   className?: string;
 }) {
-  const Icon = TOOL_ICON_MAP[name];
+  const Icon = TOOL_ICON_MAP[name] || Calculator;
   return <Icon className={className} aria-hidden="true" />;
 }
 
@@ -75,6 +90,6 @@ export function CategoryIcon({
   name: ToolCategory['iconName'];
   className?: string;
 }) {
-  const Icon = CATEGORY_ICON_MAP[name];
+  const Icon = CATEGORY_ICON_MAP[name] || Calculator;
   return <Icon className={className} aria-hidden="true" />;
 }

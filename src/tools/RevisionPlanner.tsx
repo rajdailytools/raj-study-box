@@ -157,16 +157,16 @@ export function RevisionPlanner() {
       {/* Add Revision Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs"
+        className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs"
       >
-        <h2 className="text-lg font-bold text-[#102A27] dark:text-white mb-4">
+        <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white mb-4">
           Schedule a Chapter Revision
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label
               htmlFor="rev-subject"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Subject
             </label>
@@ -176,13 +176,13 @@ export function RevisionPlanner() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Organic Chemistry"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
           <div>
             <label
               htmlFor="rev-chapter"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Chapter / Unit
             </label>
@@ -192,13 +192,13 @@ export function RevisionPlanner() {
               value={chapter}
               onChange={(e) => setChapter(e.target.value)}
               placeholder="e.g. Aldehydes & Ketones"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
           <div>
             <label
               htmlFor="rev-date"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Revision Date
             </label>
@@ -207,7 +207,7 @@ export function RevisionPlanner() {
               type="date"
               value={revisionDate}
               onChange={(e) => setRevisionDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
         </div>
@@ -221,7 +221,7 @@ export function RevisionPlanner() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Revision Task</span>
@@ -232,7 +232,7 @@ export function RevisionPlanner() {
               type="button"
               onClick={handleExport}
               disabled={tasks.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Schedule</span>
@@ -252,39 +252,39 @@ export function RevisionPlanner() {
 
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5">
-          <p className="text-xs font-medium text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5">
+          <p className="text-xs font-medium text-[#64748B] dark:text-indigo-200/70">
             Due Today / Overdue
           </p>
-          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0F766E] dark:text-[#A3E635] mt-1">
+          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#4F46E5] dark:text-[#EAB308] mt-1">
             {dueTodayOrOverdue}
           </p>
         </div>
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5">
-          <p className="text-xs font-medium text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5">
+          <p className="text-xs font-medium text-[#64748B] dark:text-indigo-200/70">
             Upcoming Revisions
           </p>
-          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#102A27] dark:text-white mt-1">
+          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#1E1B4B] dark:text-white mt-1">
             {tasks.length - completedCount}
           </p>
         </div>
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5">
-          <p className="text-xs font-medium text-[#64748B] dark:text-teal-200/70">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5">
+          <p className="text-xs font-medium text-[#64748B] dark:text-indigo-200/70">
             Completed Chapters
           </p>
-          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#064E3B] dark:text-[#14B8A6] mt-1">
+          <p className="text-2xl font-extrabold font-mono tabular-nums text-[#312E81] dark:text-[#06B6D4] mt-1">
             {completedCount}
           </p>
         </div>
       </div>
 
       {/* Revision Task List */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-          <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
             Revision Queue
           </h2>
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15">
             {(
               [
                 ['upcoming', 'Upcoming'],
@@ -298,8 +298,8 @@ export function RevisionPlanner() {
                 onClick={() => setView(key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   view === key
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-[#64748B] dark:text-teal-200/70 hover:text-[#102A27] dark:hover:text-white'
+                    ? 'bg-[#4F46E5] text-white'
+                    : 'text-[#64748B] dark:text-indigo-200/70 hover:text-[#1E1B4B] dark:hover:text-white'
                 }`}
               >
                 {label}
@@ -309,16 +309,16 @@ export function RevisionPlanner() {
         </div>
 
         {visibleTasks.length === 0 ? (
-          <div className="py-10 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-            <p className="text-sm font-semibold text-[#102A27] dark:text-white">
+          <div className="py-10 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+            <p className="text-sm font-semibold text-[#1E1B4B] dark:text-white">
               No revisions in this tab
             </p>
-            <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
+            <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
               Add chapters above to build a consistent spaced-revision calendar.
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-teal-900/8 dark:divide-teal-200/10">
+          <ul className="divide-y divide-[#DCE3F2] dark:divide-indigo-300/15">
             {visibleTasks.map((task) => {
               const statusLabel = task.completed
                 ? 'Completed'
@@ -333,8 +333,8 @@ export function RevisionPlanner() {
                   className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-teal-200/70 mb-1">
-                      <span className="font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-indigo-200/70 mb-1">
+                      <span className="font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                         {task.subject}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -346,7 +346,7 @@ export function RevisionPlanner() {
                             ? 'text-red-600 dark:text-red-400'
                             : statusLabel === 'Due Today'
                               ? 'text-amber-700 dark:text-amber-300'
-                              : 'text-[#064E3B] dark:text-[#A3E635]'
+                              : 'text-[#312E81] dark:text-[#EAB308]'
                         }`}
                       >
                         {statusLabel}
@@ -359,8 +359,8 @@ export function RevisionPlanner() {
                     <p
                       className={`text-sm sm:text-base font-semibold ${
                         task.completed
-                          ? 'line-through text-[#64748B] dark:text-teal-200/50'
-                          : 'text-[#102A27] dark:text-white'
+                          ? 'line-through text-[#64748B] dark:text-indigo-200/50'
+                          : 'text-[#1E1B4B] dark:text-white'
                       }`}
                     >
                       {task.chapter}
@@ -373,8 +373,8 @@ export function RevisionPlanner() {
                       onClick={() => markCompleted(task.id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                         task.completed
-                          ? 'bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 text-[#102A27] dark:text-teal-100'
-                          : 'bg-[#0F766E] hover:bg-[#064E3B] text-white'
+                          ? 'bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] text-[#1E1B4B] dark:text-indigo-100'
+                          : 'bg-[#4F46E5] hover:bg-[#312E81] text-white'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -385,7 +385,7 @@ export function RevisionPlanner() {
                       type="button"
                       onClick={() => scheduleNextRound(task.id, 3)}
                       title="Schedule next revision in 3 days"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5]"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                       <span>+3d</span>
@@ -395,7 +395,7 @@ export function RevisionPlanner() {
                       type="button"
                       onClick={() => scheduleNextRound(task.id, 7)}
                       title="Schedule next revision in 7 days"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5]"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                       <span>+7d</span>

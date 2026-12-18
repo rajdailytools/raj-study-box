@@ -67,20 +67,20 @@ export function WordCounter() {
             key={stat.label}
             className={`rounded-2xl p-4 border ${
               stat.accent
-                ? 'bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white border-[#064E3B]'
-                : 'bg-white dark:bg-[#102B27] border-teal-900/10 dark:border-teal-200/10 text-[#102A27] dark:text-white'
+                ? 'bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white border-[#312E81]'
+                : 'bg-white dark:bg-[#121A33] border-[#DCE3F2] dark:border-indigo-300/15 text-[#1E1B4B] dark:text-white'
             }`}
           >
             <p
               className={`text-xs font-medium ${
-                stat.accent ? 'text-teal-100/80' : 'text-[#64748B] dark:text-teal-200/70'
+                stat.accent ? 'text-indigo-100/80' : 'text-[#64748B] dark:text-indigo-200/70'
               }`}
             >
               {stat.label}
             </p>
             <p
               className={`text-2xl font-extrabold font-mono tabular-nums mt-1 ${
-                stat.accent ? 'text-[#A3E635]' : ''
+                stat.accent ? 'text-[#EAB308]' : ''
               }`}
             >
               {stat.value}
@@ -90,11 +90,11 @@ export function WordCounter() {
       </div>
 
       {/* Main Editor */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label
             htmlFor="wc-editor"
-            className="text-base font-bold text-[#102A27] dark:text-white"
+            className="text-base font-bold text-[#1E1B4B] dark:text-white"
           >
             Essay, Assignment, or Study Text
           </label>
@@ -103,16 +103,16 @@ export function WordCounter() {
               type="button"
               onClick={handleCopy}
               disabled={!text}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#4F46E5]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy Text'}</span>
             </button>
             <button
               type="button"
               onClick={() => downloadTextFile('rajstudybox-text.txt', text)}
               disabled={!text}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download TXT</span>
@@ -135,15 +135,15 @@ export function WordCounter() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type or paste your essay, research abstract, or notes here to count words, characters, sentences, and paragraphs..."
-          className="w-full px-4 py-3.5 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm sm:text-base leading-relaxed text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+          className="w-full px-4 py-3.5 rounded-xl bg-[#F5F7FF]/50 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm sm:text-base leading-relaxed text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
         />
 
         {/* Optional Word Goal Tracker */}
-        <div className="pt-3 border-t border-teal-900/10 dark:border-teal-200/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="pt-3 border-t border-[#DCE3F2] dark:border-indigo-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <label
               htmlFor="wc-target"
-              className="text-xs font-semibold text-[#64748B] dark:text-teal-200/75 whitespace-nowrap"
+              className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/75 whitespace-nowrap"
             >
               Optional Word Goal:
             </label>
@@ -154,11 +154,11 @@ export function WordCounter() {
               value={targetWords}
               onChange={(e) => setTargetWords(e.target.value)}
               placeholder="e.g. 500"
-              className="w-28 px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs font-mono tabular-nums text-[#102A27] dark:text-white"
+              className="w-28 px-3 py-1.5 rounded-lg bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-mono tabular-nums text-[#1E1B4B] dark:text-white"
             />
           </div>
 
-          <p className="text-xs text-[#64748B] dark:text-teal-200/75 font-mono tabular-nums">
+          <p className="text-xs text-[#64748B] dark:text-indigo-200/75 font-mono tabular-nums">
             Average word length: {metrics.avgWordLen} chars
           </p>
         </div>
@@ -166,18 +166,18 @@ export function WordCounter() {
         {targetActive && (
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-semibold">
-              <span className="text-[#102A27] dark:text-teal-100">
+              <span className="text-[#1E1B4B] dark:text-indigo-100">
                 Word Goal Progress ({metrics.words} / {parsedTarget})
               </span>
-              <span className="font-mono tabular-nums text-[#0F766E] dark:text-[#A3E635]">
+              <span className="font-mono tabular-nums text-[#4F46E5] dark:text-[#EAB308]">
                 {metrics.words >= parsedTarget
                   ? 'Goal Reached'
                   : `${parsedTarget - metrics.words} words left (${targetPct}%)`}
               </span>
             </div>
-            <div className="h-2.5 rounded-full bg-[#F0FDFA] dark:bg-[#071C1A] overflow-hidden">
+            <div className="h-2.5 rounded-full bg-[#F5F7FF] dark:bg-[#0B1020] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#0F766E] to-[#14B8A6] transition-all duration-200"
+                className="h-full bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] transition-all duration-200"
                 style={{ width: `${targetPct}%` }}
               />
             </div>

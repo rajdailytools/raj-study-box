@@ -13,7 +13,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   }, [pathname, search]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F0FDFA] text-[#102A27] dark:bg-[#071C1A] dark:text-[#ECFDF5]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FF] text-[#1E1B4B] dark:bg-[#0B1020] dark:text-[#EEF2FF]">
       <MonetagScripts />
       <HilltopAdsScript />
       <Header />

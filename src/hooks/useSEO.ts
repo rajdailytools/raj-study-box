@@ -38,7 +38,11 @@ export function useSEO({
 }: SEOOptions) {
   useEffect(() => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const canonicalUrl = `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
+    const normalizedPath =
+      cleanPath.length > 1 && cleanPath.endsWith('/')
+        ? cleanPath.slice(0, -1)
+        : cleanPath;
+    const canonicalUrl = `${SITE_ORIGIN}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
     document.title = title;
     upsertMeta('name', 'description', description);
@@ -79,7 +83,7 @@ export function useSEO({
 
     if (toolName) {
       graph.push({
-        '@type': 'WebApplication',
+        '@type': 'SoftwareApplication',
         name: `${toolName} – RajStudyBox`,
         url: canonicalUrl,
         applicationCategory: 'EducationalApplication',
@@ -128,5 +132,5 @@ export function useSEO({
     } else if (scriptEl) {
       scriptEl.remove();
     }
-  }, [title, description, path, breadcrumbs, toolName, faqs]);
+  }, [title, description, path, noindex, breadcrumbs, toolName, faqs]);
 }

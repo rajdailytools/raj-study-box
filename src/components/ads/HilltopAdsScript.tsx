@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { STUDY_TOOLS } from '../../data/tools';
+import { getPublishedTools } from '../../data/tools';
+import { COUNTRIES } from '../../data/countries';
+import { TOOL_CATEGORIES } from '../../data/categories';
 
 const HILLTOPADS_SCRIPT_SRC =
   '//puzzled-society.com/bsXSV.s/d/Gxl/0EY/WKcx/_eemr9Ou/Z/Uclkk/PITTcm3pMOzJAc2wN/jfUytpN/z/cYzcM/DHYL2NOGQZ';
@@ -9,7 +11,9 @@ const ELIGIBLE_PATHS = new Set<string>([
   '/',
   '/tools',
   '/about',
-  ...STUDY_TOOLS.map((tool) => `/tools/${tool.slug}`),
+  ...getPublishedTools().map((tool) => `/tools/${tool.slug}`),
+  ...COUNTRIES.map((country) => `/country/${country.slug}`),
+  ...TOOL_CATEGORIES.map((category) => `/category/${category.slug}`),
 ]);
 
 // Module-level guard to prevent duplicate initialization across re-renders or remounts

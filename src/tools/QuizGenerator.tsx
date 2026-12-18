@@ -222,15 +222,15 @@ export function QuizGenerator() {
   return (
     <div className="space-y-6">
       {/* Mode Switcher */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="inline-flex p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15">
           <button
             type="button"
             onClick={() => setTab('build')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
               tab === 'build'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
+                ? 'bg-[#4F46E5] text-white'
+                : 'text-[#64748B] dark:text-indigo-200/75 hover:text-[#1E1B4B] dark:hover:text-white'
             }`}
           >
             Create Custom Quiz
@@ -243,15 +243,15 @@ export function QuizGenerator() {
             }}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
               tab === 'take'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
+                ? 'bg-[#4F46E5] text-white'
+                : 'text-[#64748B] dark:text-indigo-200/75 hover:text-[#1E1B4B] dark:hover:text-white'
             }`}
           >
             Take Saved Quiz ({savedQuizzes.length})
           </button>
         </div>
 
-        <p className="text-xs text-[#64748B] dark:text-teal-200/75">
+        <p className="text-xs text-[#64748B] dark:text-indigo-200/75">
           100% manual local quiz authoring · Saved automatically in your browser
         </p>
       </div>
@@ -260,7 +260,7 @@ export function QuizGenerator() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Builder Form */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs space-y-5">
+            <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs space-y-5">
               <div>
                 <label htmlFor="qg-title" className="block text-xs font-semibold mb-1.5">
                   Quiz Title
@@ -271,12 +271,12 @@ export function QuizGenerator() {
                   value={quizTitle}
                   onChange={(e) => setQuizTitle(e.target.value)}
                   placeholder="e.g. Biology Chapter 5 Self-Test"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold text-[#102A27] dark:text-white"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
-              <form onSubmit={handleAddQuestionToDraft} className="space-y-4 pt-3 border-t border-teal-900/10 dark:border-teal-200/10">
-                <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+              <form onSubmit={handleAddQuestionToDraft} className="space-y-4 pt-3 border-t border-[#DCE3F2] dark:border-indigo-300/15">
+                <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                   Add Question to Quiz
                 </h2>
 
@@ -290,7 +290,7 @@ export function QuizGenerator() {
                     value={qPrompt}
                     onChange={(e) => setQPrompt(e.target.value)}
                     placeholder="Enter your question..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
                   />
                 </div>
 
@@ -306,7 +306,7 @@ export function QuizGenerator() {
                         checked={qCorrect === idx}
                         onChange={() => setQCorrect(idx)}
                         aria-label={`Mark option ${String.fromCharCode(65 + idx)} as correct`}
-                        className="accent-[#0F766E] w-4 h-4 shrink-0"
+                        className="accent-[#4F46E5] w-4 h-4 shrink-0"
                       />
                       <span className="font-mono text-xs font-bold text-[#64748B] w-5">
                         {String.fromCharCode(65 + idx)}.
@@ -316,7 +316,7 @@ export function QuizGenerator() {
                         value={opt}
                         onChange={(e) => handleOptionChange(idx, e.target.value)}
                         placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                        className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                        className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
                       />
                     </div>
                   ))}
@@ -332,7 +332,7 @@ export function QuizGenerator() {
                     value={qExplanation}
                     onChange={(e) => setQExplanation(e.target.value)}
                     placeholder="Briefly explain why this answer is correct..."
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
                   />
                 </div>
 
@@ -343,7 +343,7 @@ export function QuizGenerator() {
                 )}
 
                 {builderNotice && (
-                  <p role="status" className="text-sm font-semibold text-[#0F766E] dark:text-[#A3E635]">
+                  <p role="status" className="text-sm font-semibold text-[#4F46E5] dark:text-[#EAB308]">
                     {builderNotice}
                   </p>
                 )}
@@ -351,7 +351,7 @@ export function QuizGenerator() {
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add Question ({draftQuestions.length})</span>
@@ -359,7 +359,7 @@ export function QuizGenerator() {
                   <button
                     type="button"
                     onClick={handleSaveQuiz}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#043729] text-[#A3E635] text-sm font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#312E81] hover:bg-[#043729] text-[#EAB308] text-sm font-bold transition-colors"
                   >
                     <Save className="w-4 h-4" />
                     <span>{editingQuizId ? 'Update Saved Quiz' : 'Save Quiz Locally'}</span>
@@ -370,25 +370,25 @@ export function QuizGenerator() {
 
             {/* Draft Questions Preview */}
             {draftQuestions.length > 0 && (
-              <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-                <h3 className="text-base font-bold text-[#102A27] dark:text-white mb-4">
+              <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+                <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white mb-4">
                   Draft Questions ({draftQuestions.length})
                 </h3>
                 <ol className="space-y-3">
                   {draftQuestions.map((q, idx) => (
                     <li
                       key={q.id}
-                      className="rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-4 flex items-start justify-between gap-3"
+                      className="rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-4 flex items-start justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-[#102A27] dark:text-white">
+                        <p className="text-sm font-bold text-[#1E1B4B] dark:text-white">
                           {idx + 1}. {q.prompt}
                         </p>
-                        <p className="text-xs text-[#0F766E] dark:text-[#A3E635] font-semibold">
+                        <p className="text-xs text-[#4F46E5] dark:text-[#EAB308] font-semibold">
                           Correct: {q.options[q.correctIndex]}
                         </p>
                         {q.explanation && (
-                          <p className="text-xs text-[#64748B] dark:text-teal-200/70">
+                          <p className="text-xs text-[#64748B] dark:text-indigo-200/70">
                             Explanation: {q.explanation}
                           </p>
                         )}
@@ -411,13 +411,13 @@ export function QuizGenerator() {
           </div>
 
           {/* Right: Saved Quizzes Library */}
-          <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 h-fit space-y-4">
-            <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+          <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 h-fit space-y-4">
+            <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
               Saved Quizzes ({savedQuizzes.length})
             </h2>
 
             {savedQuizzes.length === 0 ? (
-              <p className="text-sm text-[#64748B] dark:text-teal-200/70">
+              <p className="text-sm text-[#64748B] dark:text-indigo-200/70">
                 No quizzes saved yet. Build and save your first custom quiz on the left.
               </p>
             ) : (
@@ -425,13 +425,13 @@ export function QuizGenerator() {
                 {savedQuizzes.map((quiz) => (
                   <li
                     key={quiz.id}
-                    className="rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-4 space-y-3"
+                    className="rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-4 space-y-3"
                   >
                     <div>
-                      <p className="text-sm font-bold text-[#102A27] dark:text-white">
+                      <p className="text-sm font-bold text-[#1E1B4B] dark:text-white">
                         {quiz.title}
                       </p>
-                      <p className="text-xs text-[#64748B] dark:text-teal-200/70 font-mono tabular-nums mt-0.5">
+                      <p className="text-xs text-[#64748B] dark:text-indigo-200/70 font-mono tabular-nums mt-0.5">
                         {quiz.questions.length}{' '}
                         {quiz.questions.length === 1 ? 'question' : 'questions'}
                       </p>
@@ -440,7 +440,7 @@ export function QuizGenerator() {
                       <button
                         type="button"
                         onClick={() => startTakingQuiz(quiz.id)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#064E3B] text-white text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#312E81] text-white text-xs font-semibold"
                       >
                         <Play className="w-3.5 h-3.5" />
                         <span>Take Quiz</span>
@@ -448,14 +448,14 @@ export function QuizGenerator() {
                       <button
                         type="button"
                         onClick={() => loadQuizIntoBuilder(quiz)}
-                        className="px-3 py-1.5 rounded-lg border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold hover:border-[#0F766E]"
+                        className="px-3 py-1.5 rounded-lg border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold hover:border-[#4F46E5]"
                       >
                         Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => exportQuizText(quiz)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold hover:border-[#0F766E]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold hover:border-[#4F46E5]"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>TXT</span>
@@ -478,9 +478,9 @@ export function QuizGenerator() {
       ) : activeQuiz ? (
         <div className="space-y-6">
           {/* Quiz Selector + Score Banner */}
-          <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <label htmlFor="qg-select" className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1">
+              <label htmlFor="qg-select" className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1">
                 Active Quiz
               </label>
               <select
@@ -491,7 +491,7 @@ export function QuizGenerator() {
                   setSelectedAnswers({});
                   setSubmitted(false);
                 }}
-                className="px-3.5 py-2 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-bold text-[#102A27] dark:text-white"
+                className="px-3.5 py-2 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-bold text-[#1E1B4B] dark:text-white"
               >
                 {savedQuizzes.map((q) => (
                   <option key={q.id} value={q.id}>
@@ -502,9 +502,9 @@ export function QuizGenerator() {
             </div>
 
             {submitted && (
-              <div className="rounded-xl bg-gradient-to-r from-[#064E3B] to-[#0F766E] text-white px-5 py-3 text-right">
-                <p className="text-xs text-teal-100/85">Final Score</p>
-                <p className="text-2xl font-extrabold font-mono tabular-nums text-[#A3E635]">
+              <div className="rounded-xl bg-gradient-to-r from-[#312E81] to-[#4F46E5] text-white px-5 py-3 text-right">
+                <p className="text-xs text-indigo-100/85">Final Score</p>
+                <p className="text-2xl font-extrabold font-mono tabular-nums text-[#EAB308]">
                   {scoreCount} / {activeQuiz.questions.length} (
                   {Math.round((scoreCount / activeQuiz.questions.length) * 100)}%)
                 </p>
@@ -520,17 +520,17 @@ export function QuizGenerator() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 space-y-4"
+                  className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+                    <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                       {qIdx + 1}. {q.prompt}
                     </h3>
                     {submitted && (
                       <span
                         className={`inline-flex items-center gap-1 text-xs font-bold shrink-0 ${
                           isCorrect
-                            ? 'text-[#0F766E] dark:text-[#A3E635]'
+                            ? 'text-[#4F46E5] dark:text-[#EAB308]'
                             : 'text-red-600 dark:text-red-400'
                         }`}
                       >
@@ -554,10 +554,10 @@ export function QuizGenerator() {
                       const isPicked = picked === optIdx;
                       const isRightOption = optIdx === q.correctIndex;
                       let stateStyle =
-                        'bg-[#F0FDFA]/50 dark:bg-[#071C1A] border-teal-900/12 dark:border-teal-200/15 hover:border-[#0F766E]';
+                        'bg-[#F5F7FF]/50 dark:bg-[#0B1020] border-[#DCE3F2] dark:border-indigo-300/20 hover:border-[#4F46E5]';
                       if (!submitted && isPicked) {
                         stateStyle =
-                          'bg-[#0F766E] text-white border-[#0F766E]';
+                          'bg-[#4F46E5] text-white border-[#4F46E5]';
                       } else if (submitted && isRightOption) {
                         stateStyle =
                           'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-600 text-emerald-900 dark:text-emerald-200';
@@ -589,7 +589,7 @@ export function QuizGenerator() {
                   </div>
 
                   {submitted && q.explanation && (
-                    <div className="rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-3.5 text-xs sm:text-sm text-[#102A27] dark:text-teal-100">
+                    <div className="rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-3.5 text-xs sm:text-sm text-[#1E1B4B] dark:text-indigo-100">
                       <strong>Explanation:</strong> {q.explanation}
                     </div>
                   )}
@@ -603,7 +603,7 @@ export function QuizGenerator() {
               <button
                 type="button"
                 onClick={() => setSubmitted(true)}
-                className="px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-bold transition-colors"
+                className="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-bold transition-colors"
               >
                 Submit Quiz &amp; View Score
               </button>
@@ -614,7 +614,7 @@ export function QuizGenerator() {
                   setSelectedAnswers({});
                   setSubmitted(false);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-bold transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retake Quiz</span>
@@ -623,14 +623,14 @@ export function QuizGenerator() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-dashed border-teal-900/15 dark:border-teal-200/15 p-12 text-center">
-          <p className="text-base font-bold text-[#102A27] dark:text-white mb-2">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 p-12 text-center">
+          <p className="text-base font-bold text-[#1E1B4B] dark:text-white mb-2">
             No saved quizzes yet
           </p>
           <button
             type="button"
             onClick={() => setTab('build')}
-            className="px-5 py-2.5 rounded-xl bg-[#0F766E] text-white text-sm font-semibold"
+            className="px-5 py-2.5 rounded-xl bg-[#4F46E5] text-white text-sm font-semibold"
           >
             Create Your First Quiz
           </button>

@@ -175,15 +175,15 @@ export function NotesOrganizer() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Sidebar: Search + Subject Filter + Notes List */}
-      <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-5 flex flex-col space-y-4">
+      <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5 flex flex-col space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
             Saved Notes ({notes.length})
           </h2>
           <button
             type="button"
             onClick={startNewNote}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-xs font-semibold transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Note</span>
@@ -198,7 +198,7 @@ export function NotesOrganizer() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search notes..."
             aria-label="Search saved notes"
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs sm:text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs sm:text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
           />
         </div>
 
@@ -206,7 +206,7 @@ export function NotesOrganizer() {
           value={subjectFilter}
           onChange={(e) => setSubjectFilter(e.target.value)}
           aria-label="Filter notes by subject"
-          className="w-full px-3 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-white"
+          className="w-full px-3 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-white"
         >
           <option value="all">All Subjects ({notes.length})</option>
           {subjects.map((subj) => (
@@ -218,8 +218,8 @@ export function NotesOrganizer() {
 
         <div className="flex-1 max-h-[420px] overflow-y-auto space-y-2 pr-1">
           {filteredNotes.length === 0 ? (
-            <div className="py-8 px-4 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-              <p className="text-xs font-semibold text-[#102A27] dark:text-white">
+            <div className="py-8 px-4 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+              <p className="text-xs font-semibold text-[#1E1B4B] dark:text-white">
                 No notes match your filter
               </p>
             </div>
@@ -231,8 +231,8 @@ export function NotesOrganizer() {
                   key={note.id}
                   className={`rounded-xl border p-3 transition-colors ${
                     active
-                      ? 'bg-[#0F766E]/10 dark:bg-[#14B8A6]/15 border-[#0F766E] dark:border-[#14B8A6]'
-                      : 'bg-[#F0FDFA]/50 dark:bg-[#071C1A]/60 border-teal-900/8 dark:border-teal-200/10 hover:border-[#0F766E]/50'
+                      ? 'bg-[#4F46E5]/10 dark:bg-[#06B6D4]/15 border-[#4F46E5] dark:border-[#06B6D4]'
+                      : 'bg-[#F5F7FF]/50 dark:bg-[#0B1020]/60 border-[#DCE3F2] dark:border-indigo-300/15 hover:border-[#4F46E5]/50'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -241,13 +241,13 @@ export function NotesOrganizer() {
                       onClick={() => selectNote(note)}
                       className="text-left flex-1 min-w-0"
                     >
-                      <p className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                      <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                         {note.subject}
                       </p>
-                      <p className="text-sm font-bold text-[#102A27] dark:text-white truncate mt-0.5">
+                      <p className="text-sm font-bold text-[#1E1B4B] dark:text-white truncate mt-0.5">
                         {note.title}
                       </p>
-                      <p className="text-xs text-[#64748B] dark:text-teal-200/65 line-clamp-2 mt-1">
+                      <p className="text-xs text-[#64748B] dark:text-indigo-200/65 line-clamp-2 mt-1">
                         {note.content || 'Empty note'}
                       </p>
                     </button>
@@ -270,7 +270,7 @@ export function NotesOrganizer() {
           type="button"
           onClick={handleExportAll}
           disabled={notes.length === 0}
-          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export All Notes (.txt)</span>
@@ -280,10 +280,10 @@ export function NotesOrganizer() {
       {/* Main Editor */}
       <form
         onSubmit={handleSave}
-        className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs flex flex-col space-y-4"
+        className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs flex flex-col space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white">
             {selectedId ? 'Edit Study Note' : 'Create New Study Note'}
           </h2>
           <div className="flex items-center gap-2">
@@ -291,14 +291,14 @@ export function NotesOrganizer() {
               type="button"
               onClick={handleCopyCurrent}
               disabled={!title && !content}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#4F46E5]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-xs font-semibold transition-colors"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save Note</span>
@@ -317,7 +317,7 @@ export function NotesOrganizer() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Organic Chemistry Reaction Summary"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
@@ -331,7 +331,7 @@ export function NotesOrganizer() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Chemistry"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
         </div>
@@ -346,7 +346,7 @@ export function NotesOrganizer() {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write lecture takeaways, key definitions, equations, or revision bullet points..."
-            className="w-full flex-1 px-4 py-3 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm leading-relaxed text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+            className="w-full flex-1 px-4 py-3 rounded-xl bg-[#F5F7FF]/50 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm leading-relaxed text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
           />
         </div>
 
@@ -357,7 +357,7 @@ export function NotesOrganizer() {
         )}
 
         {savedNotice && (
-          <p role="status" className="text-sm font-semibold text-[#0F766E] dark:text-[#A3E635]">
+          <p role="status" className="text-sm font-semibold text-[#4F46E5] dark:text-[#EAB308]">
             {savedNotice}
           </p>
         )}

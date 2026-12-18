@@ -144,9 +144,9 @@ export function StudyPlanner() {
       {/* Add Goal Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs"
+        className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs"
       >
-        <h2 className="text-lg font-bold text-[#102A27] dark:text-white mb-4">
+        <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white mb-4">
           Add Study Goal or Topic
         </h2>
 
@@ -154,7 +154,7 @@ export function StudyPlanner() {
           <div className="lg:col-span-2">
             <label
               htmlFor="sp-title"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Study Goal / Topic
             </label>
@@ -164,14 +164,14 @@ export function StudyPlanner() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Finish Integration by Parts exercises"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="sp-subject"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Subject
             </label>
@@ -181,7 +181,7 @@ export function StudyPlanner() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Mathematics"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
@@ -189,7 +189,7 @@ export function StudyPlanner() {
             <div>
               <label
                 htmlFor="sp-deadline"
-                className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+                className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
               >
                 Deadline
               </label>
@@ -198,14 +198,14 @@ export function StudyPlanner() {
                 type="date"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
-                className="w-full px-2.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+                className="w-full px-2.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="sp-priority"
-                className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+                className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
               >
                 Priority
               </label>
@@ -213,7 +213,7 @@ export function StudyPlanner() {
                 id="sp-priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as 'High' | 'Medium' | 'Low')}
-                className="w-full px-2.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+                className="w-full px-2.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
               >
                 <option value="High">High</option>
                 <option value="Medium">Medium</option>
@@ -232,7 +232,7 @@ export function StudyPlanner() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Study Goal</span>
@@ -243,16 +243,16 @@ export function StudyPlanner() {
               type="button"
               onClick={handleCopy}
               disabled={goals.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#4F46E5]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy Plan'}</span>
             </button>
             <button
               type="button"
               onClick={() => downloadTextFile('rajstudybox-study-plan.txt', exportText())}
               disabled={goals.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export TXT</span>
@@ -271,32 +271,32 @@ export function StudyPlanner() {
       </form>
 
       {/* Progress Dashboard */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
           <div>
-            <h2 className="text-base font-bold text-[#102A27] dark:text-white">
+            <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
               Overall Study Progress
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-0.5 tabular-nums">
+            <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-0.5 tabular-nums">
               {completedCount} of {goals.length} goals completed · {goals.length - completedCount} remaining
             </p>
           </div>
-          <span className="text-2xl font-extrabold font-mono tabular-nums text-[#0F766E] dark:text-[#A3E635]">
+          <span className="text-2xl font-extrabold font-mono tabular-nums text-[#4F46E5] dark:text-[#EAB308]">
             {progressPercent}%
           </span>
         </div>
-        <div className="w-full h-3 rounded-full bg-[#F0FDFA] dark:bg-[#071C1A] overflow-hidden border border-teal-900/10 dark:border-teal-200/10">
+        <div className="w-full h-3 rounded-full bg-[#F5F7FF] dark:bg-[#0B1020] overflow-hidden border border-[#DCE3F2] dark:border-indigo-300/15">
           <div
-            className="h-full bg-gradient-to-r from-[#0F766E] to-[#14B8A6] transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Filters & Goals List */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 w-fit">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 w-fit">
             {(['all', 'pending', 'completed'] as const).map((tab) => (
               <button
                 key={tab}
@@ -304,8 +304,8 @@ export function StudyPlanner() {
                 onClick={() => setStatusFilter(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
                   statusFilter === tab
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-[#64748B] dark:text-teal-200/70 hover:text-[#102A27] dark:hover:text-white'
+                    ? 'bg-[#4F46E5] text-white'
+                    : 'text-[#64748B] dark:text-indigo-200/70 hover:text-[#1E1B4B] dark:hover:text-white'
                 }`}
               >
                 {tab}
@@ -314,14 +314,14 @@ export function StudyPlanner() {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="sp-filter-subj" className="text-xs font-semibold text-[#64748B] dark:text-teal-200/70">
+            <label htmlFor="sp-filter-subj" className="text-xs font-semibold text-[#64748B] dark:text-indigo-200/70">
               Subject:
             </label>
             <select
               id="sp-filter-subj"
               value={subjectFilter}
               onChange={(e) => setSubjectFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-xs font-medium text-[#102A27] dark:text-white"
+              className="px-3 py-1.5 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-medium text-[#1E1B4B] dark:text-white"
             >
               <option value="all">All Subjects</option>
               {subjects.map((s) => (
@@ -334,16 +334,16 @@ export function StudyPlanner() {
         </div>
 
         {filteredGoals.length === 0 ? (
-          <div className="py-10 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-            <p className="text-sm font-semibold text-[#102A27] dark:text-white">
+          <div className="py-10 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+            <p className="text-sm font-semibold text-[#1E1B4B] dark:text-white">
               No study goals match this view
             </p>
-            <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
+            <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
               Add a new goal above or switch filters to see your full plan.
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-teal-900/8 dark:divide-teal-200/10">
+          <ul className="divide-y divide-[#DCE3F2] dark:divide-indigo-300/15">
             {filteredGoals.map((goal) => {
               const isOverdue = !goal.completed && goal.deadline < todayStr;
               return (
@@ -357,22 +357,22 @@ export function StudyPlanner() {
                     className="flex items-start gap-3 text-left flex-1 min-w-0 group"
                   >
                     {goal.completed ? (
-                      <CheckCircle2 className="w-5 h-5 text-[#0F766E] dark:text-[#A3E635] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#4F46E5] dark:text-[#EAB308] shrink-0 mt-0.5" />
                     ) : (
-                      <Circle className="w-5 h-5 text-[#64748B] group-hover:text-[#0F766E] shrink-0 mt-0.5" />
+                      <Circle className="w-5 h-5 text-[#64748B] group-hover:text-[#4F46E5] shrink-0 mt-0.5" />
                     )}
                     <div className="min-w-0">
                       <p
                         className={`text-sm sm:text-base font-semibold ${
                           goal.completed
-                            ? 'line-through text-[#64748B] dark:text-teal-200/50'
-                            : 'text-[#102A27] dark:text-white'
+                            ? 'line-through text-[#64748B] dark:text-indigo-200/50'
+                            : 'text-[#1E1B4B] dark:text-white'
                         }`}
                       >
                         {goal.title}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
-                        <span className="font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
+                        <span className="font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                           {goal.subject}
                         </span>
                         <span aria-hidden="true">·</span>

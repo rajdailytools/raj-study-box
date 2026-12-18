@@ -1,4 +1,5 @@
 import type { CategorySlug } from './categories';
+import { COUNTRIES, type CountrySlug } from './countries';
 
 export type ToolIconName =
   | 'CalendarRange'
@@ -18,7 +19,29 @@ export type ToolIconName =
   | 'NotebookPen'
   | 'Layers'
   | 'CircleHelp'
-  | 'CheckSquare';
+  | 'CheckSquare'
+  | 'ArrowLeftRight'
+  | 'CalendarCheck'
+  | 'CalendarDays'
+  | 'TrendingUp'
+  | 'Calculator';
+
+export type ToolType =
+  | 'calculator'
+  | 'planner'
+  | 'converter'
+  | 'generator'
+  | 'tracker'
+  | 'productivity';
+
+export type AcademicLevel =
+  | 'school'
+  | 'college'
+  | 'university'
+  | 'competitive-exams'
+  | 'professional-learning';
+
+export type ToolStatus = 'published' | 'draft';
 
 export interface ToolFAQ {
   question: string;
@@ -32,11 +55,23 @@ export interface StudyToolMeta {
   longDescription: string;
   seoTitle: string;
   metaDescription: string;
+  canonicalUrl: string;
   category: CategorySlug;
   secondaryCategories?: CategorySlug[];
+  countries: CountrySlug[];
+  toolType: ToolType;
+  academicLevels: AcademicLevel[];
+  examTypes: string[];
   keywords: string[];
   icon: ToolIconName;
+  featured?: boolean;
   popular?: boolean;
+  recentlyAdded?: boolean;
+  addedAt: string;
+  status: ToolStatus;
+  formulaNote?: string;
+  importantNotes?: string[];
+  guideUrl?: string;
   howToUse: string[];
   exampleTitle: string;
   exampleSummary: string;
@@ -46,939 +81,1475 @@ export interface StudyToolMeta {
   privacyNote: string;
 }
 
+export const TOOL_TYPE_LABELS: Record<ToolType, string> = {
+  calculator: 'Calculators',
+  planner: 'Planners',
+  converter: 'Converters',
+  generator: 'Generators',
+  tracker: 'Trackers',
+  productivity: 'Productivity Tools',
+};
+
+export const ACADEMIC_LEVEL_LABELS: Record<AcademicLevel, string> = {
+  school: 'School',
+  college: 'College',
+  university: 'University',
+  'competitive-exams': 'Competitive Exams',
+  'professional-learning': 'Professional Learning',
+};
+
+const ALL_COUNTRIES: CountrySlug[] = COUNTRIES.map((c) => c.slug);
+const BASE_URL = 'https://rajstudybox.online';
+
 export const STUDY_TOOLS: StudyToolMeta[] = [
   {
     slug: 'study-timetable-maker',
-    name: 'Study Timetable Maker',
+    name: 'Study Timetable Generator',
     shortDescription:
-      'Create a structured weekly study timetable with custom subjects, time slots, print view, and instant export.',
+      'Generate and edit a structured weekly study timetable with custom subjects, time slots, print view, and CSV export.',
     longDescription:
-      'Design a clear, balanced weekly study timetable tailored to your school, college, or competitive exam routine. Add subjects, assign weekdays and start/end times, edit sessions anytime, and print or download your finished schedule.',
-    seoTitle: 'Study Timetable Maker – Free Weekly Study Schedule Builder | RajStudyBox',
+      'Design or auto-generate a balanced weekly study timetable tailored to your school, college, or competitive exam routine. Add subjects manually or generate starter slots, edit weekdays and start/end times anytime, and print or export your schedule.',
+    seoTitle: 'Study Timetable Generator – Free Weekly Schedule Builder | RajStudyBox',
     metaDescription:
-      'Create, edit, print, and export a weekly study timetable online for free. Organize subjects, weekdays, and daily study blocks with RajStudyBox.',
+      'Generate, customize, print, and export a weekly study timetable online for free. Organize subjects, weekdays, and daily study blocks on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/study-timetable-maker`,
     category: 'study-planning',
-    keywords: ['timetable', 'weekly schedule', 'study routine', 'planner', 'print timetable'],
+    secondaryCategories: ['time-management', 'school-tools', 'university-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'generator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Board Exams', 'Semester Finals', 'SAT / ACT', 'JEE / NEET', 'GCSE / A-Level'],
+    keywords: ['timetable generator', 'study timetable maker', 'weekly schedule', 'study routine', 'print timetable'],
     icon: 'CalendarRange',
+    featured: true,
     popular: true,
-    howToUse: [
-      'Enter a subject name and optional topic or room label.',
-      'Choose the weekday along with the session start time and end time.',
-      'Click Add Session to place the study block onto your weekly grid.',
-      'Edit or remove sessions as your workload changes, then print or export the schedule as CSV or text.',
+    addedAt: '2026-11-01',
+    status: 'published',
+    importantNotes: [
+      'Schedules generated in this tool are planning aids and should be adjusted to your personal energy levels and school commitments.',
+      'No automated timetable guarantees exam outcomes—consistent review and rest remain essential.',
     ],
-    exampleTitle: 'Example: High School Board Exam Weekly Plan',
+    howToUse: [
+      'Enter a subject name and optional topic or study focus.',
+      'Choose the weekday along with the session start time and end time.',
+      'Click Add Session to place the block onto your editable weekly grid.',
+      'Edit or remove sessions anytime, then print or export the schedule as CSV or text.',
+    ],
+    exampleTitle: 'Example: Balanced Weekly Exam Timetable',
     exampleSummary:
-      'Schedule Mathematics (Mon, Wed, Fri from 06:30 to 08:00), Physics (Tue, Thu from 17:00 to 18:30), and Chemistry Revision (Sat from 10:00 to 12:00) to balance heavy subjects across the week without burnout.',
+      'Schedule Mathematics (Mon, Wed, Fri 06:30–08:00), Physics (Tue, Thu 17:00–18:30), and Chemistry Revision (Sat 10:00–12:00) to balance analytical and memorization subjects across the week.',
     benefits: [
-      'Visualizes your entire Monday-to-Sunday commitment at a glance.',
-      'Automatically prevents overlapping confusion by sorting sessions chronologically.',
-      'Supports clean print formatting and CSV/text export for offline reference.',
-      'Saves automatically in your browser so your timetable stays ready on return.',
+      'Visualizes your Monday-to-Sunday study blocks clearly.',
+      'Allows editing and reorganizing every generated or manual session.',
+      'Supports clean print formatting and CSV/text export.',
+      'Persists automatically inside browser localStorage.',
     ],
     faqs: [
       {
         question: 'Can I edit or remove a session after adding it?',
         answer:
-          'Yes. Every session card includes quick Edit and Delete controls so you can adjust times, weekdays, or subjects in seconds.',
+          'Yes. Every session card includes quick Edit and Delete controls so you can adjust times, weekdays, or subjects anytime.',
       },
       {
-        question: 'Will my timetable disappear if I refresh the page?',
+        question: 'Will my timetable stay saved if I refresh the browser?',
         answer:
-          'No. Your sessions are stored locally in your browser via localStorage until you reset or clear browser storage.',
+          'Yes. Sessions are stored locally in your browser via localStorage until you reset or clear browser storage.',
       },
       {
         question: 'Can I print my timetable for my study desk?',
         answer:
-          'Yes. Click Print Timetable to open a clean, printer-friendly weekly layout without navigation clutter.',
+          'Yes. Click Print Timetable for a clean, distraction-free weekly layout.',
       },
     ],
-    relatedSlugs: ['study-planner', 'revision-planner', 'study-hours-calculator'],
+    relatedSlugs: ['weekly-study-planner', 'daily-study-planner', 'study-hours-calculator'],
     privacyNote:
-      'Your weekly timetable is saved strictly inside your own browser localStorage and is never uploaded to external servers.',
+      'Your weekly timetable is saved strictly inside your local browser storage and never uploaded externally.',
   },
   {
-    slug: 'study-planner',
-    name: 'Study Planner',
+    slug: 'daily-study-planner',
+    name: 'Daily Study Planner',
     shortDescription:
-      'Organize study goals, break subjects into actionable topics, set deadlines, and track completion progress.',
+      'Plan today’s study blocks, priorities, breaks, and subject tasks with editable time slots and completion tracking.',
     longDescription:
-      'Stay on top of assignments, coursework, and exam chapters with a focused student study planner. Group tasks by subject, assign target deadlines and priorities, check off completed topics, and track your overall completion rate locally.',
-    seoTitle: 'Free Online Study Planner – Organize Goals, Subjects & Deadlines | RajStudyBox',
+      'Structure a productive single-day study schedule with morning, afternoon, and evening focus blocks. Assign subjects, durations, and priority levels, check off finished tasks, and keep breaks clearly visible.',
+    seoTitle: 'Daily Study Planner – Free Day Schedule & Task Organizer | RajStudyBox',
     metaDescription:
-      'Plan your study goals, subjects, topics, and deadlines online for free. Track completed study tasks locally in your browser with RajStudyBox.',
+      'Create an editable daily study plan with time blocks, priorities, break reminders, and completion tracking free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/daily-study-planner`,
     category: 'study-planning',
-    keywords: ['study planner', 'study goals', 'homework tracker', 'task list', 'deadlines'],
-    icon: 'ListChecks',
+    secondaryCategories: ['academic-productivity', 'school-tools', 'time-management'],
+    countries: ALL_COUNTRIES,
+    toolType: 'planner',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Daily Homework', 'Test Prep', 'University Assignments', 'Competitive Prep'],
+    keywords: ['daily study planner', 'day planner', 'daily schedule', 'study blocks', 'to-do planner'],
+    icon: 'CalendarCheck',
+    featured: true,
     popular: true,
-    howToUse: [
-      'Enter your study goal or topic title alongside the subject name.',
-      'Select a target deadline date and priority level (High, Medium, or Low).',
-      'Click Add Study Goal to save it to your active checklist.',
-      'Filter by subject or status and tick completed tasks to watch your progress meter update.',
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    importantNotes: [
+      'Include short rest breaks between intensive blocks to prevent cognitive fatigue.',
+      'Plans are fully editable and stored locally on your device.',
     ],
-    exampleTitle: 'Example: Semester Midterm Sprint',
+    howToUse: [
+      'Choose your study block start time, duration in minutes, and subject or focus area.',
+      'Enter the specific task you want to finish and select its priority.',
+      'Click Add Daily Block to insert it chronologically into today’s plan.',
+      'Check off completed blocks and review your planned vs. completed minutes.',
+    ],
+    exampleTitle: 'Example: 4-Hour Focused Exam Prep Day',
     exampleSummary:
-      'Add "Data Structures – Binary Trees & Traversals" (High priority, due Friday) and "Microeconomics – Elasticity Practice Sheet" (Medium priority, due Sunday) to keep daily study sessions intentional.',
+      'Schedule 08:30–10:00 Mathematics Problem Set (High), 10:15–11:30 Biology Chapter Summary (Medium), and 16:00–17:15 Practice Quiz Review (High) for 3h 45m of planned study.',
     benefits: [
-      'Turns overwhelming syllabus chapters into clear, checkable daily tasks.',
-      'Highlights overdue and upcoming deadlines so urgent topics never slip.',
-      'Calculates real-time completion percentages across all subjects.',
-      'Works offline once loaded and persists locally in your browser.',
+      'Automatically orders study blocks chronologically through your day.',
+      'Tracks total planned minutes versus completed focus minutes.',
+      'Supports editing, toggling completion, copying summary, and printing.',
+      'Works offline once loaded using localStorage.',
     ],
     faqs: [
       {
-        question: 'Can I filter my study plan by a specific subject?',
+        question: 'Can I edit or reschedule a block during the day?',
         answer:
-          'Yes. Use the subject selector and status filter tabs (All, Pending, Completed) to focus on one subject at a time.',
+          'Yes. Click Edit on any block to change its start time, duration, priority, or task description.',
       },
       {
-        question: 'Can I export my study plan checklist?',
+        question: 'Does the Daily Study Planner reset automatically every midnight?',
         answer:
-          'Yes. You can copy your checklist summary or download it as a plain text file anytime.',
-      },
-      {
-        question: 'Do I need to create an account to save my study tasks?',
-        answer:
-          'No account is required. All goals and progress are saved automatically on your device.',
+          'No, your plan stays saved until you clear completed items or reset the day so unfinished tasks are never lost unexpectedly.',
       },
     ],
-    relatedSlugs: ['study-timetable-maker', 'revision-planner', 'exam-preparation-tracker'],
+    relatedSlugs: ['weekly-study-planner', 'pomodoro-study-timer', 'study-goal-tracker'],
     privacyNote:
-      'All study goals, subjects, and completion records remain exclusively on your local device via browser storage.',
+      'All daily study blocks remain privately inside your browser storage.',
   },
   {
-    slug: 'revision-planner',
-    name: 'Revision Planner',
+    slug: 'weekly-study-planner',
+    name: 'Weekly Study Planner',
     shortDescription:
-      'Schedule chapter revisions by date, track completed rounds, and stay ahead of upcoming review sessions.',
+      'Allocate weekly study hours by subject from Monday to Sunday, edit tasks per day, and track weekly targets.',
     longDescription:
-      'Build lasting memory recall by scheduling structured chapter revisions before exams. Log subjects, chapters, and target revision dates, monitor today’s and upcoming review tasks, and mark completed revision cycles.',
-    seoTitle: 'Revision Planner – Schedule Chapter Reviews & Daily Revision Tasks | RajStudyBox',
+      'Map out your entire week across seven days with subject tags, target minutes, and checkable deliverables. See weekly hours per day and overall weekly completion progress in one clean grid.',
+    seoTitle: 'Weekly Study Planner – 7-Day Subject & Hour Organizer | RajStudyBox',
     metaDescription:
-      'Plan chapter-by-chapter revisions, set review dates, track completed rounds, and view upcoming daily revision tasks with RajStudyBox.',
+      'Organize Monday-to-Sunday study tasks, target hours, and subject priorities with the free Weekly Study Planner on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/weekly-study-planner`,
     category: 'study-planning',
-    secondaryCategories: ['exam-preparation'],
-    keywords: ['revision planner', 'spaced repetition', 'chapter review', 'exam revision'],
-    icon: 'RotateCcw',
-    howToUse: [
-      'Enter the subject name and specific chapter or unit you want to revise.',
-      'Pick the planned revision date and optional confidence level.',
-      'Click Add Revision Task to place it into your chronological revision schedule.',
-      'Check off completed revisions and review the Today & Upcoming view daily.',
-    ],
-    exampleTitle: 'Example: Three-Pass Biology Revision Plan',
-    exampleSummary:
-      'Schedule "Cell Division & Mitosis" on Day 1, Day 4, and Day 10 before your final exam to reinforce retention without last-minute cramming.',
-    benefits: [
-      'Separates overdue, today, and upcoming revisions so you know what to review first.',
-      'Tracks revision round counts so difficult chapters get extra attention.',
-      'Keeps every chapter organized by subject and date.',
-      'Persists automatically in localStorage with one-click export.',
-    ],
-    faqs: [
-      {
-        question: 'How does the Revision Planner differ from the Study Planner?',
-        answer:
-          'The Revision Planner focuses specifically on revisiting studied chapters on scheduled dates and tracking how many revision rounds you have completed.',
-      },
-      {
-        question: 'Can I schedule quick follow-up revisions for a chapter?',
-        answer:
-          'Yes. Each item includes a "+3 Days" or "+7 Days" quick reschedule option after you complete a review round.',
-      },
-      {
-        question: 'Is my revision data private?',
-        answer:
-          'Yes. All revision chapters and dates stay inside your browser storage.',
-      },
-    ],
-    relatedSlugs: ['exam-preparation-tracker', 'flashcard-maker', 'study-planner'],
-    privacyNote:
-      'Your chapters, subjects, and revision history are stored only in your browser and never transmitted anywhere.',
-  },
-  {
-    slug: 'exam-preparation-tracker',
-    name: 'Exam Preparation Tracker',
-    shortDescription:
-      'Track your full syllabus by exam, mark completed vs. pending topics, and visualize preparation readiness.',
-    longDescription:
-      'Measure exactly how ready you are for your upcoming test. Create dedicated exam profiles, list every syllabus topic, toggle completed chapters, and view a clean readiness dashboard showing completed topics, pending topics, and overall preparation percentage.',
-    seoTitle: 'Exam Preparation Tracker – Syllabus Progress Dashboard | RajStudyBox',
-    metaDescription:
-      'Track exam syllabus topics, completed vs pending chapters, and real-time preparation percentage with RajStudyBox Exam Preparation Tracker.',
-    category: 'exam-preparation',
-    secondaryCategories: ['study-planning'],
-    keywords: ['exam tracker', 'syllabus tracker', 'preparation percentage', 'exam readiness'],
-    icon: 'ClipboardCheck',
+    secondaryCategories: ['academic-productivity', 'university-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'planner',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Weekly Coursework', 'Semester Modules', 'Entrance Prep'],
+    keywords: ['weekly study planner', '7 day planner', 'weekly hours', 'subject planner'],
+    icon: 'CalendarDays',
     popular: true,
-    howToUse: [
-      'Create an exam profile (for example, "Physics Final" or "Entrance Exam 2026") or select an existing one.',
-      'Add syllabus topics under that exam, optionally tagging each with a subject or unit.',
-      'Click any topic to toggle it between Pending and Completed.',
-      'Review the readiness dashboard to inspect your completion percentage and remaining syllabus load.',
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    importantNotes: [
+      'Weekly study plans are flexible guides—rebalance heavier days whenever coursework shifts.',
     ],
-    exampleTitle: 'Example: University Semester Finals Dashboard',
+    howToUse: [
+      'Pick a day of the week (Monday–Sunday) and enter your subject and planned task.',
+      'Set the planned duration in minutes.',
+      'Click Add Weekly Task to add it to that day’s column.',
+      'Edit tasks, check off completed items, or export your weekly summary.',
+    ],
+    exampleTitle: 'Example: 18-Hour Balanced College Week',
     exampleSummary:
-      'Track 24 syllabus topics across Engineering Mathematics. Completing 18 topics immediately shows 75% preparation readiness with 6 pending topics highlighted clearly.',
+      'Assign 2.5 hours Monday–Friday across core lectures and 5.5 hours over the weekend for lab reports and revision, tracking completion day by day.',
     benefits: [
-      'Supports multiple separate exams in a single workspace.',
-      'Gives an objective, honest percentage of syllabus mastery.',
-      'Filters effortlessly between All, Pending, and Completed topics.',
-      'Allows exporting your syllabus checklist as a progress report.',
+      'Displays total planned minutes and completion count for every weekday.',
+      'Lets you edit tasks or move items between days quickly.',
+      'Includes one-click copy and text export for offline printing.',
     ],
     faqs: [
       {
-        question: 'Can I track more than one exam at the same time?',
+        question: 'How is the Weekly Study Planner different from the Study Timetable Generator?',
         answer:
-          'Yes. You can create multiple exams and switch between them at any time while keeping each syllabus separate.',
+          'The Timetable Generator focuses on exact start/end clock slots, whereas the Weekly Study Planner focuses on flexible task checklists and target durations per weekday.',
       },
       {
-        question: 'How is the preparation percentage calculated?',
+        question: 'Can I edit a task after adding it?',
         answer:
-          'Preparation percentage equals (Completed Topics ÷ Total Syllabus Topics) × 100, rounded to one decimal place.',
-      },
-      {
-        question: 'Can I paste multiple topics quickly?',
-        answer:
-          'Yes. You can add topics one by one or use the bulk add box to enter multiple syllabus topics separated by new lines.',
+          'Yes. Every item can be edited, marked complete, or removed.',
       },
     ],
-    relatedSlugs: ['exam-countdown-calculator', 'revision-planner', 'study-planner'],
+    relatedSlugs: ['study-timetable-maker', 'daily-study-planner', 'revision-planner'],
     privacyNote:
-      'Your exams and syllabus checklists are processed and stored locally in your browser with zero server transmission.',
-  },
-  {
-    slug: 'marks-percentage-calculator',
-    name: 'Marks Percentage Calculator',
-    shortDescription:
-      'Calculate overall percentage, total marks obtained, and subject-wise performance across multiple subjects.',
-    longDescription:
-      'Quickly compute exact exam percentages for one subject or an entire report card. Enter obtained marks and maximum marks for each subject, add as many rows as needed, and view overall totals, aggregate percentage, and subject-wise percentages instantly.',
-    seoTitle: 'Marks Percentage Calculator – Subject-Wise & Total Percentage | RajStudyBox',
-    metaDescription:
-      'Calculate total marks, overall percentage, and subject-wise percentages for school and college exams using RajStudyBox free online calculator.',
-    category: 'grade-calculators',
-    keywords: ['marks percentage', 'percentage calculator', 'exam marks', 'score percentage'],
-    icon: 'Percent',
-    popular: true,
-    howToUse: [
-      'Enter the name of each subject (optional), marks obtained, and maximum marks.',
-      'Use Add Subject to include all papers from your exam.',
-      'Review the instant calculation of total obtained marks, total maximum marks, and overall percentage.',
-      'Copy or print the subject-wise summary table for your academic records.',
-    ],
-    exampleTitle: 'Example: 5-Subject Final Report Card',
-    exampleSummary:
-      'With scores of 92/100, 88/100, 79/100, 95/100, and 86/100, total obtained marks equal 440 out of 500, resulting in an overall percentage of 88.00%.',
-    benefits: [
-      'Supports subjects with different maximum marks (e.g., 50, 80, or 100).',
-      'Validates inputs automatically so obtained marks never exceed maximum marks unnoticed.',
-      'Shows highest-scoring and lowest-scoring subjects at a glance.',
-      'Includes instant copy and print summary options.',
-    ],
-    faqs: [
-      {
-        question: 'What formula does the Marks Percentage Calculator use?',
-        answer:
-          'It divides the sum of obtained marks across all subjects by the sum of maximum marks, then multiplies by 100.',
-      },
-      {
-        question: 'Can I mix subjects with 100 maximum marks and 50 maximum marks?',
-        answer:
-          'Yes. Each subject row accepts its own maximum marks value, and the aggregate formula weights totals accurately.',
-      },
-      {
-        question: 'Are decimal marks supported?',
-        answer:
-          'Yes. You can enter fractional scores such as 74.5 out of 80.',
-      },
-    ],
-    relatedSlugs: ['grade-calculator', 'cgpa-calculator', 'gpa-calculator'],
-    privacyNote:
-      'All mark calculations happen directly in your browser. No academic scores are recorded or transmitted externally.',
-  },
-  {
-    slug: 'cgpa-calculator',
-    name: 'CGPA Calculator',
-    shortDescription:
-      'Calculate cumulative GPA across multiple semesters with transparent grading scale and method explanations.',
-    longDescription:
-      'Compute your Cumulative Grade Point Average (CGPA) accurately across semesters using either equal-weight semester averages or credit-weighted semester calculations. Choose your institution’s scale (10.0, 4.0, or 5.0) with clear documentation of the selected method.',
-    seoTitle: 'CGPA Calculator – Multi-Semester Cumulative GPA Tool | RajStudyBox',
-    metaDescription:
-      'Calculate your multi-semester CGPA on a 10-point, 4-point, or 5-point scale with clear weighted and unweighted method explanations on RajStudyBox.',
-    category: 'grade-calculators',
-    keywords: ['cgpa calculator', 'cumulative gpa', 'semester sgpa', 'university cgpa'],
-    icon: 'GraduationCap',
-    popular: true,
-    howToUse: [
-      'Select your grading scale (10.0, 4.0, or 5.0) and choose whether to weight semesters by credits.',
-      'Enter each semester’s SGPA / GPA and, when credit-weighted mode is active, total semester credits.',
-      'Add additional semesters with the Add Semester button.',
-      'Inspect your cumulative CGPA along with a transparent breakdown of the exact formula applied.',
-    ],
-    exampleTitle: 'Example: 4-Semester Credit-Weighted CGPA (10-Point Scale)',
-    exampleSummary:
-      'Sem 1: 8.4 SGPA (20 credits), Sem 2: 8.8 SGPA (22 credits), Sem 3: 9.1 SGPA (24 credits), Sem 4: 8.9 SGPA (22 credits) → Total Credit Points 775.8 ÷ 88 Credits = 8.82 CGPA.',
-    benefits: [
-      'Supports both Simple Average and Credit-Weighted CGPA methods.',
-      'Works cleanly across 10.0, 4.0, and 5.0 grading systems.',
-      'Transparently explains formulas without assuming a single universal CGPA-to-percentage multiplier.',
-      'Allows optional custom percentage multiplier if your university provides an official rule.',
-    ],
-    faqs: [
-      {
-        question: 'Why does RajStudyBox not hardcode one CGPA-to-percentage conversion?',
-        answer:
-          'Different universities and boards use completely different conversion formulas (such as ×9.5, ×10, or custom offset formulas). We avoid guessing and let you optionally enter your institution’s official formula if needed.',
-      },
-      {
-        question: 'Should I use Credit-Weighted or Simple Average mode?',
-        answer:
-          'Most universities calculate CGPA using Credit-Weighted mode (Sum of SGPA × Semester Credits ÷ Total Credits). If every semester carries equal credits, both methods give the same result.',
-      },
-      {
-        question: 'Can I add up to 8 or 10 semesters?',
-        answer:
-          'Yes. You can add as many semesters as your degree program requires.',
-      },
-    ],
-    relatedSlugs: ['gpa-calculator', 'marks-percentage-calculator', 'grade-calculator'],
-    privacyNote:
-      'Your semester grades are calculated locally inside your browser and are never sent to any external server.',
-  },
-  {
-    slug: 'gpa-calculator',
-    name: 'GPA Calculator',
-    shortDescription:
-      'Calculate weighted semester GPA from course credits and grade points across all enrolled subjects.',
-    longDescription:
-      'Determine your exact semester Grade Point Average (GPA) by entering course credits and either letter grades or numerical grade points. Supports 4.0 and 10.0 scales with live weighted quality-point breakdowns.',
-    seoTitle: 'Weighted GPA Calculator – Course Credits & Grade Points | RajStudyBox',
-    metaDescription:
-      'Calculate weighted semester GPA from course credits and grade points on a 4.0 or 10.0 scale with RajStudyBox free online GPA calculator.',
-    category: 'grade-calculators',
-    keywords: ['gpa calculator', 'weighted gpa', 'course credits', 'grade points', 'sgpa'],
-    icon: 'Award',
-    howToUse: [
-      'Choose your institution’s grade point scale (4.0 US/International scale or 10.0 scale).',
-      'Enter each course name, credit hours, and either pick a letter grade or enter exact grade points.',
-      'Add or remove courses to match your semester load.',
-      'View your weighted GPA, total credits, and total quality points immediately.',
-    ],
-    exampleTitle: 'Example: 4-Course College Semester (4.0 Scale)',
-    exampleSummary:
-      'Calculus (4 credits, 3.7), Computer Science (4 credits, 4.0), History (3 credits, 3.3), English (3 credits, 3.7) → 51.8 quality points ÷ 14 credits = 3.70 GPA.',
-    benefits: [
-      'Accurately weights high-credit labs and core courses above lower-credit electives.',
-      'Supports direct numeric grade point entry or quick letter-grade presets.',
-      'Displays quality points per course so you can verify every calculation step.',
-      'Copy or print your semester GPA summary in one click.',
-    ],
-    faqs: [
-      {
-        question: 'How is weighted GPA calculated?',
-        answer:
-          'For each course, multiply Course Credits by Grade Points to get Quality Points. Then divide the sum of Quality Points by the sum of Course Credits.',
-      },
-      {
-        question: 'Can I enter decimal credit hours like 1.5 or 3.5?',
-        answer:
-          'Yes. The credit input accepts both whole numbers and decimals.',
-      },
-      {
-        question: 'Can I switch between 4.0 and 10.0 scales?',
-        answer:
-          'Yes. Toggle the scale selector at the top to switch letter grade mappings and maximum grade point validation.',
-      },
-    ],
-    relatedSlugs: ['cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator'],
-    privacyNote:
-      'Course names, credits, and grades remain private in your browser with no external data transfer.',
-  },
-  {
-    slug: 'grade-calculator',
-    name: 'Grade Calculator',
-    shortDescription:
-      'Calculate your letter grade and percentage from marks using customizable institution grade thresholds.',
-    longDescription:
-      'Convert raw exam marks into clear letter grades and performance labels. Because schools and colleges use different grading cutoffs, you can fully customize grade ranges and boundaries to match your exact syllabus.',
-    seoTitle: 'Grade Calculator – Custom Grade Ranges & Percentage Tool | RajStudyBox',
-    metaDescription:
-      'Calculate percentage and letter grade from obtained and maximum marks using customizable grade boundaries on RajStudyBox.',
-    category: 'grade-calculators',
-    keywords: ['grade calculator', 'letter grade', 'grade scale', 'marks to grade'],
-    icon: 'FileSpreadsheet',
-    howToUse: [
-      'Enter your obtained marks and the maximum possible marks.',
-      'Inspect the active grade scale or customize the minimum percentage threshold for each letter grade.',
-      'Add or delete custom grade tiers if your school uses a unique grading table.',
-      'View your exact percentage, matched letter grade, and distance to the next grade tier.',
-    ],
-    exampleTitle: 'Example: Checking Distance to an A Grade',
-    exampleSummary:
-      'Scoring 87 out of 100 yields 87.00% (Grade A- / B+ depending on your table) and shows that 3 additional marks are needed to cross a 90% A threshold.',
-    benefits: [
-      'Fully editable grade ranges eliminate mismatches with local school policies.',
-      'Calculates how many marks separate you from the next higher grade.',
-      'Includes quick presets (Standard A–F and Distinction/First Class scales).',
-      'Instant validation warns about invalid scores or overlapping thresholds.',
-    ],
-    faqs: [
-      {
-        question: 'Can I customize the grade boundaries?',
-        answer:
-          'Yes. Every grade label and minimum percentage cutoff can be edited, added, or reset to defaults anytime.',
-      },
-      {
-        question: 'What happens if I enter marks greater than maximum marks?',
-        answer:
-          'The calculator highlights the input validation error immediately so you can fix typos before relying on the result.',
-      },
-      {
-        question: 'Does this save my custom grade scale?',
-        answer:
-          'Yes. Your customized grade thresholds are stored locally in your browser so you do not have to re-enter them.',
-      },
-    ],
-    relatedSlugs: ['marks-percentage-calculator', 'gpa-calculator', 'cgpa-calculator'],
-    privacyNote:
-      'Marks and custom grade scales are computed locally in your browser and never shared externally.',
-  },
-  {
-    slug: 'attendance-calculator',
-    name: 'Attendance Calculator',
-    shortDescription:
-      'Check your current attendance percentage and see exactly how many classes you must attend or can miss.',
-    longDescription:
-      'Avoid attendance shortages before exams. Enter your total classes held, classes attended, and required minimum attendance percentage (such as 75% or 80%) to see your exact standing, missed classes, and the exact number of consecutive classes needed to reach your target.',
-    seoTitle: 'Attendance Calculator – Check Percentage & Classes Needed | RajStudyBox',
-    metaDescription:
-      'Calculate your current attendance percentage, missed classes, classes required to reach 75% or any target, and safe bunk buffer on RajStudyBox.',
-    category: 'grade-calculators',
-    secondaryCategories: ['exam-preparation'],
-    keywords: ['attendance calculator', '75 percent attendance', 'classes needed', 'college attendance'],
-    icon: 'UserCheck',
-    popular: true,
-    howToUse: [
-      'Enter the total number of classes conducted so far.',
-      'Enter the number of classes you have attended.',
-      'Set your institution’s target attendance percentage (default is 75%).',
-      'Review your current attendance percentage, missed count, and classes required to reach or safely maintain your goal.',
-    ],
-    exampleTitle: 'Example: Recovering Toward a 75% Requirement',
-    exampleSummary:
-      'If you attended 28 out of 40 classes (70.0%), you missed 12 classes and need to attend the next 8 consecutive classes (reaching 36/48) to hit 75.0%.',
-    benefits: [
-      'Gives exact integer counts of classes needed to recover below-target attendance.',
-      'Shows how many upcoming classes you can safely miss when already above target.',
-      'Lets you simulate future classes with a quick scenario preview.',
-      'Clear status indicators with explicit text labels for accessible readability.',
-    ],
-    faqs: [
-      {
-        question: 'How are classes needed to reach the target percentage calculated?',
-        answer:
-          'We solve (Attended + x) / (Total + x) ≥ Target/100 for the smallest whole number x, assuming you attend each upcoming class consecutively.',
-      },
-      {
-        question: 'What if my target is 100% and I already missed a class?',
-        answer:
-          'Mathematically, once a class has been missed, reaching strictly 100% is no longer possible—the tool explains this clearly instead of showing broken numbers.',
-      },
-      {
-        question: 'Can I change the target from 75% to 80% or 85%?',
-        answer:
-          'Yes. Use the quick target buttons (65%, 75%, 80%, 85%, 90%) or type any custom percentage.',
-      },
-    ],
-    relatedSlugs: ['study-timetable-maker', 'exam-countdown-calculator', 'marks-percentage-calculator'],
-    privacyNote:
-      'Attendance numbers stay strictly inside your browser session and are never sent to any third-party service.',
-  },
-  {
-    slug: 'exam-countdown-calculator',
-    name: 'Exam Countdown Calculator',
-    shortDescription:
-      'Track live days, hours, and minutes remaining for multiple upcoming exams in one organized countdown board.',
-    longDescription:
-      'Keep every exam deadline front and center with live countdown timers. Add multiple exams with dates, times, and optional notes, watch days, hours, minutes, and seconds tick down in real time, and organize your final preparation weeks.',
-    seoTitle: 'Exam Countdown Calculator – Live Days & Hours Remaining | RajStudyBox',
-    metaDescription:
-      'Track remaining days, hours, and minutes until your exams with support for multiple saved exam countdowns on RajStudyBox.',
-    category: 'exam-preparation',
-    secondaryCategories: ['time-management'],
-    keywords: ['exam countdown', 'days until exam', 'exam timer', 'date countdown'],
-    icon: 'Timer',
-    howToUse: [
-      'Enter your exam title (for example, "Chemistry Paper 1").',
-      'Pick the exam date and start time.',
-      'Click Add Exam Countdown to display a live ticking timer card.',
-      'Add as many exams as you have this term—they sort automatically by soonest date.',
-    ],
-    exampleTitle: 'Example: Multi-Paper Final Exam Week',
-    exampleSummary:
-      'Add Mathematics (June 12, 09:00), Physics (June 15, 09:00), and Computer Science (June 18, 14:00) to prioritize whichever paper arrives first.',
-    benefits: [
-      'Live second-by-second countdown showing days, hours, minutes, and seconds.',
-      'Supports multiple exams sorted chronologically with closest exam highlighted.',
-      'Automatically persists saved exams in localStorage across visits.',
-      'Clearly marks completed past exams separately from upcoming ones.',
-    ],
-    faqs: [
-      {
-        question: 'Does the countdown update automatically without refreshing?',
-        answer:
-          'Yes. Every active countdown updates live every second while the page is open.',
-      },
-      {
-        question: 'Can I track multiple exams at once?',
-        answer:
-          'Yes. You can add an entire exam timetable and view each paper’s remaining time side by side.',
-      },
-      {
-        question: 'Which timezone does the Exam Countdown Calculator use?',
-        answer:
-          'It automatically uses your device’s local clock and timezone so countdown times match your real exam schedule.',
-      },
-    ],
-    relatedSlugs: ['exam-preparation-tracker', 'revision-planner', 'study-timetable-maker'],
-    privacyNote:
-      'Your saved exam dates stay inside your browser’s local storage and are never shared externally.',
+      'Your weekly plan is saved locally in your browser without external server uploads.',
   },
   {
     slug: 'study-hours-calculator',
-    name: 'Study Hours Calculator',
+    name: 'Study Time Calculator',
     shortDescription:
-      'Calculate true net study time from start/end times and breaks, with daily and weekly totals.',
+      'Calculate true net study time from start/end times and breaks, with daily and weekly focused hour totals.',
     longDescription:
-      'Measure how many focused hours you actually study each day and week. Log study sessions with start time, end time, subject, and break durations to calculate exact net study time, break ratios, and weekly totals.',
-    seoTitle: 'Study Hours Calculator – Net Daily & Weekly Study Time | RajStudyBox',
+      'Measure how many focused hours you actually study each day and week. Log sessions with start time, end time, subject, and break minutes to compute exact net study time, break ratios, and weekly totals.',
+    seoTitle: 'Study Time Calculator – Net Daily & Weekly Study Hours | RajStudyBox',
     metaDescription:
-      'Calculate actual net study hours by subtracting breaks from start and end times, and track daily and weekly study totals on RajStudyBox.',
+      'Calculate actual net study time by subtracting breaks from start and end times, and track daily and weekly study hours on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/study-hours-calculator`,
     category: 'time-management',
-    keywords: ['study hours calculator', 'study time tracker', 'daily study total', 'break deduction'],
+    secondaryCategories: ['study-planning', 'academic-productivity'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Self-Study Tracking', 'Competitive Prep', 'Coursework Logging'],
+    keywords: ['study time calculator', 'study hours calculator', 'net study hours', 'break deduction'],
     icon: 'Clock3',
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Net Study Time = (End Time − Start Time) − Break Minutes (supports overnight wrap past midnight).',
     howToUse: [
-      'Select the day of the week, enter a subject label, and set your session start and end times.',
-      'Enter total break minutes taken during that session.',
-      'Click Add Session to log the net focused duration automatically.',
-      'Review your daily breakdown and weekly total hours in the summary dashboard.',
+      'Select the weekday, enter a subject label, and set session start and end times.',
+      'Enter break minutes taken during that session.',
+      'Click Add Session to compute net focused duration automatically.',
+      'Inspect your daily breakdown and weekly total hours.',
     ],
     exampleTitle: 'Example: Evening Deep Study Block',
     exampleSummary:
-      'Studying from 18:00 to 21:30 (3h 30m gross) with 25 minutes of breaks yields 3h 05m of actual focused study time.',
+      'Studying from 18:00 to 21:30 (3h 30m gross) with 25 minutes of breaks yields 3h 05m of genuine net focused study time.',
     benefits: [
       'Separates gross desk time from genuine focused study hours.',
-      'Handles overnight study sessions crossing midnight cleanly.',
-      'Aggregates totals by day of the week plus overall weekly average.',
+      'Handles overnight sessions crossing midnight cleanly.',
+      'Aggregates daily totals plus overall weekly average.',
       'Saves logged sessions locally and supports CSV/text export.',
     ],
     faqs: [
       {
-        question: 'What if my study session starts at 22:30 and ends at 01:00?',
+        question: 'What if my session starts at 22:30 and ends at 01:00?',
         answer:
-          'If the end time is earlier than the start time, the calculator automatically treats it as an overnight session ending the next morning (2h 30m gross).',
+          'When end time is earlier than start time, the calculator treats it as an overnight session ending the next morning (2h 30m gross).',
       },
       {
-        question: 'What if break minutes exceed the total session duration?',
+        question: 'What happens if break minutes exceed the session length?',
         answer:
-          'Input validation catches this immediately and displays a clear error message so totals stay accurate.',
-      },
-      {
-        question: 'Can I reset my weekly log at the start of a new week?',
-        answer:
-          'Yes. Click Clear Log anytime to start fresh for a new week.',
+          'Validation immediately alerts you so invalid negative durations are never added to totals.',
       },
     ],
     relatedSlugs: ['pomodoro-study-timer', 'study-timetable-maker', 'reading-time-calculator'],
     privacyNote:
-      'Your logged study sessions remain locally on your device in browser storage.',
+      'Your logged study sessions remain locally inside browser storage.',
   },
   {
     slug: 'pomodoro-study-timer',
     name: 'Pomodoro Study Timer',
     shortDescription:
-      'Boost study concentration with customizable 25/5/15-minute focus intervals, session counts, and optional audio chimes.',
+      'Boost concentration with customizable focus, short break, and long break intervals plus session tracking.',
     longDescription:
-      'Maintain deep focus without mental fatigue using the Pomodoro Technique. Run structured 25-minute focus intervals followed by 5-minute short breaks and 15-minute long breaks, customize durations freely, track completed sessions, and toggle gentle Web Audio chimes.',
+      'Maintain deep concentration without burnout using customizable Pomodoro focus intervals. Run 25-minute focus blocks followed by 5-minute short breaks and 15-minute long breaks, customize durations freely, track completed sessions, and toggle audio chimes.',
     seoTitle: 'Pomodoro Study Timer – Customizable 25/5 Focus Timer | RajStudyBox',
     metaDescription:
-      'Stay focused with a free online Pomodoro study timer featuring editable focus and break durations, session counter, and optional sound alert.',
+      'Stay focused with a free online Pomodoro study timer featuring editable focus and break intervals, session counter, and optional sound alert.',
+    canonicalUrl: `${BASE_URL}/tools/pomodoro-study-timer`,
     category: 'time-management',
-    keywords: ['pomodoro timer', 'study timer', 'focus timer', '25 minute timer'],
+    secondaryCategories: ['study-planning', 'academic-productivity'],
+    countries: ALL_COUNTRIES,
+    toolType: 'productivity',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Deep Study', 'Exam Revision', 'Writing & Coding'],
+    keywords: ['pomodoro timer', 'pomodoro study timer', 'focus timer', '25 minute timer'],
     icon: 'Hourglass',
+    featured: true,
     popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Choose Focus, Short Break, or Long Break mode (defaults are 25, 5, and 15 minutes).',
-      'Optionally adjust the custom durations or toggle the completion chime sound.',
-      'Press Start to begin your focused study block, and Pause or Reset whenever needed.',
-      'Watch completed focus sessions accumulate in the session counter and page title.',
+      'Choose Focus, Short Break, or Long Break mode (defaults: 25, 5, 15 minutes).',
+      'Optionally adjust durations in Timer Settings or toggle the completion chime.',
+      'Press Start to begin your focused interval, and Pause or Reset anytime.',
+      'Track completed focus sessions automatically.',
     ],
     exampleTitle: 'Example: 4-Cycle Exam Prep Block',
     exampleSummary:
-      'Complete four 25-minute focus sessions separated by 5-minute short breaks, then reward yourself with a 15-minute long break for 100 minutes of high-focus study.',
+      'Complete four 25-minute focus blocks with 5-minute breaks, followed by a 15-minute long break for 100 minutes of structured focus.',
     benefits: [
-      'Editable focus, short break, and long break lengths adapt to your study style.',
-      'Generates a clean built-in audio chime using Web Audio API without external audio files.',
-      'Updates the browser tab title with live remaining time while you read notes.',
-      'Persists completed session count and custom timer settings locally.',
+      'Customizable focus, short break, and long break lengths (1–120 minutes).',
+      'Built-in gentle Web Audio API chime with silent mute option.',
+      'Updates browser tab title with live remaining time.',
+      'Persists preferences and session counter locally.',
     ],
     faqs: [
       {
-        question: 'Can I change the default 25-minute focus interval to 50 minutes?',
+        question: 'Can I customize the 25-minute interval to 45 or 50 minutes?',
         answer:
-          'Yes. Open the Timer Settings panel below the clock to edit Focus, Short Break, and Long Break durations between 1 and 120 minutes.',
+          'Yes. Open Timer Settings below the timer to customize Focus, Short Break, and Long Break lengths.',
       },
       {
-        question: 'Can I mute the notification sound in a quiet library?',
+        question: 'Can I mute the alert chime in a quiet library?',
         answer:
-          'Yes. Toggle Sound Alert off at any time for completely silent visual countdowns.',
-      },
-      {
-        question: 'Does the timer suggest a long break automatically?',
-        answer:
-          'Yes. After every 4 completed focus sessions, the timer transitions smoothly to a Long Break phase.',
+          'Yes. Toggle Sound Alert off anytime for a completely silent visual countdown.',
       },
     ],
-    relatedSlugs: ['study-hours-calculator', 'study-planner', 'reading-time-calculator'],
+    relatedSlugs: ['study-hours-calculator', 'daily-study-planner', 'reading-time-calculator'],
     privacyNote:
-      'Timer preferences and session counts are saved strictly in your browser with zero tracking.',
+      'Timer preferences and session counts are saved strictly inside your browser.',
+  },
+  {
+    slug: 'exam-countdown-calculator',
+    name: 'Exam Countdown Calculator',
+    shortDescription:
+      'Track live days, hours, minutes, and seconds remaining until multiple upcoming exam dates.',
+    longDescription:
+      'Stay aware of upcoming exam deadlines with live real-time countdown cards. Add multiple exams with dates, times, and optional notes, view live time remaining using your local device timezone, and prioritize soonest papers first.',
+    seoTitle: 'Exam Countdown Calculator – Live Days & Hours Remaining | RajStudyBox',
+    metaDescription:
+      'Track exact days, hours, and minutes remaining until upcoming exams with multi-exam countdown cards on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/exam-countdown-calculator`,
+    category: 'exam-preparation',
+    secondaryCategories: ['time-management', 'study-planning'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Finals', 'Board Exams', 'SAT / ACT', 'JEE / NEET', 'GCSE / A-Level'],
+    keywords: ['exam countdown', 'days until exam', 'exam date calculator', 'countdown timer'],
+    icon: 'Timer',
+    addedAt: '2026-11-01',
+    status: 'published',
+    importantNotes: [
+      'Countdown calculations automatically use your selected date/time in your device’s current local time zone.',
+    ],
+    howToUse: [
+      'Enter your exam title (for example, "Chemistry Paper 1").',
+      'Select the exam date and start time.',
+      'Click Add Exam Countdown to launch a live ticking card.',
+      'Add additional exams to view all deadlines sorted chronologically.',
+    ],
+    exampleTitle: 'Example: Multi-Paper Final Week',
+    exampleSummary:
+      'Track Mathematics, Physics, and Computer Science start dates together so you always know how many days remain for each paper.',
+    benefits: [
+      'Live second-by-second countdown displaying days, hours, minutes, and seconds.',
+      'Supports multiple exams sorted chronologically.',
+      'Displays active local time zone clearly for transparent accuracy.',
+    ],
+    faqs: [
+      {
+        question: 'Which timezone does the Exam Countdown Calculator use?',
+        answer:
+          'It automatically uses your device’s current clock and timezone so your countdown matches your local exam schedule.',
+      },
+      {
+        question: 'Can I track more than one exam at once?',
+        answer:
+          'Yes. Add as many exam papers as needed and they stay saved locally.',
+      },
+    ],
+    relatedSlugs: ['exam-preparation-tracker', 'revision-planner', 'study-timetable-maker'],
+    privacyNote:
+      'Saved exam dates remain inside your browser local storage.',
+  },
+  {
+    slug: 'marks-percentage-calculator',
+    name: 'Exam Percentage Calculator',
+    shortDescription:
+      'Calculate overall exam percentage, total obtained marks, and subject-wise performance across multiple papers.',
+    longDescription:
+      'Compute exact exam percentages for one paper or an entire report card. Enter obtained marks and maximum marks for each subject, support varying maximum scores per paper, and view aggregate percentage, totals, and highest/lowest subjects instantly.',
+    seoTitle: 'Exam Percentage Calculator – Subject-Wise & Total % | RajStudyBox',
+    metaDescription:
+      'Calculate exam percentage, total marks obtained, and subject-wise scores for school and university exams free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/marks-percentage-calculator`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['school-tools', 'university-tools', 'exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Board Exams', 'Semester Results', 'Class Tests', 'Entrance Scores'],
+    keywords: ['exam percentage calculator', 'marks percentage', 'percentage calculator', 'score percentage'],
+    icon: 'Percent',
+    featured: true,
+    popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Overall Percentage = (Σ Obtained Marks ÷ Σ Maximum Marks) × 100',
+    howToUse: [
+      'Enter each subject name (optional), marks obtained, and maximum marks.',
+      'Click Add Subject to include every paper in your exam.',
+      'Review instant totals, aggregate percentage, and subject-wise breakdowns.',
+      'Copy or print your summary table.',
+    ],
+    exampleTitle: 'Example: 5-Subject Report Card',
+    exampleSummary:
+      'Scores of 92/100, 85/100, 88/100, 90/100, and 94/100 sum to 449 out of 500, giving an overall exam percentage of 89.80%.',
+    benefits: [
+      'Supports subjects with different maximum marks (50, 80, 100, etc.).',
+      'Validates inputs so obtained marks cannot exceed maximum marks.',
+      'Highlights highest and lowest scoring subjects.',
+    ],
+    faqs: [
+      {
+        question: 'Can I mix subjects with 100 max marks and 50 max marks?',
+        answer:
+          'Yes. Each row accepts its own maximum marks and aggregates totals accurately.',
+      },
+      {
+        question: 'Are decimal marks supported?',
+        answer:
+          'Yes. Decimal scores such as 74.5 out of 80 are supported.',
+      },
+    ],
+    relatedSlugs: ['marks-calculator', 'grade-calculator', 'percentage-to-cgpa-converter'],
+    privacyNote:
+      'All mark calculations happen strictly inside your browser.',
+  },
+  {
+    slug: 'marks-calculator',
+    name: 'Marks Calculator',
+    shortDescription:
+      'Calculate total exam marks, average score, internal + external weighting, or competitive negative-marking net score.',
+    longDescription:
+      'Analyze raw marks in two flexible modes: Weighted Assessment Mode (combine multiple exam components or assignments with custom weights and pass cutoffs) and Competitive Exam Negative Marking Mode (compute net score from correct, wrong, and unattempted questions).',
+    seoTitle: 'Marks Calculator – Weighted Score & Negative Marking Tool | RajStudyBox',
+    metaDescription:
+      'Calculate total marks, weighted internal/external assessments, pass status, and negative marking exam scores accurately on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/marks-calculator`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['exam-preparation', 'school-tools', 'university-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Internal + External Finals', 'MCQ Competitive Exams', 'Coursework Grading'],
+    keywords: ['marks calculator', 'negative marking calculator', 'weighted marks', 'exam score calculator'],
+    icon: 'Calculator',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    formulaNote:
+      'Assessment Mode: Total = Σ Obtained ÷ Σ Max · Negative Marking Mode: Net Marks = (Correct × Marks/Q) − (Wrong × Penalty/Q)',
+    howToUse: [
+      'Choose Weighted / Subject Marks mode or Negative Marking MCQ mode.',
+      'Enter obtained and maximum marks per assessment (or correct/wrong counts and marking scheme).',
+      'Optionally adjust the passing percentage threshold.',
+      'View total score, overall percentage, pass/fail status, and copyable breakdown.',
+    ],
+    exampleTitle: 'Example: Negative Marking Exam Score',
+    exampleSummary:
+      'With 65 correct (+4 each) and 12 wrong (−1 penalty), Net Marks = (65 × 4) − (12 × 1) = 260 − 12 = 248 out of 320.',
+    benefits: [
+      'Handles both coursework/final marks totals and negative-marking competitive tests.',
+      'Supports custom positive marks and fractional penalties (such as −0.25, −0.33, −1).',
+      'Includes passing threshold indicator with explicit text labels.',
+    ],
+    faqs: [
+      {
+        question: 'Can I use decimal negative marking like -0.25 or -0.33?',
+        answer:
+          'Yes. Negative penalty inputs support decimal values such as 0.25, 0.33, 0.5, or 1.',
+      },
+      {
+        question: 'Can I customize the passing mark threshold?',
+        answer:
+          'Yes. Set any pass percentage threshold (for example 33%, 40%, or 50%) to match your institution.',
+      },
+    ],
+    relatedSlugs: ['marks-percentage-calculator', 'grade-calculator', 'gpa-calculator'],
+    privacyNote:
+      'All exam marks and scores stay locally inside your browser.',
+  },
+  {
+    slug: 'grade-calculator',
+    name: 'Grade Calculator',
+    shortDescription:
+      'Convert marks to letter grades or degree classifications using country presets and customizable grade thresholds.',
+    longDescription:
+      'Convert raw exam scores into letter grades, divisions, or degree classifications. Select country-specific presets (India, USA, UK Honours, Canada, Australia, Germany, France, UAE, Singapore, Japan) or customize every grade tier manually to match your institution.',
+    seoTitle: 'Grade Calculator – International & Custom Grade Scales | RajStudyBox',
+    metaDescription:
+      'Calculate percentage and letter grade or classification using country presets and editable grade boundaries on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/grade-calculator`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['school-tools', 'university-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university'],
+    examTypes: ['School Report Cards', 'UK Honours', 'University Modules', 'US/Canada Letter Grades'],
+    keywords: ['grade calculator', 'letter grade', 'uk honours classification', 'custom grade scale'],
+    icon: 'FileSpreadsheet',
+    addedAt: '2026-11-01',
+    status: 'published',
+    importantNotes: [
+      'Institutions within the same country often use different cutoffs; always verify and edit thresholds to match your official syllabus.',
+    ],
+    howToUse: [
+      'Enter your obtained marks and maximum possible marks.',
+      'Select a country/scale preset or customize each grade label and minimum percentage.',
+      'Add or delete custom grade tiers if needed.',
+      'View your matched grade, exact percentage, and marks needed for the next tier.',
+    ],
+    exampleTitle: 'Example: UK Honours or US Letter Grade Check',
+    exampleSummary:
+      'Scoring 68 out of 100 maps to 2:1 (Upper Second Class Honours) in the UK preset and shows +2.00 marks needed to cross the 70% First Class threshold.',
+    benefits: [
+      'Includes presets for all 10 supported countries plus full manual editing.',
+      'Calculates exact marks needed to reach the next higher grade tier.',
+      'Saves custom scales locally in your browser.',
+    ],
+    faqs: [
+      {
+        question: 'Can I customize the preset grade cutoffs?',
+        answer:
+          'Yes. After loading any country preset, you can edit, add, or remove any grade threshold.',
+      },
+      {
+        question: 'Does it support percentage marks out of 50, 80, or 200?',
+        answer:
+          'Yes. Enter any positive maximum mark and percentages adjust automatically.',
+      },
+    ],
+    relatedSlugs: ['marks-percentage-calculator', 'gpa-calculator', 'cgpa-to-percentage-converter'],
+    privacyNote:
+      'Marks and custom grade scales are processed locally in your browser.',
+  },
+  {
+    slug: 'cgpa-to-percentage-converter',
+    name: 'CGPA to Percentage Converter',
+    shortDescription:
+      'Convert CGPA to percentage using country presets or your institution’s exact multiplier and offset formula.',
+    longDescription:
+      'Convert Cumulative Grade Point Average (CGPA) to percentage transparently without guessing a single universal formula. Supports 10.0, 4.0, 5.0, 7.0, and 20.0 scales along with country/university formula presets (such as ×9.5, ×10, offset formulas) and custom formula entry.',
+    seoTitle: 'CGPA to Percentage Converter – Custom & Country Formulas | RajStudyBox',
+    metaDescription:
+      'Convert 10.0, 4.0, 5.0, or 7.0 CGPA to percentage using your university’s official multiplier or custom formula on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/cgpa-to-percentage-converter`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['university-tools', 'exam-preparation'],
+    countries: ['india', 'usa', 'canada', 'australia', 'singapore', 'uae', 'japan', 'france', 'uk', 'germany'],
+    toolType: 'converter',
+    academicLevels: ['college', 'university', 'school', 'competitive-exams'],
+    examTypes: ['University Transcripts', 'Job & Scholarship Applications', 'CBSE / Engineering Admissions'],
+    keywords: ['cgpa to percentage', 'cgpa converter', '10 point cgpa to percentage', '4.0 gpa to percentage'],
+    icon: 'ArrowLeftRight',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    formulaNote: 'Percentage = (CGPA × Multiplier) + Offset (using your institution’s official rule)',
+    importantNotes: [
+      'No single universal formula converts CGPA to percentage across all universities or countries.',
+      'Check your registrar or board transcript guideline before applying ×9.5, ×10, or an offset rule.',
+    ],
+    howToUse: [
+      'Select your CGPA scale maximum (10.0, 4.0, 5.0, 7.0, or custom).',
+      'Pick a preset formula matching your country/board or customize the Multiplier and Offset.',
+      'Enter your CGPA score.',
+      'Review the converted percentage, formula step-by-step, and quick reference table.',
+    ],
+    exampleTitle: 'Example: 8.6 CGPA on 10-Point Scale',
+    exampleSummary:
+      'Under a 9.5× rule (CBSE), 8.6 × 9.5 = 81.70%. Under a 10× direct rule, 8.6 × 10 = 86.00%. Both are shown transparently based on the rule you choose.',
+    benefits: [
+      'Never forces a hidden or one-size-fits-all conversion formula.',
+      'Supports custom multipliers and offset formulas (e.g. (CGPA − 0.75) × 10).',
+      'Generates a reference table for nearby CGPA values and supports one-click copy.',
+    ],
+    faqs: [
+      {
+        question: 'Why are there multiple CGPA-to-percentage formulas?',
+        answer:
+          'Universities and examination boards define their own conversion standards. Some use ×9.5, others use ×10, and some subtract an offset such as 0.75 before multiplying.',
+      },
+      {
+        question: 'Can I convert a 4.0 or 7.0 GPA to percentage?',
+        answer:
+          'Yes. Switch the maximum scale to 4.0, 5.0, 7.0, or enter a custom scale and multiplier.',
+      },
+    ],
+    relatedSlugs: ['percentage-to-cgpa-converter', 'cgpa-calculator', 'gpa-calculator'],
+    privacyNote:
+      'Your academic grades stay completely local inside your browser.',
+  },
+  {
+    slug: 'percentage-to-cgpa-converter',
+    name: 'Percentage to CGPA Converter',
+    shortDescription:
+      'Convert exam percentage to CGPA across 10.0, 4.0, 5.0, or 7.0 scales with configurable divisor and offset.',
+    longDescription:
+      'Convert your percentage marks into an estimated CGPA across 10-point, 4-point, 5-point, or 7-point grading scales. Choose common institutional presets or configure your university’s exact divisor and offset formula.',
+    seoTitle: 'Percentage to CGPA Converter – 10.0, 4.0, 5.0 & 7.0 Scales | RajStudyBox',
+    metaDescription:
+      'Convert percentage to CGPA on 10-point, 4-point, 5-point, or 7-point scales using configurable institutional formulas on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/percentage-to-cgpa-converter`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['university-tools', 'school-tools'],
+    countries: ['india', 'usa', 'canada', 'australia', 'singapore', 'uae', 'japan', 'uk', 'france', 'germany'],
+    toolType: 'converter',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['University Applications', 'Scholarship Forms', 'Transcript Estimates'],
+    keywords: ['percentage to cgpa', 'percent to cgpa', 'percentage to gpa', '10 point scale'],
+    icon: 'TrendingUp',
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    formulaNote: 'CGPA = (Percentage ÷ Divisor) + Offset, capped at your selected scale maximum.',
+    importantNotes: [
+      'Universities determine official CGPA from individual course credits and grade points—use this converter as an estimate aligned with your institution’s stated divisor.',
+    ],
+    howToUse: [
+      'Select the target CGPA scale (10.0, 4.0, 5.0, 7.0, or custom).',
+      'Choose a divisor preset (such as ÷ 9.5, ÷ 10, or ÷ 25) or enter your custom divisor/offset.',
+      'Enter your percentage (0–100%).',
+      'View the calculated CGPA, formula breakdown, and copyable summary.',
+    ],
+    exampleTitle: 'Example: Converting 85.5% to 10-Point CGPA',
+    exampleSummary:
+      'Dividing 85.5% by 9.5 yields 9.00 CGPA; dividing by 10 yields 8.55 CGPA. Choose whichever rule matches your target institution.',
+    benefits: [
+      'Supports 10.0, 4.0, 5.0, 7.0, and custom CGPA scales.',
+      'Shows the exact mathematical step applied.',
+      'Prevents misleading universal conversion assumptions.',
+    ],
+    faqs: [
+      {
+        question: 'Can percentage alone guarantee an exact university transcript CGPA?',
+        answer:
+          'No. Official transcript CGPA depends on course-by-course credit weights and grade bands. This tool applies the exact divisor/offset formula you select.',
+      },
+      {
+        question: 'Which divisor should I use for a 4.0 scale?',
+        answer:
+          'A proportional 4.0 reference uses ÷ 25 (since 100 ÷ 25 = 4.0), though foreign admissions offices often evaluate course grades directly.',
+      },
+    ],
+    relatedSlugs: ['cgpa-to-percentage-converter', 'cgpa-calculator', 'gpa-calculator'],
+    privacyNote:
+      'Calculations run strictly inside your local browser.',
+  },
+  {
+    slug: 'gpa-calculator',
+    name: 'GPA Calculator',
+    shortDescription:
+      'Calculate weighted semester GPA from course credits and grade points with country presets for 4.0, 4.3, 5.0, 7.0, 10.0, and 20-point scales.',
+    longDescription:
+      'Determine your exact weighted Grade Point Average (GPA) across enrolled courses. Includes country presets (US 4.0, Canada 4.3, India 10.0, Australia 7.0, Singapore 5.0, Germany 1.0–5.0, France 0–20) or custom maximum scales with live quality-point breakdowns.',
+    seoTitle: 'GPA Calculator – International Weighted GPA & Credit Tool | RajStudyBox',
+    metaDescription:
+      'Calculate weighted GPA from course credits and grades across 4.0, 4.3, 5.0, 7.0, 10.0, Germany 1–5, and France 0–20 scales on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/gpa-calculator`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['university-tools', 'college' as never].filter((x) => x !== 'college') as CategorySlug[],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['college', 'university', 'school'],
+    examTypes: ['University Semesters', 'College Transcripts', 'ECTS Credits'],
+    keywords: ['gpa calculator', 'weighted gpa', '4.0 gpa', '7.0 gpa', '5.0 cap', 'grade points'],
+    icon: 'Award',
+    featured: true,
+    popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Weighted GPA = Σ (Course Credits × Grade Points) ÷ Σ Course Credits',
+    howToUse: [
+      'Select a country/scale preset (or switch to a custom maximum scale).',
+      'Enter each course name, credit hours, and grade points (or use Quick Letter select).',
+      'Add or remove courses to match your term load.',
+      'View weighted GPA, total credits, and quality points instantly.',
+    ],
+    exampleTitle: 'Example: 4-Course University Semester (4.0 Scale)',
+    exampleSummary:
+      'Calculus (4 cr × 3.7), Data Structures (4 cr × 4.0), World History (3 cr × 3.3), Writing (3 cr × 3.7) = 51.8 quality points ÷ 14 credits = 3.70 GPA.',
+    benefits: [
+      'Supports 10 international grading scales plus custom maximum scale.',
+      'Displays quality points per course for transparent verification.',
+      'Supports decimal credit hours (e.g. 1.5, 3.5, or ECTS credits).',
+    ],
+    faqs: [
+      {
+        question: 'Does this support Germany’s 1.0–5.0 scale or Australia’s 7.0 scale?',
+        answer:
+          'Yes. Choose any country preset at the top to switch quick letter presets and maximum scale validation automatically.',
+      },
+      {
+        question: 'How is weighted GPA calculated?',
+        answer:
+          'Multiply each course’s credits by its grade points, sum those quality points, and divide by total credits.',
+      },
+    ],
+    relatedSlugs: ['cgpa-calculator', 'cgpa-to-percentage-converter', 'grade-calculator'],
+    privacyNote:
+      'Course details and grade points remain private inside your browser.',
+  },
+  {
+    slug: 'attendance-calculator',
+    name: 'Attendance Calculator',
+    shortDescription:
+      'Check your current attendance percentage and see how many consecutive classes you must attend or can safely miss.',
+    longDescription:
+      'Avoid attendance shortages before exams. Enter total classes conducted, classes attended, and your institution’s target percentage (such as 75%, 80%, or 85%) to see current standing, missed classes, and exact consecutive classes needed or safe margin.',
+    seoTitle: 'Attendance Calculator – Current % & Classes Needed | RajStudyBox',
+    metaDescription:
+      'Calculate current class attendance percentage, missed classes, and exact classes needed to hit 75%, 80%, or any custom attendance goal.',
+    canonicalUrl: `${BASE_URL}/tools/attendance-calculator`,
+    category: 'attendance',
+    secondaryCategories: ['university-tools', 'school-tools', 'exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university'],
+    examTypes: ['Semester Attendance Eligibility', 'College Thresholds'],
+    keywords: ['attendance calculator', '75 percent attendance', 'classes needed', 'attendance percentage'],
+    icon: 'UserCheck',
+    featured: true,
+    popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Classes Needed (x): smallest integer x such that (Attended + x) ÷ (Total + x) ≥ Target%',
+    importantNotes: [
+      'Assumes each upcoming session carries equal attendance weight and that future classes are attended consecutively without excused absences.',
+    ],
+    howToUse: [
+      'Enter total classes conducted so far.',
+      'Enter total classes you have attended.',
+      'Choose or enter your minimum required attendance percentage (e.g. 75% or 80%).',
+      'Inspect your current percentage, missed count, and consecutive recovery or buffer count.',
+    ],
+    exampleTitle: 'Example: Reaching a 75% Requirement',
+    exampleSummary:
+      'Attending 28 out of 40 classes equals 70.00%. Attending the next 8 consecutive classes raises your record to 36/48 = 75.00%.',
+    benefits: [
+      'Explains input assumptions clearly so results are never misunderstood.',
+      'Shows both recovery count (if below target) and safe margin (if above target).',
+      'Quick target presets (65%, 75%, 80%, 85%, 90%) plus custom input.',
+    ],
+    faqs: [
+      {
+        question: 'What assumptions does the recovery count make?',
+        answer:
+          'It assumes all classes have equal weight and calculates the smallest whole number of consecutive future classes you must attend without missing any.',
+      },
+      {
+        question: 'What if I want to plan across a known number of remaining semester classes?',
+        answer:
+          'Use the Required Attendance Calculator to factor in the exact total remaining classes left in your term.',
+      },
+    ],
+    relatedSlugs: ['required-attendance-calculator', 'study-timetable-maker', 'marks-percentage-calculator'],
+    privacyNote:
+      'Attendance figures remain strictly in your local browser session.',
+  },
+  {
+    slug: 'required-attendance-calculator',
+    name: 'Required Attendance Calculator',
+    shortDescription:
+      'Calculate how many of your remaining semester classes you must attend to achieve your target attendance percentage.',
+    longDescription:
+      'Plan the rest of your semester realistically. Enter classes held so far, classes attended, how many scheduled classes remain in the term, and your target attendance percentage to see exact required classes, allowable absences, and feasibility.',
+    seoTitle: 'Required Attendance Calculator – Remaining Classes Planner | RajStudyBox',
+    metaDescription:
+      'Find out how many remaining classes you must attend in a semester to meet 75%, 80%, or custom attendance rules on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/required-attendance-calculator`,
+    category: 'attendance',
+    secondaryCategories: ['university-tools', 'school-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university'],
+    examTypes: ['Term End Eligibility', 'University Attendance Rules'],
+    keywords: ['required attendance calculator', 'remaining classes', 'semester attendance', 'minimum attendance'],
+    icon: 'CalendarCheck',
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    formulaNote:
+      'Required Future Attendance = ceil((Target% × (TotalHeld + Remaining)) − Attended)',
+    importantNotes: [
+      'Assumes all scheduled remaining classes actually take place and carry equal weight; check your institution’s policy on medical or duty leave.',
+    ],
+    howToUse: [
+      'Enter classes conducted so far and classes you attended.',
+      'Enter the number of remaining scheduled classes left in the semester or month.',
+      'Set your minimum target attendance percentage (e.g., 75% or 80%).',
+      'See whether the target is achievable, how many remaining classes you must attend, and maximum allowable absences.',
+    ],
+    exampleTitle: 'Example: 20 Classes Remaining in Semester',
+    exampleSummary:
+      'With 28 attended out of 40 held and 20 remaining classes (60 total), hitting 75% requires 45 total attendances, meaning you must attend 17 of the next 20 classes (at most 3 absences allowed).',
+    benefits: [
+      'Immediately alerts if a target is mathematically unreachable within remaining classes and shows maximum possible final %.',
+      'Displays exact number of remaining classes you can miss vs. must attend.',
+      'Explains every input assumption transparently.',
+    ],
+    faqs: [
+      {
+        question: 'What if the target attendance cannot be reached even if I attend 100% of remaining classes?',
+        answer:
+          'The calculator warns you clearly and shows the highest final percentage achievable if you attend every remaining class.',
+      },
+      {
+        question: 'Does this include medical leave adjustments?',
+        answer:
+          'No—it calculates purely based on attended, held, and remaining regular classes. Check your registrar for approved medical exemptions.',
+      },
+    ],
+    relatedSlugs: ['attendance-calculator', 'exam-countdown-calculator', 'study-goal-tracker'],
+    privacyNote:
+      'All calculations stay inside your local browser with zero tracking.',
   },
   {
     slug: 'reading-time-calculator',
     name: 'Reading Time Calculator',
     shortDescription:
-      'Estimate how long it will take to read essays, chapters, or study notes with adjustable WPM reading speeds.',
+      'Estimate how long it takes to read essays, chapters, or study notes with adjustable WPM reading speeds.',
     longDescription:
-      'Plan your reading workload accurately before diving into chapters, research articles, or presentations. Paste your study text, choose a reading speed (slow study pace, average reading, fast skimming, or custom WPM), and get exact reading and speaking time estimates.',
+      'Estimate study and presentation durations before diving into chapters, papers, or notes. Paste text, select a reading speed preset or custom WPM slider, and view word count, silent reading duration, and speaking duration immediately.',
     seoTitle: 'Reading Time Calculator – Estimate Study & Speech Duration | RajStudyBox',
     metaDescription:
-      'Paste text to count words and estimate reading and speaking time with customizable WPM speed presets on RajStudyBox.',
+      'Paste text to count words and estimate silent study reading time and aloud speaking duration with custom WPM speeds on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/reading-time-calculator`,
     category: 'time-management',
-    secondaryCategories: ['notes-organization'],
+    secondaryCategories: ['writing-utilities', 'academic-productivity'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Essay Reading', 'Presentations', 'Textbook Chapters'],
     keywords: ['reading time calculator', 'wpm calculator', 'study reading time', 'speech time'],
     icon: 'BookOpenText',
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Reading Minutes = Total Words ÷ Words Per Minute (WPM)',
     howToUse: [
-      'Paste or type your chapter text, essay, or revision notes into the text area.',
-      'Select a reading speed preset (Careful Study 130 WPM, Average 200 WPM, Fast 260 WPM) or drag the custom WPM slider.',
-      'View the calculated word count, exact reading time, and slow-vs-fast comparison.',
-      'Copy the reading estimate or clear the editor to measure another passage.',
+      'Paste or type your chapter excerpt, essay, or notes.',
+      'Pick a reading pace preset (Careful Study 130 WPM, Average 200 WPM, Fast 260 WPM) or adjust the WPM slider.',
+      'View word count, reading duration, and speaking duration.',
     ],
-    exampleTitle: 'Example: Estimating a 2,400-Word Textbook Chapter',
+    exampleTitle: 'Example: 2,400-Word Chapter Estimate',
     exampleSummary:
-      'At a careful textbook study speed of 150 WPM, a 2,400-word chapter takes approximately 16 minutes of focused reading, whereas skimming at 250 WPM takes under 10 minutes.',
+      'At careful textbook speed (150 WPM), 2,400 words take ~16 minutes; at average speed (200 WPM), 12 minutes.',
     benefits: [
-      'Adjustable WPM slider matches both dense technical textbooks and light prose.',
-      'Simultaneously estimates aloud presentation/speech duration.',
-      'Real-time updates as you type or paste.',
-      'Zero word limits and completely private local processing.',
+      'Adjustable WPM speed slider fits technical textbooks or light prose.',
+      'Estimates both silent reading and oral presentation duration.',
+      'Runs locally with no text limits.',
     ],
     faqs: [
       {
-        question: 'What is a realistic reading speed for studying textbooks?',
+        question: 'What reading speed should I use for dense textbooks?',
         answer:
-          'While average silent reading speed is around 200–230 words per minute, deep textbook comprehension with note-taking is typically closer to 120–160 WPM.',
+          'Careful textbook reading with comprehension or note-taking is typically 120–160 WPM.',
       },
       {
-        question: 'Is my pasted essay or text uploaded anywhere?',
+        question: 'Is my pasted text sent to any server?',
         answer:
-          'No. Everything is analyzed directly inside your browser memory.',
-      },
-      {
-        question: 'Does it also estimate speaking time for oral presentations?',
-        answer:
-          'Yes. Alongside silent reading time, it displays an estimated speaking duration at ~130 WPM.',
+          'No. Everything runs locally in your browser.',
       },
     ],
     relatedSlugs: ['word-counter', 'pomodoro-study-timer', 'study-hours-calculator'],
     privacyNote:
-      'Text pasted into the Reading Time Calculator never leaves your browser.',
+      'Text entered here never leaves your browser.',
   },
   {
     slug: 'word-counter',
-    name: 'Word Counter',
+    name: 'Word and Character Counter',
     shortDescription:
-      'Count words, characters, sentences, paragraphs, and reading time instantly for essays and assignments.',
+      'Count words, characters (with/without spaces), sentences, paragraphs, and reading time instantly for essays.',
     longDescription:
-      'Check essay length requirements and tighten your academic writing with an instant, distraction-free Word Counter. Measure words, characters (with and without spaces), sentences, paragraphs, average word length, and estimated reading time in real time.',
-    seoTitle: 'Word Counter – Count Words, Characters, Sentences & Paragraphs | RajStudyBox',
+      'Check essay and assignment word limits quickly in a distraction-free editor. Measure live word counts, characters with and without spaces, sentences, paragraphs, target word progress, and estimated reading time.',
+    seoTitle: 'Word and Character Counter – Essay & Assignment Tool | RajStudyBox',
     metaDescription:
-      'Count words, characters, sentences, paragraphs, and reading time instantly for essays and assignments using RajStudyBox free Word Counter.',
-    category: 'notes-organization',
-    keywords: ['word counter', 'character count', 'sentence counter', 'essay word count'],
+      'Count words, characters with and without spaces, sentences, paragraphs, and reading time instantly for essays on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/word-counter`,
+    category: 'writing-utilities',
+    secondaryCategories: ['academic-productivity', 'school-tools', 'university-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'productivity',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Essays', 'SOPs & Applications', 'Research Papers', 'Writing Tasks'],
+    keywords: ['word and character counter', 'word counter', 'character count', 'essay word count'],
     icon: 'FileText',
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Type or paste your essay, report, or study summary into the writing area.',
-      'Watch live metrics update for words, characters, sentences, paragraphs, and reading time.',
-      'Use Copy Text to copy your edited draft or Clear to start fresh.',
-      'Check the optional target word count meter to hit assignment limits precisely.',
+      'Type or paste your essay, personal statement, or assignment.',
+      'Inspect live counts for words, characters, sentences, and paragraphs.',
+      'Optionally set a target word count limit to monitor progress.',
+      'Copy or download your text as a .txt file.',
     ],
-    exampleTitle: 'Example: 500-Word Scholarship Essay Check',
+    exampleTitle: 'Example: 500-Word Application Essay Check',
     exampleSummary:
-      'Paste your draft and set a 500-word target to instantly verify whether you are at 482 words (18 words remaining) and confirm balanced paragraph counts.',
+      'Set a 500-word target while drafting to confirm you stay right within word limits and balanced paragraphs.',
     benefits: [
-      'Accurately counts words, characters with/without spaces, sentences, and paragraphs.',
-      'Includes an optional word target progress tracker for strict assignment limits.',
-      'Provides instant copy, download as .txt, and clear buttons.',
-      'Runs locally with zero lag even on long research papers.',
+      'Tracks characters both including and excluding spaces.',
+      'Includes target word limit progress indicator.',
+      'Instant copy and .txt export.',
     ],
     faqs: [
       {
-        question: 'How does the Word Counter count sentences and paragraphs?',
+        question: 'Does it count characters without spaces?',
         answer:
-          'Sentences are counted by splitting on sentence-ending punctuation (. ! ?), and paragraphs are counted by non-empty blocks separated by line breaks.',
+          'Yes. Both total characters and characters excluding spaces are shown clearly.',
       },
       {
-        question: 'Does it track characters without spaces too?',
+        question: 'Is my writing stored externally?',
         answer:
-          'Yes. Both total characters (including spaces) and characters excluding whitespace are displayed side by side.',
-      },
-      {
-        question: 'Is my essay saved on your servers?',
-        answer:
-          'Never. All counting happens purely in JavaScript inside your browser.',
+          'No. All text analysis executes locally inside your browser.',
       },
     ],
-    relatedSlugs: ['reading-time-calculator', 'notes-organizer', 'flashcard-maker'],
+    relatedSlugs: ['reading-time-calculator', 'notes-organizer', 'study-goal-tracker'],
     privacyNote:
-      'Your essays and assignments are processed completely offline inside your browser and are never transmitted.',
+      'Your essays and drafts remain completely private inside your browser.',
+  },
+  {
+    slug: 'study-goal-tracker',
+    name: 'Study Goal Tracker',
+    shortDescription:
+      'Set subject milestones, update measurable progress percentages, track target hours or chapters, and celebrate completions.',
+    longDescription:
+      'Turn long-term academic targets into measurable milestones. Create study goals with subjects, target units (chapters, hours, or practice sets), and deadlines, update completed units with interactive +1 / slider controls, and monitor overall mastery.',
+    seoTitle: 'Study Goal Tracker – Measurable Academic Milestones | RajStudyBox',
+    metaDescription:
+      'Set study goals, update completed chapters or hours with live progress bars, and track academic milestones locally on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/study-goal-tracker`,
+    category: 'academic-productivity',
+    secondaryCategories: ['study-planning', 'exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'tracker',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Term Goals', 'Entrance Syllabus', 'Course Milestones'],
+    keywords: ['study goal tracker', 'goal tracker', 'study progress', 'milestone tracker'],
+    icon: 'TrendingUp',
+    recentlyAdded: true,
+    addedAt: '2026-12-18',
+    status: 'published',
+    importantNotes: [
+      'Break large goals into smaller measurable units (e.g., 10 chapters or 20 problem sets) for steady progress tracking.',
+    ],
+    howToUse: [
+      'Enter your goal title, subject, target number of units (e.g. 12 chapters or 15 hours), and unit label.',
+      'Optionally set a target completion date.',
+      'Use + / − buttons or the progress slider as you finish each unit.',
+      'Filter by status and export your progress summary anytime.',
+    ],
+    exampleTitle: 'Example: Organic Chemistry 12-Chapter Mastery Goal',
+    exampleSummary:
+      'Set target = 12 Chapters. Increment progress after each chapter to track 6/12 (50%) and 12/12 (100% Completed) clearly.',
+    benefits: [
+      'Interactive incremental progress updates (+1, −1, or direct slider).',
+      'Supports chapters, hours, mock tests, or custom units.',
+      'Automatically saves progress locally in browser storage.',
+    ],
+    faqs: [
+      {
+        question: 'Can I edit or update progress on existing study goals?',
+        answer:
+          'Yes. Every goal card has live −1 / +1 buttons and a progress slider so you can update completed units anytime.',
+      },
+      {
+        question: 'Where is my goal progress saved?',
+        answer:
+          'All goals and progress counts are saved locally inside your browser via localStorage.',
+      },
+    ],
+    relatedSlugs: ['study-planner', 'exam-preparation-tracker', 'weekly-study-planner'],
+    privacyNote:
+      'All study goals and progress metrics remain strictly on your device.',
+  },
+  {
+    slug: 'revision-planner',
+    name: 'Revision Schedule Planner',
+    shortDescription:
+      'Schedule chapter revisions by date, edit review dates, track completed rounds, and stay ahead of upcoming sessions.',
+    longDescription:
+      'Build reliable memory retention by scheduling structured chapter revisions before exams. Add subjects, chapters, and target revision dates, edit schedules anytime, mark completed rounds, and reschedule follow-up passes in one click.',
+    seoTitle: 'Revision Schedule Planner – Chapter Review & Recall Scheduler | RajStudyBox',
+    metaDescription:
+      'Schedule and edit chapter-by-chapter revision dates, track completed review rounds, and view today’s revision tasks free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/revision-planner`,
+    category: 'study-planning',
+    secondaryCategories: ['exam-preparation', 'learning-utilities'],
+    countries: ALL_COUNTRIES,
+    toolType: 'planner',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Board Exams', 'Finals', 'Medical / Law / Engineering Entrance'],
+    keywords: ['revision schedule planner', 'revision planner', 'spaced repetition', 'chapter review'],
+    icon: 'RotateCcw',
+    addedAt: '2026-11-01',
+    status: 'published',
+    importantNotes: [
+      'Spaced revision helps strengthen recall, though exam performance also depends on active problem practice and adequate rest.',
+    ],
+    howToUse: [
+      'Enter the subject name and chapter or topic title.',
+      'Choose the planned revision date and add it to your schedule.',
+      'Mark completed revisions to increment round counts or reschedule +3 / +7 days.',
+      'Edit or export your revision schedule whenever needed.',
+    ],
+    exampleTitle: 'Example: Three-Pass Biology Revision Schedule',
+    exampleSummary:
+      'Schedule "Cell Cycle & Mitosis" on Day 1, Day 4, and Day 10 before finals to review systematically without cramming.',
+    benefits: [
+      'Separates overdue, today, and upcoming revision tasks clearly.',
+      'One-click +3 Days and +7 Days follow-up rescheduling.',
+      'Saves automatically in browser storage with text export.',
+    ],
+    faqs: [
+      {
+        question: 'Can I reschedule a revision round easily?',
+        answer:
+          'Yes. Use the +3 Days or +7 Days quick reschedule actions on any chapter.',
+      },
+      {
+        question: 'Is my revision data private?',
+        answer:
+          'Yes. Everything stays inside your browser localStorage.',
+      },
+    ],
+    relatedSlugs: ['exam-preparation-tracker', 'flashcard-maker', 'weekly-study-planner'],
+    privacyNote:
+      'Revision chapters and dates stay strictly inside your browser.',
+  },
+  // Preserved existing working tools (never deleted!)
+  {
+    slug: 'study-planner',
+    name: 'Study Planner',
+    shortDescription:
+      'Organize coursework tasks by subject, deadline, and priority with instant checklist filtering.',
+    longDescription:
+      'Keep track of homework, assignments, and chapter tasks in a clean priority checklist. Group by subject, set deadlines, filter pending vs. completed tasks, and monitor overall completion rate locally.',
+    seoTitle: 'Free Online Study Planner – Subject Tasks & Deadlines | RajStudyBox',
+    metaDescription:
+      'Organize study tasks, subject priorities, and deadlines locally in your browser with the free Study Planner on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/study-planner`,
+    category: 'study-planning',
+    secondaryCategories: ['academic-productivity', 'school-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'planner',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Assignments', 'Coursework', 'Term Finals'],
+    keywords: ['study planner', 'homework tracker', 'task checklist', 'deadlines'],
+    icon: 'ListChecks',
+    addedAt: '2026-11-01',
+    status: 'published',
+    howToUse: [
+      'Enter a study task alongside its subject name.',
+      'Choose a deadline date and priority level.',
+      'Filter by subject or status and tick off completed items.',
+    ],
+    exampleTitle: 'Example: Midterm Task Checklist',
+    exampleSummary:
+      'Track "Linear Algebra Practice Sheet" (High) and "Thermodynamics Summary" (Medium) in one clean subject filterable list.',
+    benefits: [
+      'Filter by subject and Pending/Completed status.',
+      'Highlights due dates clearly.',
+      'Instant checklist copy and text export.',
+    ],
+    faqs: [
+      {
+        question: 'Do I need an account to save tasks?',
+        answer:
+          'No. Everything saves automatically inside your browser localStorage.',
+      },
+    ],
+    relatedSlugs: ['study-goal-tracker', 'daily-study-planner', 'study-timetable-maker'],
+    privacyNote:
+      'All study tasks remain exclusively on your device.',
+  },
+  {
+    slug: 'exam-preparation-tracker',
+    name: 'Exam Preparation Tracker',
+    shortDescription:
+      'Track complete exam syllabi topic by topic, toggle completed chapters, and view readiness percentage.',
+    longDescription:
+      'Measure exactly how much of your exam syllabus is complete. Create separate exam profiles, enter syllabus topics individually or in bulk, toggle completion states, and monitor your preparation percentage dashboard.',
+    seoTitle: 'Exam Preparation Tracker – Syllabus Progress Dashboard | RajStudyBox',
+    metaDescription:
+      'Track syllabus chapters, completed vs pending topics, and real-time readiness percentage for any exam on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/exam-preparation-tracker`,
+    category: 'exam-preparation',
+    secondaryCategories: ['academic-productivity'],
+    countries: ALL_COUNTRIES,
+    toolType: 'tracker',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Board Exams', 'Competitive Entrance', 'University Finals'],
+    keywords: ['exam preparation tracker', 'syllabus tracker', 'exam readiness', 'topic tracker'],
+    icon: 'ClipboardCheck',
+    addedAt: '2026-11-01',
+    status: 'published',
+    howToUse: [
+      'Create or select an exam profile.',
+      'Add syllabus topics individually or paste multiple lines in bulk.',
+      'Toggle completed chapters to watch your readiness meter update.',
+    ],
+    exampleTitle: 'Example: 24-Topic Finals Syllabus',
+    exampleSummary:
+      'Completing 18 of 24 topics shows 75.0% readiness with 6 pending topics clearly listed.',
+    benefits: [
+      'Supports multiple separate exams.',
+      'Includes bulk multi-line topic import.',
+      'Honest objective completion percentage.',
+    ],
+    faqs: [
+      {
+        question: 'Can I track multiple exams at once?',
+        answer:
+          'Yes. Switch between separate exam profiles anytime.',
+      },
+    ],
+    relatedSlugs: ['exam-countdown-calculator', 'revision-planner', 'study-goal-tracker'],
+    privacyNote:
+      'Syllabus lists stay strictly inside your browser storage.',
+  },
+  {
+    slug: 'cgpa-calculator',
+    name: 'CGPA Calculator',
+    shortDescription:
+      'Calculate cumulative GPA across multiple semesters using credit-weighted or simple average modes.',
+    longDescription:
+      'Compute your multi-semester Cumulative Grade Point Average (CGPA) across 10.0, 4.0, or 5.0 scales using Credit-Weighted or Simple Semester Average methods, plus an optional university-specific percentage multiplier.',
+    seoTitle: 'CGPA Calculator – Multi-Semester Cumulative GPA | RajStudyBox',
+    metaDescription:
+      'Calculate cumulative GPA across multiple semesters on 10.0, 4.0, or 5.0 scales with transparent weighted and unweighted methods.',
+    canonicalUrl: `${BASE_URL}/tools/cgpa-calculator`,
+    category: 'marks-and-grades',
+    secondaryCategories: ['university-tools'],
+    countries: ['india', 'usa', 'canada', 'singapore', 'uae', 'japan', 'australia', 'uk', 'germany', 'france'],
+    toolType: 'calculator',
+    academicLevels: ['college', 'university'],
+    examTypes: ['Semester Transcripts', 'Degree CGPA'],
+    keywords: ['cgpa calculator', 'cumulative gpa', 'semester sgpa', 'university cgpa'],
+    icon: 'GraduationCap',
+    addedAt: '2026-11-01',
+    status: 'published',
+    formulaNote: 'Credit-Weighted CGPA = Σ (Semester SGPA × Semester Credits) ÷ Σ Credits',
+    howToUse: [
+      'Choose your grading scale (10.0, 4.0, or 5.0) and calculation mode.',
+      'Enter each semester’s SGPA and credit load.',
+      'View your cumulative CGPA and step-by-step calculation breakdown.',
+    ],
+    exampleTitle: 'Example: 4-Semester Credit-Weighted CGPA',
+    exampleSummary:
+      'Semesters of 8.4 (20 cr), 8.8 (22 cr), 9.1 (24 cr), and 8.9 (22 cr) yield 775.8 ÷ 88 = 8.82 CGPA.',
+    benefits: [
+      'Supports both Credit-Weighted and Simple Average methods.',
+      'Does not assume one hardcoded percentage multiplier.',
+      'Copyable semester summary.',
+    ],
+    faqs: [
+      {
+        question: 'Should I choose Credit-Weighted or Simple Average?',
+        answer:
+          'Most universities weight each semester by its credit hours; if all semesters carry equal credits, both produce the same number.',
+      },
+    ],
+    relatedSlugs: ['gpa-calculator', 'cgpa-to-percentage-converter', 'percentage-to-cgpa-converter'],
+    privacyNote:
+      'Semester grades are processed locally in your browser.',
   },
   {
     slug: 'notes-organizer',
     name: 'Notes Organizer',
     shortDescription:
-      'Create, edit, search, and organize clean subject-based study notes saved securely in your browser.',
+      'Create, edit, search, and organize subject-based study notes saved securely inside your local browser.',
     longDescription:
-      'Keep lecture notes, key formulas, and chapter summaries neatly sorted by subject. Create and edit rich plain-text study notes, filter by subject, search instantly across titles and bodies, copy or download individual notes, and store everything locally.',
+      'Keep formulas, lecture summaries, and key concepts sorted by subject. Create, search across titles and content, edit, copy, and download notes locally without needing an account.',
     seoTitle: 'Notes Organizer – Subject-Wise Online Study Notes | RajStudyBox',
     metaDescription:
-      'Create, edit, search, and organize study notes by subject locally in your browser with RajStudyBox free Notes Organizer.',
-    category: 'notes-organization',
+      'Create, edit, search, and export subject-based study notes locally in your browser with RajStudyBox Notes Organizer.',
+    canonicalUrl: `${BASE_URL}/tools/notes-organizer`,
+    category: 'writing-utilities',
+    secondaryCategories: ['academic-productivity', 'learning-utilities'],
+    countries: ALL_COUNTRIES,
+    toolType: 'productivity',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Lecture Summaries', 'Formula Sheets'],
     keywords: ['notes organizer', 'study notes', 'subject notes', 'online notebook'],
     icon: 'NotebookPen',
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Click New Note, enter a clear note title, assign a subject, and write your key concepts.',
-      'Click Save Note to store it immediately in your local notebook.',
-      'Use the search bar or subject filter to locate any formula or chapter summary in seconds.',
-      'Edit, copy, export as .txt, or delete notes anytime.',
+      'Click New Note, enter a title and subject, and write your summary.',
+      'Save locally and filter by subject or keyword anytime.',
+      'Copy or export notes as plain text.',
     ],
-    exampleTitle: 'Example: Organizing Organic Chemistry Reaction Notes',
+    exampleTitle: 'Example: Chemistry Formula Notebook',
     exampleSummary:
-      'Create separate notes under "Chemistry" for "Alkenes & Addition Reactions" and "Functional Group Priority", then search "alkene" before a quiz to pull up the exact summary instantly.',
+      'Keep reaction notes grouped under Chemistry and pull up any topic instantly via keyword search.',
     benefits: [
-      'Clean two-column workspace for browsing and editing study notes quickly.',
-      'Instant keyword search across titles, subjects, and note bodies.',
-      'One-click copy and plain-text download for backup or printing.',
-      'Persists automatically in localStorage with zero account sign-up.',
+      'Instant keyword search across titles, subjects, and body text.',
+      'One-click copy and .txt export.',
+      'Zero sign-up required.',
     ],
     faqs: [
       {
         question: 'Where are my study notes stored?',
         answer:
-          'All notes are saved inside your browser’s localStorage on your current device. Use the Export All button anytime to keep a backup file.',
-      },
-      {
-        question: 'Can I organize notes across multiple subjects?',
-        answer:
-          'Yes. Assign any subject name when creating or editing a note, and filter by subject using the dropdown or subject list.',
-      },
-      {
-        question: 'Can I search inside the body of my notes?',
-        answer:
-          'Yes. The search input matches words in the note title, subject name, and full note content.',
+          'All notes stay inside your browser’s localStorage on your current device.',
       },
     ],
     relatedSlugs: ['flashcard-maker', 'word-counter', 'revision-planner'],
     privacyNote:
-      'Your study notes stay private in your browser localStorage and are never uploaded to external servers.',
+      'Study notes remain privately inside your local browser storage.',
   },
   {
     slug: 'flashcard-maker',
     name: 'Flashcard Maker',
     shortDescription:
-      'Build custom Q&A study flashcards, organize decks by subject, flip cards, and test recall in practice mode.',
+      'Create custom Q&A study flashcards, organize decks by subject, flip cards, and drill active recall.',
     longDescription:
-      'Turn active recall into a daily habit with an interactive Flashcard Maker. Create question-and-answer cards grouped by subject, edit or remove cards anytime, flip cards with smooth 3D transitions, and run shuffled Practice Mode sessions tracking known vs. review-again cards.',
-    seoTitle: 'Flashcard Maker – Create, Flip & Practice Study Flashcards | RajStudyBox',
+      'Build subject-organized study flashcards with front-side prompts and back-side answers. Switch into interactive Practice Mode with 3D card flips, keyboard shortcuts, shuffle, and mastery tracking.',
+    seoTitle: 'Flashcard Maker – Create, Flip & Practice Decks | RajStudyBox',
     metaDescription:
-      'Create subject-organized study flashcards, flip cards interactively, and test your memory in practice mode locally on RajStudyBox.',
-    category: 'notes-organization',
-    secondaryCategories: ['quiz-practice'],
+      'Build custom study flashcards, organize decks by subject, flip cards, and practice active recall locally on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/flashcard-maker`,
+    category: 'learning-utilities',
+    secondaryCategories: ['exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'generator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Vocabulary', 'Definitions', 'Medical / Law Flashcards'],
     keywords: ['flashcard maker', 'study flashcards', 'active recall', 'flip cards'],
     icon: 'Layers',
-    popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Enter a subject name, front-side question or term, and back-side answer or definition.',
-      'Click Add Flashcard to save the card to your local deck.',
-      'Switch to Practice Mode, filter by subject, and click any card (or press Space) to flip between Question and Answer.',
-      'Mark cards as Mastered or Needs Review to focus on weaker concepts.',
+      'Enter subject, front question/term, and back answer.',
+      'Switch to Practice Mode and click or press Space to flip cards.',
+      'Mark cards as Mastered or Needs Review.',
     ],
-    exampleTitle: 'Example: Anatomy & Vocabulary Active Recall Deck',
+    exampleTitle: 'Example: Biology Terminology Deck',
     exampleSummary:
-      'Create a "Biology" deck with front "What organelle generates ATP via cellular respiration?" and back "Mitochondria", then shuffle and drill until every card is marked Mastered.',
+      'Create cards for cellular respiration, organelles, and enzymes, then shuffle and drill until mastered.',
     benefits: [
-      'Interactive flippable card stage with keyboard support (Space to flip, Left/Right arrows to navigate).',
-      'Separate Manage Deck and Practice Mode views keep creating and studying distraction-free.',
-      'Tracks session mastery progress and lets you shuffle cards anytime.',
-      'Saves your complete flashcard library automatically in localStorage.',
+      'Interactive 3D flip animation with keyboard shortcuts.',
+      'Filter decks by subject and shuffle order.',
+      'Automatic localStorage persistence.',
     ],
     faqs: [
       {
-        question: 'Can I organize flashcards by different subjects?',
+        question: 'Can I edit a flashcard later?',
         answer:
-          'Yes. Tag every flashcard with a subject name and filter both the deck view and practice mode by subject.',
-      },
-      {
-        question: 'Can I edit a flashcard after creating it?',
-        answer:
-          'Yes. Click Edit on any card in the Manage Deck list to update its subject, question, or answer.',
-      },
-      {
-        question: 'Will my flashcards stay saved when I close the browser?',
-        answer:
-          'Yes. Your cards are automatically saved in localStorage on your device.',
+          'Yes. Click Edit on any card in Manage Deck mode.',
       },
     ],
     relatedSlugs: ['quiz-generator', 'notes-organizer', 'revision-planner'],
     privacyNote:
-      'All flashcards and practice progress remain inside your browser storage with zero cloud upload.',
+      'Flashcards and practice state stay strictly in your browser.',
   },
   {
     slug: 'quiz-generator',
     name: 'Quiz Generator',
     shortDescription:
-      'Build custom multiple-choice study quizzes manually, save quizzes locally, take them, and review scores with explanations.',
+      'Author custom multiple-choice study quizzes manually, save quizzes locally, and test yourself with explanations.',
     longDescription:
-      'Create your own self-assessment quizzes directly from your textbooks and lecture notes. Write a quiz title, add custom multiple-choice questions with optional answer explanations, save multiple quizzes locally, and switch into interactive Take Quiz mode for instant scoring and review.',
+      'Create self-assessment quizzes directly from your coursework. Write questions, options, correct answers, and explanations, save multiple quizzes locally, and take interactive self-tests with detailed answer review.',
     seoTitle: 'Quiz Generator – Create & Take Custom Study Quizzes | RajStudyBox',
     metaDescription:
-      'Manually build custom multiple-choice study quizzes with answer explanations, save them locally, and take interactive self-tests on RajStudyBox.',
-    category: 'quiz-practice',
+      'Author custom multiple-choice study quizzes with explanations, save them locally, and take interactive self-tests on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/quiz-generator`,
+    category: 'learning-utilities',
+    secondaryCategories: ['exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'generator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
+    examTypes: ['Chapter Self-Checks', 'Classroom Quizzes'],
     keywords: ['quiz generator', 'custom quiz maker', 'study quiz', 'self test'],
     icon: 'CircleHelp',
-    popular: true,
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Set a clear title for your quiz (for example, "World Geography Chapter 4 Quiz").',
-      'Add questions along with answer options, select the correct answer, and optionally add a brief explanation.',
-      'Click Save Quiz to store it in your local quiz library.',
-      'Switch to Take Quiz mode to answer each question, submit, and review your score alongside explanations.',
+      'Name your quiz and add custom questions with options and optional explanations.',
+      'Save to your local quiz library.',
+      'Switch to Take Quiz mode to score and review answers.',
     ],
     exampleTitle: 'Example: Chapter Self-Check Quiz',
     exampleSummary:
-      'Write 5 questions from your Physics Optics chapter with brief explanations for each formula, save the quiz locally, and retake it before your unit test until you score 100%.',
+      'Write 5 questions from your lecture notes with formula explanations and retake until scoring 100%.',
     benefits: [
-      '100% honest manual authoring—you control every question, option, and explanation.',
-      'Save multiple custom quizzes in your browser for repeated practice.',
-      'Instant score calculation with detailed question-by-question answer review.',
-      'Supports exporting quizzes as readable text or JSON backup.',
+      '100% manual syllabus-accurate authoring.',
+      'Detailed question-by-question answer review.',
+      'Supports text and JSON export.',
     ],
     faqs: [
       {
-        question: 'Does this Quiz Generator automatically invent questions with AI?',
-        answer:
-          'No. RajStudyBox Quiz Generator is a 100% local manual quiz builder so you can author accurate questions directly from your real syllabus and textbooks.',
-      },
-      {
-        question: 'Can I add explanations for why an answer is correct?',
-        answer:
-          'Yes. Every question has an optional Explanation field that appears on the results screen after you submit the quiz.',
-      },
-      {
         question: 'Can I save and retake multiple quizzes?',
         answer:
-          'Yes. All created quizzes are saved in localStorage and can be taken, edited, or deleted anytime.',
+          'Yes. Quizzes save locally inside your browser.',
       },
     ],
     relatedSlugs: ['mcq-test-maker', 'flashcard-maker', 'exam-preparation-tracker'],
     privacyNote:
-      'All quizzes you author and all quiz scores stay completely local inside your browser.',
+      'Quizzes and scores remain locally inside your browser.',
   },
   {
     slug: 'mcq-test-maker',
     name: 'MCQ Test Maker',
     shortDescription:
-      'Build timed four-option MCQ tests, run exam mode with a countdown timer, review answers, and print or export test papers.',
+      'Build timed four-option MCQ tests, run exam mode with a countdown timer, and print or export test papers.',
     longDescription:
-      'Simulate real multiple-choice exam conditions for students or self-study. Author four-option MCQ questions, configure a test duration in minutes, run the live timed exam with automatic submission when time expires, inspect complete answer keys, and print or export formatted test papers.',
-    seoTitle: 'MCQ Test Maker – Timed Multiple-Choice Test Builder & Exporter | RajStudyBox',
+      'Simulate real timed multiple-choice exam conditions. Author four-option (A–D) questions, set exam duration in minutes, run timed tests with auto-submit, and print or export formatted question papers with separate answer keys.',
+    seoTitle: 'MCQ Test Maker – Timed Multiple-Choice Exam Builder | RajStudyBox',
     metaDescription:
-      'Create timed four-option MCQ tests, take tests with instant scoring and answer keys, and print or export exam papers on RajStudyBox.',
-    category: 'quiz-practice',
+      'Create timed four-option MCQ tests, practice under exam timers, and print or export formatted test papers on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/mcq-test-maker`,
+    category: 'learning-utilities',
     secondaryCategories: ['exam-preparation'],
+    countries: ALL_COUNTRIES,
+    toolType: 'generator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Competitive Mock Tests', 'Classroom MCQ Exams'],
     keywords: ['mcq test maker', 'multiple choice test', 'timed exam', 'print test paper'],
     icon: 'CheckSquare',
+    addedAt: '2026-11-01',
+    status: 'published',
     howToUse: [
-      'Enter your test title and set the exam duration in minutes.',
-      'Add four-option MCQ questions (A, B, C, D) and select the correct option for each question.',
-      'Click Start Timed Test to take the exam under a live countdown timer, or use Print / Export to create a paper handout.',
-      'Submit the test to view your score, percentage, and complete correct-answer review.',
+      'Set your test title and exam duration in minutes.',
+      'Add four-option (A–D) questions and mark the correct option.',
+      'Run Start Timed Test or print/export the question paper and answer key.',
     ],
-    exampleTitle: 'Example: 15-Minute Competitive Exam Drill',
+    exampleTitle: 'Example: 15-Minute Practice Drill',
     exampleSummary:
-      'Create a 10-question, 15-minute Quantitative Aptitude MCQ test, take it under timed conditions, verify your accuracy, and print a clean question sheet + answer key.',
+      'Create a 10-question timed MCQ drill, simulate exam timing, and print a separate answer key.',
     benefits: [
-      'Strict four-option (A–D) exam format tailored to school and competitive exams.',
-      'Built-in live countdown timer with automatic submission when time runs out.',
-      'Clean printable question sheet and separate answer key export.',
-      'Persists your test draft locally so you never lose authored questions.',
+      'Built-in countdown timer with auto-submission.',
+      'Clean printable student question paper + separate answer key.',
+      'Drafts save automatically in localStorage.',
     ],
     faqs: [
       {
-        question: 'What happens if the test timer reaches zero?',
+        question: 'What happens when the countdown reaches zero?',
         answer:
-          'The test submits automatically with all answers selected so far and immediately opens your score and answer review.',
-      },
-      {
-        question: 'Can I print a clean question sheet without showing answers on the same page?',
-        answer:
-          'Yes. Use the Export Question Paper (TXT) or Print Paper option to generate a clean student test sheet with the Answer Key placed separately at the end.',
-      },
-      {
-        question: 'Can I edit an existing MCQ question before starting the test?',
-        answer:
-          'Yes. Click Edit on any question in your test list to revise the prompt, options, or correct answer.',
+          'The test automatically submits selected answers and opens your score and answer review.',
       },
     ],
-    relatedSlugs: ['quiz-generator', 'exam-preparation-tracker', 'pomodoro-study-timer'],
+    relatedSlugs: ['quiz-generator', 'exam-preparation-tracker', 'marks-calculator'],
     privacyNote:
-      'MCQ tests, answer keys, and scores are created and stored locally in your browser.',
+      'Tests, keys, and scores stay completely inside your browser.',
   },
 ];
 
+export function getPublishedTools(): StudyToolMeta[] {
+  return STUDY_TOOLS.filter((tool) => tool.status === 'published');
+}
+
 export function getToolBySlug(slug: string): StudyToolMeta | undefined {
-  return STUDY_TOOLS.find((tool) => tool.slug === slug);
+  return getPublishedTools().find((tool) => tool.slug === slug);
+}
+
+export function getFeaturedTools(): StudyToolMeta[] {
+  return getPublishedTools().filter((tool) => tool.featured);
 }
 
 export function getPopularTools(): StudyToolMeta[] {
-  return STUDY_TOOLS.filter((tool) => tool.popular);
+  return getPublishedTools().filter((tool) => tool.popular);
+}
+
+export function getRecentlyAddedTools(): StudyToolMeta[] {
+  return getPublishedTools().filter((tool) => tool.recentlyAdded);
 }
 
 export function getToolsByCategory(category: CategorySlug): StudyToolMeta[] {
-  return STUDY_TOOLS.filter(
+  return getPublishedTools().filter(
     (tool) =>
       tool.category === category ||
       (tool.secondaryCategories && tool.secondaryCategories.includes(category))
   );
 }
 
+export function getToolsByCountry(country: CountrySlug): StudyToolMeta[] {
+  return getPublishedTools().filter((tool) => tool.countries.includes(country));
+}
+
 export function getPrimaryToolsByCategory(category: CategorySlug): StudyToolMeta[] {
-  return STUDY_TOOLS.filter((tool) => tool.category === category);
+  return getPublishedTools().filter((tool) => tool.category === category);
 }
 
 export function searchTools(query: string): StudyToolMeta[] {
   const trimmed = query.trim().toLowerCase();
-  if (!trimmed) return STUDY_TOOLS;
-  return STUDY_TOOLS.filter((tool) => {
+  const published = getPublishedTools();
+  if (!trimmed) return published;
+
+  return published.filter((tool) => {
+    const countryNames = tool.countries
+      .map((c) => COUNTRIES.find((cp) => cp.slug === c)?.name ?? c)
+      .join(' ');
     const haystack = [
       tool.name,
       tool.shortDescription,
-      tool.category.replace('-', ' '),
+      tool.longDescription,
+      tool.category.replace(/-/g, ' '),
+      ...(tool.secondaryCategories ?? []).map((c) => c.replace(/-/g, ' ')),
+      tool.toolType,
+      ...tool.academicLevels.map((l) => l.replace(/-/g, ' ')),
+      ...tool.examTypes,
+      countryNames,
       ...tool.keywords,
     ]
       .join(' ')
       .toLowerCase();
+
     return haystack.includes(trimmed);
   });
+}
+
+export interface ToolFilterOptions {
+  query?: string;
+  country?: CountrySlug | 'all' | '';
+  category?: CategorySlug | '';
+  toolType?: ToolType | 'all' | '';
+  academicLevel?: AcademicLevel | 'all' | '';
+  sort?: 'relevant' | 'recent' | 'alphabetical';
+}
+
+export function filterAndSortTools(options: ToolFilterOptions): StudyToolMeta[] {
+  const {
+    query = '',
+    country = 'all',
+    category = '',
+    toolType = 'all',
+    academicLevel = 'all',
+    sort = 'relevant',
+  } = options;
+
+  let list = query.trim() ? searchTools(query) : getPublishedTools();
+
+  if (country && country !== 'all') {
+    list = list.filter((t) => t.countries.includes(country));
+  }
+
+  if (category) {
+    list = list.filter(
+      (t) =>
+        t.category === category ||
+        (t.secondaryCategories && t.secondaryCategories.includes(category))
+    );
+  }
+
+  if (toolType && toolType !== 'all') {
+    list = list.filter((t) => t.toolType === toolType);
+  }
+
+  if (academicLevel && academicLevel !== 'all') {
+    list = list.filter((t) => t.academicLevels.includes(academicLevel));
+  }
+
+  const sorted = [...list];
+  if (sort === 'alphabetical') {
+    sorted.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === 'recent') {
+    sorted.sort((a, b) => {
+      const diff = b.addedAt.localeCompare(a.addedAt);
+      if (diff !== 0) return diff;
+      return (b.recentlyAdded ? 1 : 0) - (a.recentlyAdded ? 1 : 0);
+    });
+  } else {
+    // Most relevant: exact/name match boost when query exists, else featured + popular order
+    if (query.trim()) {
+      const q = query.trim().toLowerCase();
+      sorted.sort((a, b) => {
+        const aName = a.name.toLowerCase().includes(q) ? 1 : 0;
+        const bName = b.name.toLowerCase().includes(q) ? 1 : 0;
+        if (bName !== aName) return bName - aName;
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      });
+    } else {
+      sorted.sort((a, b) => {
+        const scoreA = (a.featured ? 2 : 0) + (a.popular ? 1 : 0);
+        const scoreB = (b.featured ? 2 : 0) + (b.popular ? 1 : 0);
+        return scoreB - scoreA;
+      });
+    }
+  }
+
+  return sorted;
 }

@@ -120,9 +120,9 @@ export function AttendanceCalculator() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Inputs */}
-      <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs space-y-5">
+      <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs space-y-5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-[#102A27] dark:text-white">
+          <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white">
             Attendance Details
           </h2>
           <div className="flex items-center gap-2">
@@ -130,9 +130,9 @@ export function AttendanceCalculator() {
               type="button"
               onClick={handleCopy}
               disabled={!calc.valid}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#4F46E5]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
             <button
@@ -154,7 +154,7 @@ export function AttendanceCalculator() {
           <div>
             <label
               htmlFor="att-total"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Total Classes Held
             </label>
@@ -166,14 +166,14 @@ export function AttendanceCalculator() {
               value={totalClasses}
               onChange={(e) => setTotalClasses(e.target.value)}
               placeholder="e.g. 40"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-base font-mono tabular-nums text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-base font-mono tabular-nums text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="att-attended"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Classes Attended
             </label>
@@ -185,7 +185,7 @@ export function AttendanceCalculator() {
               value={attendedClasses}
               onChange={(e) => setAttendedClasses(e.target.value)}
               placeholder="e.g. 28"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-base font-mono tabular-nums text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-base font-mono tabular-nums text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
         </div>
@@ -193,7 +193,7 @@ export function AttendanceCalculator() {
         <div className="space-y-2.5">
           <label
             htmlFor="att-target"
-            className="block text-xs font-semibold text-[#102A27] dark:text-teal-100"
+            className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100"
           >
             Target Attendance Percentage (%)
           </label>
@@ -205,7 +205,7 @@ export function AttendanceCalculator() {
             step="0.5"
             value={targetPercent}
             onChange={(e) => setTargetPercent(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-base font-mono tabular-nums text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-base font-mono tabular-nums text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
           />
           <div className="flex flex-wrap gap-2">
             {TARGET_PRESETS.map((pct) => (
@@ -215,8 +215,8 @@ export function AttendanceCalculator() {
                 onClick={() => setTargetPercent(String(pct))}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                   Number(targetPercent) === pct
-                    ? 'bg-[#0F766E] text-white'
-                    : 'bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-[#102A27] dark:text-teal-100 hover:border-[#0F766E]'
+                    ? 'bg-[#4F46E5] text-white'
+                    : 'bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5]'
                 }`}
               >
                 {pct}%
@@ -234,13 +234,13 @@ export function AttendanceCalculator() {
 
       {/* Results Card */}
       <div className="lg:col-span-6 space-y-4">
-        <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-6 sm:p-7 space-y-5">
+        <div className="rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-6 sm:p-7 space-y-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-teal-100/80">
+              <p className="text-xs font-semibold text-indigo-100/80">
                 Current Attendance
               </p>
-              <p className="text-5xl font-extrabold font-mono tabular-nums text-[#A3E635] mt-1">
+              <p className="text-5xl font-extrabold font-mono tabular-nums text-[#EAB308] mt-1">
                 {calc.valid ? `${calc.currentPercent.toFixed(2)}%` : '—'}
               </p>
             </div>
@@ -250,7 +250,7 @@ export function AttendanceCalculator() {
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
                   {calc.currentPercent >= calc.target ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-[#A3E635]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#EAB308]" />
                       <span>On Target</span>
                     </>
                   ) : (
@@ -260,7 +260,7 @@ export function AttendanceCalculator() {
                     </>
                   )}
                 </p>
-                <p className="text-xs text-teal-100/80 mt-1 tabular-nums">
+                <p className="text-xs text-indigo-100/80 mt-1 tabular-nums">
                   Goal: {calc.target}%
                 </p>
               </div>
@@ -271,24 +271,24 @@ export function AttendanceCalculator() {
             <>
               <div className="w-full h-3 rounded-full bg-white/15 overflow-hidden">
                 <div
-                  className="h-full bg-[#A3E635] transition-all duration-300"
+                  className="h-full bg-[#EAB308] transition-all duration-300"
                   style={{ width: `${Math.min(100, calc.currentPercent)}%` }}
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3 pt-2 border-t border-white/15">
                 <div>
-                  <p className="text-xs text-teal-100/75">Total</p>
+                  <p className="text-xs text-indigo-100/75">Total</p>
                   <p className="text-lg font-bold font-mono tabular-nums">{calc.total}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-teal-100/75">Attended</p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#A3E635]">
+                  <p className="text-xs text-indigo-100/75">Attended</p>
+                  <p className="text-lg font-bold font-mono tabular-nums text-[#EAB308]">
                     {calc.attended}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-teal-100/75">Missed</p>
+                  <p className="text-xs text-indigo-100/75">Missed</p>
                   <p className="text-lg font-bold font-mono tabular-nums">{calc.missed}</p>
                 </div>
               </div>
@@ -297,12 +297,12 @@ export function AttendanceCalculator() {
         </div>
 
         {/* Actionable Recommendation Box */}
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-          <h3 className="text-base font-bold text-[#102A27] dark:text-white mb-2">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+          <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white mb-2">
             Attendance Action Plan
           </h3>
           {!calc.valid ? (
-            <p className="text-sm text-[#64748B] dark:text-teal-200/75">
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75">
               Enter your total and attended classes to see how many upcoming classes you must
               attend or can safely miss.
             </p>
@@ -313,32 +313,32 @@ export function AttendanceCalculator() {
               mathematically impossible. Try setting a practical target such as 90% or 95%.
             </p>
           ) : calc.currentPercent < calc.target ? (
-            <div className="space-y-2 text-sm text-[#102A27]/85 dark:text-teal-100/85">
+            <div className="space-y-2 text-sm text-[#1E1B4B]/85 dark:text-indigo-100/85">
               <p>
                 You need to attend the next{' '}
-                <strong className="font-mono text-base text-[#0F766E] dark:text-[#A3E635] tabular-nums">
+                <strong className="font-mono text-base text-[#4F46E5] dark:text-[#EAB308] tabular-nums">
                   {calc.classesNeeded} consecutive{' '}
                   {calc.classesNeeded === 1 ? 'class' : 'classes'}
                 </strong>{' '}
                 without missing any to reach your {calc.target}% target.
               </p>
-              <p className="text-xs text-[#64748B] dark:text-teal-200/70 font-mono tabular-nums">
+              <p className="text-xs text-[#64748B] dark:text-indigo-200/70 font-mono tabular-nums">
                 Projected standing: {calc.projectedAttended}/{calc.projectedTotal} (
                 {calc.projectedPercent.toFixed(2)}%)
               </p>
             </div>
           ) : (
-            <div className="space-y-2 text-sm text-[#102A27]/85 dark:text-teal-100/85">
+            <div className="space-y-2 text-sm text-[#1E1B4B]/85 dark:text-indigo-100/85">
               <p>
                 Your attendance meets the {calc.target}% requirement. You can safely miss up
                 to{' '}
-                <strong className="font-mono text-base text-[#0F766E] dark:text-[#A3E635] tabular-nums">
+                <strong className="font-mono text-base text-[#4F46E5] dark:text-[#EAB308] tabular-nums">
                   {calc.canSafelyMiss} upcoming{' '}
                   {calc.canSafelyMiss === 1 ? 'class' : 'classes'}
                 </strong>{' '}
                 and still remain at or above {calc.target}%.
               </p>
-              <p className="text-xs text-[#64748B] dark:text-teal-200/70 font-mono tabular-nums">
+              <p className="text-xs text-[#64748B] dark:text-indigo-200/70 font-mono tabular-nums">
                 Buffer check: {calc.attended}/{calc.total + calc.canSafelyMiss} ={' '}
                 {((calc.attended / (calc.total + calc.canSafelyMiss)) * 100).toFixed(2)}%
               </p>

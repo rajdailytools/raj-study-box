@@ -8,10 +8,9 @@ import { useTheme } from '../hooks/useTheme';
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'All Tools', to: '/tools' },
-  { label: 'Study Tools', to: '/tools?category=study-planning' },
-  { label: 'Exam Tools', to: '/tools?category=exam-preparation' },
-  { label: 'Calculator Tools', to: '/tools?category=grade-calculators' },
-  { label: 'Notes Tools', to: '/tools?category=notes-organization' },
+  { label: 'Study Planning', to: '/tools?category=study-planning' },
+  { label: 'Exam Prep', to: '/tools?category=exam-preparation' },
+  { label: 'Marks & Grades', to: '/tools?category=marks-and-grades' },
   { label: 'About Us', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -51,12 +50,12 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#071C1A]/95 backdrop-blur-md border-b border-teal-900/10 dark:border-teal-200/10">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1020]/95 backdrop-blur-md border-b border-[#DCE3F2] dark:border-indigo-300/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
             to="/"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-xl"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xl"
             aria-label="RajStudyBox Home"
           >
             <BrandLogo size="sm" />
@@ -65,7 +64,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-5"
+            className="hidden xl:flex items-center gap-6"
           >
             {NAV_LINKS.map((item) => {
               const active = isLinkActive(item.to);
@@ -75,8 +74,8 @@ export function Header() {
                   to={item.to}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     active
-                      ? 'text-[#0F766E] dark:text-[#A3E635] font-semibold'
-                      : 'text-[#102A27]/80 dark:text-teal-100/80 hover:text-[#0F766E] dark:hover:text-[#14B8A6]'
+                      ? 'text-[#4F46E5] dark:text-[#06B6D4] font-semibold'
+                      : 'text-[#1E1B4B]/80 dark:text-indigo-100/80 hover:text-[#4F46E5] dark:hover:text-[#06B6D4]'
                   }`}
                 >
                   {item.label}
@@ -91,9 +90,9 @@ export function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search tools"
-              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-xl bg-[#F0FDFA] dark:bg-[#102B27] border border-teal-900/12 dark:border-teal-200/15 text-sm font-medium text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] dark:hover:border-[#14B8A6] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-xl bg-[#F5F7FF] dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-medium text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] dark:hover:border-[#06B6D4] transition-colors whitespace-nowrap shrink-0"
             >
-              <Search className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
             </button>
 
@@ -102,12 +101,12 @@ export function Header() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F0FDFA] dark:bg-[#102B27] border border-teal-900/12 dark:border-teal-200/15 text-[#102A27] dark:text-[#A3E635] hover:border-[#0F766E] dark:hover:border-[#14B8A6] transition-colors shrink-0"
+              className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F5F7FF] dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-[#EAB308] hover:border-[#4F46E5] dark:hover:border-[#06B6D4] transition-colors shrink-0"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                <Moon className="w-4 h-4 text-[#312E81]" aria-hidden="true" />
               )}
             </button>
 
@@ -116,7 +115,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="xl:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-[#F0FDFA] dark:bg-[#102B27] border border-teal-900/12 dark:border-teal-200/15 text-[#102A27] dark:text-white hover:border-[#0F766E] transition-colors shrink-0"
+              className="xl:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-[#F5F7FF] dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-white hover:border-[#4F46E5] transition-colors shrink-0"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -127,7 +126,7 @@ export function Header() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="xl:hidden bg-white dark:bg-[#071C1A] border-t border-teal-900/10 dark:border-teal-200/10 px-4 py-4 shadow-lg"
+            className="xl:hidden bg-white dark:bg-[#0B1020] border-t border-[#DCE3F2] dark:border-indigo-300/15 px-4 py-4 shadow-lg"
           >
             <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {NAV_LINKS.map((item) => {
@@ -138,8 +137,8 @@ export function Header() {
                     to={item.to}
                     className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-[#0F766E] text-white'
-                        : 'text-[#102A27] dark:text-teal-100 hover:bg-[#F0FDFA] dark:hover:bg-[#102B27]'
+                        ? 'bg-[#312E81] text-white'
+                        : 'text-[#1E1B4B] dark:text-indigo-100 hover:bg-[#F5F7FF] dark:hover:bg-[#121A33]'
                     }`}
                   >
                     {item.label}

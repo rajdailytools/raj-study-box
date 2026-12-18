@@ -70,16 +70,16 @@ export function ContactPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="mb-10 max-w-3xl">
-        <p className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] mb-2">
+        <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] mb-2">
           <Link to="/" className="hover:underline">
             Home
           </Link>{' '}
           / Contact Us
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#102A27] dark:text-white mb-3">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white mb-3">
           Contact RajStudyBox
         </h1>
-        <p className="text-base text-[#64748B] dark:text-teal-100/80">
+        <p className="text-base text-[#64748B] dark:text-indigo-100/80">
           Have a suggestion for a new study tool, found a calculation issue, or want to reach
           founder Raj Singh Sengar regarding RajStudyBox? Prepare your inquiry below.
         </p>
@@ -87,11 +87,11 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Frontend Contact Form */}
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-[#102A27] dark:text-white mb-2">
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-[#1E1B4B] dark:text-white mb-2">
             Compose Your Message
           </h2>
-          <p className="text-sm text-[#64748B] dark:text-teal-100/75 mb-6">
+          <p className="text-sm text-[#64748B] dark:text-indigo-100/75 mb-6">
             This static frontend validates and formats your inquiry locally. Because no email
             backend is currently attached, submitting prepares a ready-to-send email draft
             rather than silently pretending to transmit it.
@@ -101,7 +101,7 @@ export function ContactPage() {
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-sm font-semibold text-[#102A27] dark:text-white mb-1.5"
+                className="block text-sm font-semibold text-[#1E1B4B] dark:text-white mb-1.5"
               >
                 Full Name
               </label>
@@ -111,14 +111,14 @@ export function ContactPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Aarav Sharma"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E] dark:focus:border-[#14B8A6]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#06B6D4]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-sm font-semibold text-[#102A27] dark:text-white mb-1.5"
+                className="block text-sm font-semibold text-[#1E1B4B] dark:text-white mb-1.5"
               >
                 Email Address
               </label>
@@ -128,14 +128,14 @@ export function ContactPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E] dark:focus:border-[#14B8A6]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#06B6D4]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block text-sm font-semibold text-[#102A27] dark:text-white mb-1.5"
+                className="block text-sm font-semibold text-[#1E1B4B] dark:text-white mb-1.5"
               >
                 Topic
               </label>
@@ -143,10 +143,11 @@ export function ContactPage() {
                 id="contact-subject"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E] dark:focus:border-[#14B8A6]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#06B6D4]"
               >
                 <option value="Tool Suggestion or Feedback">Tool Suggestion or Feedback</option>
                 <option value="Report a Bug or Calculation Issue">Report a Bug or Calculation Issue</option>
+                <option value="Country Scale Request">Country Scale Request</option>
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="RajToolBox Network Partnership">RajToolBox Network Partnership</option>
               </select>
@@ -155,7 +156,7 @@ export function ContactPage() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-sm font-semibold text-[#102A27] dark:text-white mb-1.5"
+                className="block text-sm font-semibold text-[#1E1B4B] dark:text-white mb-1.5"
               >
                 Message
               </label>
@@ -165,7 +166,7 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us which tool you were using or what feature would help your studies..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E] dark:focus:border-[#14B8A6]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#06B6D4]"
               />
             </div>
 
@@ -181,14 +182,14 @@ export function ContactPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
               >
                 Prepare Message Draft
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-4 py-2.5 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-sm font-semibold text-[#102A27] dark:text-teal-100 hover:bg-[#F0FDFA] dark:hover:bg-[#071C1A] transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:bg-[#F5F7FF] dark:hover:bg-[#0B1020] transition-colors"
               >
                 Reset
               </button>
@@ -196,21 +197,21 @@ export function ContactPage() {
           </form>
 
           {preparedDraft && (
-            <div className="mt-6 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 p-5 space-y-3">
+            <div className="mt-6 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 p-5 space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-sm font-bold text-[#064E3B] dark:text-[#A3E635]">
+                <h3 className="text-sm font-bold text-[#312E81] dark:text-[#EAB308]">
                   Draft Ready (Not Sent Automatically)
                 </h3>
                 <button
                   type="button"
                   onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-white hover:border-[#0F766E]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-white hover:border-[#4F46E5]"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy Message'}</span>
                 </button>
               </div>
-              <pre className="text-xs font-mono whitespace-pre-wrap text-[#102A27] dark:text-teal-100 bg-white dark:bg-[#102B27] p-3.5 rounded-lg border border-teal-900/10 dark:border-teal-200/10">
+              <pre className="text-xs font-mono whitespace-pre-wrap text-[#1E1B4B] dark:text-indigo-100 bg-white dark:bg-[#121A33] p-3.5 rounded-lg border border-[#DCE3F2] dark:border-indigo-300/15">
                 {preparedDraft}
               </pre>
               <a
@@ -219,7 +220,7 @@ export function ContactPage() {
                 )}&body=${encodeURIComponent(
                   `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
                 )}`}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Open in your default email app</span>
@@ -230,25 +231,25 @@ export function ContactPage() {
 
         {/* Instructions for Connecting an Actual Email Service */}
         <aside className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 space-y-4">
+          <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <Info className="w-5 h-5 text-[#0F766E] dark:text-[#A3E635] shrink-0" />
-              <h2 className="text-lg font-bold text-[#102A27] dark:text-white">
+              <Info className="w-5 h-5 text-[#4F46E5] dark:text-[#06B6D4] shrink-0" />
+              <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white">
                 Connecting a Live Email Service
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#64748B] dark:text-teal-100/80">
-              RajStudyBox is currently deployed as a 100% static frontend site without an
+            <p className="text-sm leading-relaxed text-[#64748B] dark:text-indigo-100/80">
+              RajStudyBox is currently deployed as a static frontend site without an
               email server. To deliver form submissions directly to an inbox when hosted on
               Vercel, connect one of these services in{' '}
-              <code className="font-mono text-xs bg-[#F0FDFA] dark:bg-[#071C1A] px-1.5 py-0.5 rounded">
+              <code className="font-mono text-xs bg-[#F5F7FF] dark:bg-[#0B1020] px-1.5 py-0.5 rounded">
                 src/pages/ContactPage.tsx
               </code>
               :
             </p>
-            <ol className="space-y-3 text-sm text-[#102A27]/85 dark:text-teal-100/85">
+            <ol className="space-y-3 text-sm text-[#1E1B4B]/85 dark:text-indigo-100/85">
               <li>
-                <span className="font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                <span className="font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                   01. Formspree or Web3Forms:
                 </span>{' '}
                 Create a free form endpoint and POST the JSON payload from{' '}
@@ -256,7 +257,7 @@ export function ContactPage() {
                 <code className="font-mono text-xs">fetch()</code>.
               </li>
               <li>
-                <span className="font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                <span className="font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                   02. Vercel Serverless Function + Resend:
                 </span>{' '}
                 Add an <code className="font-mono text-xs">/api/contact.ts</code> route in
@@ -264,7 +265,7 @@ export function ContactPage() {
                 Variables.
               </li>
               <li>
-                <span className="font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                <span className="font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
                   03. EmailJS:
                 </span>{' '}
                 Install <code className="font-mono text-xs">@emailjs/browser</code> and
@@ -274,18 +275,18 @@ export function ContactPage() {
             </ol>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
-            <h2 className="text-base font-bold text-[#102A27] dark:text-white mb-2">
+          <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
+            <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white mb-2">
               Platform Details
             </h2>
-            <p className="text-sm text-[#64748B] dark:text-teal-100/80 leading-relaxed">
-              Website: <strong className="text-[#102A27] dark:text-white">RajStudyBox</strong>
+            <p className="text-sm text-[#64748B] dark:text-indigo-100/80 leading-relaxed">
+              Website: <strong className="text-[#1E1B4B] dark:text-white">RajStudyBox</strong>
               <br />
               Domain: <span className="font-mono text-xs">https://rajstudybox.online</span>
               <br />
-              Founder: <strong className="text-[#102A27] dark:text-white">Raj Singh Sengar</strong>
+              Founder: <strong className="text-[#1E1B4B] dark:text-white">Raj Singh Sengar</strong>
               <br />
-              Network: <strong className="text-[#102A27] dark:text-white">RajToolBox Network</strong>
+              Network: <strong className="text-[#1E1B4B] dark:text-white">RajToolBox Network</strong>
             </p>
           </div>
         </aside>
@@ -293,3 +294,4 @@ export function ContactPage() {
     </div>
   );
 }
+

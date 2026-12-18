@@ -101,22 +101,32 @@ export function ExamCountdownCalculator() {
     (a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime()
   );
 
+  const localTimeZone =
+    typeof Intl !== 'undefined'
+      ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Browser Time'
+      : 'Local Browser Time';
+
   return (
     <div className="space-y-6">
       {/* Add Exam Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs"
+        className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs"
       >
-        <h2 className="text-lg font-bold text-[#102A27] dark:text-white mb-4">
-          Add Exam Countdown
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 className="text-lg font-bold text-[#1E1B4B] dark:text-white">
+            Add Exam Countdown
+          </h2>
+          <span className="text-xs font-mono text-[#64748B] dark:text-indigo-200/75">
+            Timezone: {localTimeZone}
+          </span>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label
               htmlFor="cd-title"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Exam Title
             </label>
@@ -126,14 +136,14 @@ export function ExamCountdownCalculator() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Chemistry Paper 1"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="cd-date"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Exam Date
             </label>
@@ -142,14 +152,14 @@ export function ExamCountdownCalculator() {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="cd-time"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Start Time
             </label>
@@ -158,14 +168,14 @@ export function ExamCountdownCalculator() {
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
 
           <div>
             <label
               htmlFor="cd-note"
-              className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+              className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
             >
               Notes (Optional)
             </label>
@@ -175,7 +185,7 @@ export function ExamCountdownCalculator() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Room 204 · Chapters 1–5"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/70 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
           </div>
         </div>
@@ -189,7 +199,7 @@ export function ExamCountdownCalculator() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Exam Countdown</span>
@@ -209,11 +219,11 @@ export function ExamCountdownCalculator() {
 
       {/* Countdown Cards */}
       {sortedExams.length === 0 ? (
-        <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-dashed border-teal-900/15 dark:border-teal-200/15 p-12 text-center">
-          <p className="text-base font-bold text-[#102A27] dark:text-white">
+        <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 p-12 text-center">
+          <p className="text-base font-bold text-[#1E1B4B] dark:text-white">
             No exam countdowns scheduled
           </p>
-          <p className="text-sm text-[#64748B] dark:text-teal-200/70 mt-1">
+          <p className="text-sm text-[#64748B] dark:text-indigo-200/70 mt-1">
             Add your upcoming exam dates above to start live countdown tracking.
           </p>
         </div>
@@ -236,8 +246,8 @@ export function ExamCountdownCalculator() {
                 key={exam.id}
                 className={`rounded-2xl p-6 border ${
                   isNext
-                    ? 'bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white border-[#064E3B]'
-                    : 'bg-white dark:bg-[#102B27] text-[#102A27] dark:text-white border-teal-900/10 dark:border-teal-200/10'
+                    ? 'bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white border-[#312E81]'
+                    : 'bg-white dark:bg-[#121A33] text-[#1E1B4B] dark:text-white border-[#DCE3F2] dark:border-indigo-300/15'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
@@ -245,10 +255,10 @@ export function ExamCountdownCalculator() {
                     <p
                       className={`text-xs font-semibold mb-1 ${
                         isNext
-                          ? 'text-[#A3E635]'
+                          ? 'text-[#EAB308]'
                           : rem.expired
-                            ? 'text-[#64748B] dark:text-teal-200/60'
-                            : 'text-[#0F766E] dark:text-[#14B8A6]'
+                            ? 'text-[#64748B] dark:text-indigo-200/60'
+                            : 'text-[#4F46E5] dark:text-[#06B6D4]'
                       }`}
                     >
                       {rem.expired
@@ -260,7 +270,7 @@ export function ExamCountdownCalculator() {
                     <h3 className="text-xl font-extrabold break-words">{exam.title}</h3>
                     <p
                       className={`text-xs mt-1 ${
-                        isNext ? 'text-teal-100/80' : 'text-[#64748B] dark:text-teal-200/70'
+                        isNext ? 'text-indigo-100/80' : 'text-[#64748B] dark:text-indigo-200/70'
                       }`}
                     >
                       {formattedDate}
@@ -273,7 +283,7 @@ export function ExamCountdownCalculator() {
                     aria-label={`Remove ${exam.title}`}
                     className={`p-2 rounded-lg transition-colors shrink-0 ${
                       isNext
-                        ? 'text-teal-100 hover:bg-white/10'
+                        ? 'text-indigo-100 hover:bg-white/10'
                         : 'text-[#64748B] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30'
                     }`}
                   >
@@ -294,14 +304,14 @@ export function ExamCountdownCalculator() {
                       className={`rounded-xl p-3 text-center ${
                         isNext
                           ? 'bg-white/10 border border-white/15'
-                          : 'bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10'
+                          : 'bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15'
                       }`}
                     >
                       <div
                         className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums ${
                           isNext
-                            ? 'text-[#A3E635]'
-                            : 'text-[#0F766E] dark:text-[#14B8A6]'
+                            ? 'text-[#EAB308]'
+                            : 'text-[#4F46E5] dark:text-[#06B6D4]'
                         }`}
                       >
                         {String(unit.value).padStart(2, '0')}
@@ -309,8 +319,8 @@ export function ExamCountdownCalculator() {
                       <div
                         className={`text-[11px] font-semibold mt-1 ${
                           isNext
-                            ? 'text-teal-100/80'
-                            : 'text-[#64748B] dark:text-teal-200/70'
+                            ? 'text-indigo-100/80'
+                            : 'text-[#64748B] dark:text-indigo-200/70'
                         }`}
                       >
                         {unit.label}
@@ -322,7 +332,7 @@ export function ExamCountdownCalculator() {
                 {exam.note && (
                   <p
                     className={`text-xs leading-relaxed ${
-                      isNext ? 'text-teal-50/90' : 'text-[#64748B] dark:text-teal-100/75'
+                      isNext ? 'text-indigo-50/90' : 'text-[#64748B] dark:text-indigo-100/75'
                     }`}
                   >
                     {exam.note}
@@ -336,3 +346,4 @@ export function ExamCountdownCalculator() {
     </div>
   );
 }
+

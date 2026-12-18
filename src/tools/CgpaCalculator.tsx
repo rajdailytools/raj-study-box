@@ -9,7 +9,7 @@ interface SemesterRow {
   credits: string;
 }
 
-type GradingScale = 10 | 4 | 5;
+type GradingScale = 10 | 4 | 4.3 | 5 | 7;
 type CalcMethod = 'weighted' | 'simple';
 
 const INITIAL_SEMESTERS: SemesterRow[] = [
@@ -71,7 +71,7 @@ export function CgpaCalculator() {
 
       if (Number.isNaN(gp) || gp < 0 || gp > scale) {
         errors.push(
-          `${sem.label || `Semester ${idx + 1}`}: Grade point must be between 0 and ${scale}.0.`
+          `${sem.label || `Semester ${idx + 1}`}: Grade point must be between 0 and ${scale}.`
         );
         return;
       }
@@ -119,8 +119,8 @@ export function CgpaCalculator() {
   const handleCopy = async () => {
     if (result.cgpa === null) return;
     const text = [
-      `CGPA Result (${scale}.0 Scale – ${method === 'weighted' ? 'Credit-Weighted' : 'Simple Semester Average'})`,
-      `CGPA: ${result.cgpa.toFixed(2)} / ${scale}.00`,
+      `CGPA Result (${scale} Scale – ${method === 'weighted' ? 'Credit-Weighted' : 'Simple Semester Average'})`,
+      `CGPA: ${result.cgpa.toFixed(2)} / ${scale}`,
       `Semesters Counted: ${result.validSemesters}`,
       method === 'weighted' ? `Total Credits: ${result.totalCredits}` : '',
       result.customPercent !== null
@@ -140,43 +140,43 @@ export function CgpaCalculator() {
   return (
     <div className="space-y-6">
       {/* Configuration Controls */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4">
             <div>
-              <span className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1.5">
+              <span className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1.5">
                 Grading Scale
               </span>
-              <div className="inline-flex p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
-                {([10, 4, 5] as const).map((s) => (
+              <div className="inline-flex flex-wrap p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15">
+                {([10, 4, 4.3, 5, 7] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setScale(s)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       scale === s
-                        ? 'bg-[#0F766E] text-white'
-                        : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
+                        ? 'bg-[#4F46E5] text-white'
+                        : 'text-[#64748B] dark:text-indigo-200/75 hover:text-[#1E1B4B] dark:hover:text-white'
                     }`}
                   >
-                    {s}.0 Scale
+                    {s} Scale
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1.5">
+              <span className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1.5">
                 Calculation Method
               </span>
-              <div className="inline-flex p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
+              <div className="inline-flex p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15">
                 <button
                   type="button"
                   onClick={() => setMethod('weighted')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                     method === 'weighted'
-                      ? 'bg-[#0F766E] text-white'
-                      : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
+                      ? 'bg-[#4F46E5] text-white'
+                      : 'text-[#64748B] dark:text-indigo-200/75 hover:text-[#1E1B4B] dark:hover:text-white'
                   }`}
                 >
                   Credit-Weighted
@@ -186,8 +186,8 @@ export function CgpaCalculator() {
                   onClick={() => setMethod('simple')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                     method === 'simple'
-                      ? 'bg-[#0F766E] text-white'
-                      : 'text-[#64748B] dark:text-teal-200/75 hover:text-[#102A27] dark:hover:text-white'
+                      ? 'bg-[#4F46E5] text-white'
+                      : 'text-[#64748B] dark:text-indigo-200/75 hover:text-[#1E1B4B] dark:hover:text-white'
                   }`}
                 >
                   Simple Average
@@ -201,9 +201,9 @@ export function CgpaCalculator() {
               type="button"
               onClick={handleCopy}
               disabled={result.cgpa === null}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#0F766E]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy Result'}</span>
             </button>
             <button
@@ -222,10 +222,10 @@ export function CgpaCalculator() {
           {semesters.map((sem, idx) => (
             <div
               key={sem.id}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-xl bg-[#F0FDFA]/50 dark:bg-[#071C1A]/60 border border-teal-900/8 dark:border-teal-200/10"
+              className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-xl bg-[#F5F7FF]/65 dark:bg-[#0B1020]/60 border border-[#DCE3F2] dark:border-indigo-300/15"
             >
               <div className={method === 'weighted' ? 'sm:col-span-5' : 'sm:col-span-7'}>
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`cgpa-label-${sem.id}`}>
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`cgpa-label-${sem.id}`}>
                   Semester Label
                 </label>
                 <input
@@ -234,12 +234,12 @@ export function CgpaCalculator() {
                   value={sem.label}
                   onChange={(e) => updateSemester(sem.id, 'label', e.target.value)}
                   placeholder={`Semester ${idx + 1}`}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
               <div className={method === 'weighted' ? 'sm:col-span-3' : 'sm:col-span-4'}>
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`cgpa-sgpa-${sem.id}`}>
+                <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`cgpa-sgpa-${sem.id}`}>
                   SGPA / GPA (0–{scale})
                 </label>
                 <input
@@ -251,13 +251,13 @@ export function CgpaCalculator() {
                   value={sem.sgpa}
                   onChange={(e) => updateSemester(sem.id, 'sgpa', e.target.value)}
                   placeholder={scale === 10 ? 'e.g. 8.6' : 'e.g. 3.65'}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono tabular-nums text-[#102A27] dark:text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono tabular-nums text-[#1E1B4B] dark:text-white"
                 />
               </div>
 
               {method === 'weighted' && (
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-semibold text-[#64748B] dark:text-teal-200/70 mb-1" htmlFor={`cgpa-cr-${sem.id}`}>
+                  <label className="block text-xs font-semibold text-[#64748B] dark:text-indigo-200/70 mb-1" htmlFor={`cgpa-cr-${sem.id}`}>
                     Semester Credits
                   </label>
                   <input
@@ -268,7 +268,7 @@ export function CgpaCalculator() {
                     value={sem.credits}
                     onChange={(e) => updateSemester(sem.id, 'credits', e.target.value)}
                     placeholder="20"
-                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#102B27] border border-teal-900/15 dark:border-teal-200/15 text-sm font-mono tabular-nums text-[#102A27] dark:text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm font-mono tabular-nums text-[#1E1B4B] dark:text-white"
                   />
                 </div>
               )}
@@ -302,7 +302,7 @@ export function CgpaCalculator() {
         <button
           type="button"
           onClick={addSemester}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Semester</span>
@@ -311,22 +311,22 @@ export function CgpaCalculator() {
 
       {/* Results + Transparent Method Explanation */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-6 flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-6 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#A3E635]">
-              Cumulative GPA ({scale}.0 Scale)
+            <p className="text-xs font-semibold text-[#EAB308]">
+              Cumulative GPA ({scale} Scale)
             </p>
             <p className="text-5xl font-extrabold font-mono tabular-nums mt-2">
               {result.cgpa !== null ? result.cgpa.toFixed(2) : '—'}
             </p>
-            <p className="text-xs text-teal-100/80 mt-2 tabular-nums">
+            <p className="text-xs text-indigo-100/80 mt-2 tabular-nums">
               {result.validSemesters} semesters counted
               {method === 'weighted' ? ` · ${result.totalCredits} total credits` : ' · equal weight'}
             </p>
           </div>
 
           <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
-            <label htmlFor="cgpa-mult" className="block text-xs font-semibold text-teal-100/90">
+            <label htmlFor="cgpa-mult" className="block text-xs font-semibold text-indigo-100/90">
               Optional: Institution-Specific Percentage Multiplier
             </label>
             <div className="flex items-center gap-3">
@@ -339,9 +339,9 @@ export function CgpaCalculator() {
                 value={customMultiplier}
                 onChange={(e) => setCustomMultiplier(e.target.value)}
                 placeholder="e.g. 9.5 or 10"
-                className="w-32 px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-sm font-mono text-white placeholder:text-teal-100/50 focus:outline-none focus:border-[#A3E635]"
+                className="w-32 px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-sm font-mono text-white placeholder:text-indigo-100/50 focus:outline-none focus:border-[#EAB308]"
               />
-              <span className="text-sm font-mono font-bold text-[#A3E635] tabular-nums">
+              <span className="text-sm font-mono font-bold text-[#EAB308] tabular-nums">
                 {result.customPercent !== null
                   ? `= ${result.customPercent.toFixed(2)}%`
                   : 'Enter official rule'}
@@ -350,49 +350,49 @@ export function CgpaCalculator() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <Info className="w-5 h-5 text-[#0F766E] dark:text-[#14B8A6] shrink-0" />
-            <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+            <Info className="w-5 h-5 text-[#4F46E5] dark:text-[#06B6D4] shrink-0" />
+            <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
               Selected Grading Method Explained
             </h3>
           </div>
 
           {method === 'weighted' ? (
-            <div className="space-y-2 text-sm text-[#64748B] dark:text-teal-100/80">
+            <div className="space-y-2 text-sm text-[#64748B] dark:text-indigo-100/80">
               <p>
-                <strong className="text-[#102A27] dark:text-white">
+                <strong className="text-[#1E1B4B] dark:text-white">
                   Credit-Weighted CGPA
                 </strong>{' '}
                 multiplies each semester’s SGPA by its total credit load and divides by
                 cumulative credits:
               </p>
-              <p className="font-mono text-xs bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-3 rounded-xl text-[#102A27] dark:text-teal-100 tabular-nums">
+              <p className="font-mono text-xs bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-3 rounded-xl text-[#1E1B4B] dark:text-indigo-100 tabular-nums">
                 CGPA = Σ(Semester SGPA × Semester Credits) ÷ Σ(Semester Credits)
                 {result.cgpa !== null &&
                   ` = ${result.totalWeightedPoints.toFixed(2)} ÷ ${result.totalCredits} = ${result.cgpa.toFixed(2)}`}
               </p>
             </div>
           ) : (
-            <div className="space-y-2 text-sm text-[#64748B] dark:text-teal-100/80">
+            <div className="space-y-2 text-sm text-[#64748B] dark:text-indigo-100/80">
               <p>
-                <strong className="text-[#102A27] dark:text-white">
+                <strong className="text-[#1E1B4B] dark:text-white">
                   Simple Semester Average
                 </strong>{' '}
                 weights every semester equally regardless of credit hours:
               </p>
-              <p className="font-mono text-xs bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10 p-3 rounded-xl text-[#102A27] dark:text-teal-100 tabular-nums">
+              <p className="font-mono text-xs bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15 p-3 rounded-xl text-[#1E1B4B] dark:text-indigo-100 tabular-nums">
                 CGPA = (Sum of Semester SGPAs) ÷ (Number of Semesters)
                 {result.cgpa !== null && ` = ${result.cgpa.toFixed(2)}`}
               </p>
             </div>
           )}
 
-          <p className="text-xs leading-relaxed text-[#64748B] dark:text-teal-200/75">
+          <p className="text-xs leading-relaxed text-[#64748B] dark:text-indigo-200/75">
             <strong>Important Note on CGPA Conversion:</strong> There is no single universal
             formula to convert CGPA to percentage across all boards and universities (some
-            institutions use ×9.5, others use ×10 or custom offset formulas). Always check
-            your university’s official transcript conversion guideline before entering an
+            institutions use ×9.5, others use ×10, ×25, or custom offset formulas). Always
+            check your university’s official transcript conversion guideline before entering an
             optional multiplier.
           </p>
         </div>
@@ -400,3 +400,4 @@ export function CgpaCalculator() {
     </div>
   );
 }
+

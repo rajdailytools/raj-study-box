@@ -207,7 +207,7 @@ export function ExamPreparationTracker() {
   return (
     <div className="space-y-6">
       {/* Exam Switcher + Create Exam */}
-      <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6 shadow-xs">
+      <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {exams.map((exam) => {
@@ -217,8 +217,8 @@ export function ExamPreparationTracker() {
                   key={exam.id}
                   className={`inline-flex items-center rounded-xl border transition-colors ${
                     isSelected
-                      ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                      : 'bg-[#F0FDFA] dark:bg-[#071C1A] border-teal-900/15 dark:border-teal-200/15 text-[#102A27] dark:text-teal-100'
+                      ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
+                      : 'bg-[#F5F7FF] dark:bg-[#0B1020] border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-indigo-100'
                   }`}
                 >
                   <button
@@ -235,7 +235,7 @@ export function ExamPreparationTracker() {
                       aria-label={`Remove ${exam.name}`}
                       className={`pr-2.5 pl-1 py-2 ${
                         isSelected
-                          ? 'text-teal-100 hover:text-white'
+                          ? 'text-indigo-100 hover:text-white'
                           : 'text-[#64748B] hover:text-red-600'
                       }`}
                     >
@@ -254,11 +254,11 @@ export function ExamPreparationTracker() {
               onChange={(e) => setNewExamName(e.target.value)}
               placeholder="New exam name..."
               aria-label="New exam name"
-              className="px-3.5 py-2 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+              className="px-3.5 py-2 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold whitespace-nowrap shrink-0"
             >
               <FolderPlus className="w-4 h-4" />
               <span>Add Exam</span>
@@ -270,44 +270,44 @@ export function ExamPreparationTracker() {
       {/* Progress Dashboard */}
       {activeExam && (
         <>
-          <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0F766E] text-white p-6 sm:p-8">
+          <div className="rounded-2xl bg-gradient-to-br from-[#312E81] to-[#4F46E5] text-white p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
               <div>
-                <p className="text-xs font-semibold text-[#A3E635]">
+                <p className="text-xs font-semibold text-[#EAB308]">
                   Preparation Dashboard
                 </p>
                 <h2 className="text-2xl font-extrabold mt-1">{activeExam.name}</h2>
               </div>
               <div className="text-left sm:text-right">
-                <p className="text-4xl font-extrabold font-mono tabular-nums text-[#A3E635]">
+                <p className="text-4xl font-extrabold font-mono tabular-nums text-[#EAB308]">
                   {prepPercent}%
                 </p>
-                <p className="text-xs text-teal-100/80">Syllabus Completed</p>
+                <p className="text-xs text-indigo-100/80">Syllabus Completed</p>
               </div>
             </div>
 
             <div className="w-full h-3 rounded-full bg-white/15 overflow-hidden mb-6">
               <div
-                className="h-full bg-[#A3E635] transition-all duration-300"
+                className="h-full bg-[#EAB308] transition-all duration-300"
                 style={{ width: `${prepPercent}%` }}
               />
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-2 border-t border-white/15">
               <div>
-                <p className="text-xs text-teal-100/75">Total Topics</p>
+                <p className="text-xs text-indigo-100/75">Total Topics</p>
                 <p className="text-xl font-bold font-mono tabular-nums mt-0.5">
                   {totalTopics}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-teal-100/75">Completed</p>
-                <p className="text-xl font-bold font-mono tabular-nums text-[#A3E635] mt-0.5">
+                <p className="text-xs text-indigo-100/75">Completed</p>
+                <p className="text-xl font-bold font-mono tabular-nums text-[#EAB308] mt-0.5">
                   {completedTopics}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-teal-100/75">Pending</p>
+                <p className="text-xs text-indigo-100/75">Pending</p>
                 <p className="text-xl font-bold font-mono tabular-nums mt-0.5">
                   {pendingTopics}
                 </p>
@@ -318,16 +318,16 @@ export function ExamPreparationTracker() {
           {/* Add Syllabus Topics */}
           <form
             onSubmit={handleAddTopic}
-            className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6"
+            className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6"
           >
             <div className="flex items-center justify-between gap-4 mb-4">
-              <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+              <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                 Add Syllabus Topics
               </h3>
               <button
                 type="button"
                 onClick={() => setShowBulk((prev) => !prev)}
-                className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:underline"
+                className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline"
               >
                 {showBulk ? 'Switch to Single Entry' : 'Bulk Add Multiple Topics'}
               </button>
@@ -337,7 +337,7 @@ export function ExamPreparationTracker() {
               <div className="md:col-span-3">
                 <label
                   htmlFor="ep-topic"
-                  className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+                  className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
                 >
                   {showBulk ? 'Syllabus Topics (One per line)' : 'Syllabus Topic'}
                 </label>
@@ -348,7 +348,7 @@ export function ExamPreparationTracker() {
                     value={bulkTopics}
                     onChange={(e) => setBulkTopics(e.target.value)}
                     placeholder={'Kinematics\nNewton Laws of Motion\nWork, Energy & Power'}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
                   />
                 ) : (
                   <input
@@ -357,7 +357,7 @@ export function ExamPreparationTracker() {
                     value={topicInput}
                     onChange={(e) => setTopicInput(e.target.value)}
                     placeholder="e.g. Differential Equations"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
                   />
                 )}
               </div>
@@ -365,7 +365,7 @@ export function ExamPreparationTracker() {
               <div>
                 <label
                   htmlFor="ep-unit"
-                  className="block text-xs font-semibold text-[#102A27] dark:text-teal-100 mb-1.5"
+                  className="block text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 mb-1.5"
                 >
                   Subject / Unit (Optional)
                 </label>
@@ -375,7 +375,7 @@ export function ExamPreparationTracker() {
                   value={unitInput}
                   onChange={(e) => setUnitInput(e.target.value)}
                   placeholder="e.g. Unit 2"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#071C1A] border border-teal-900/15 dark:border-teal-200/15 text-sm text-[#102A27] dark:text-white focus:outline-none focus:border-[#0F766E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FF]/60 dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-sm text-[#1E1B4B] dark:text-white focus:outline-none focus:border-[#4F46E5]"
                 />
               </div>
             </div>
@@ -389,7 +389,7 @@ export function ExamPreparationTracker() {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#064E3B] text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>{showBulk ? 'Add All Topics' : 'Add Topic'}</span>
@@ -399,7 +399,7 @@ export function ExamPreparationTracker() {
                 type="button"
                 onClick={handleExportReport}
                 disabled={totalTopics === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-900/15 dark:border-teal-200/15 text-xs font-semibold text-[#102A27] dark:text-teal-100 hover:border-[#0F766E] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE3F2] dark:border-indigo-300/20 text-xs font-semibold text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] disabled:opacity-40"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Progress Report</span>
@@ -408,12 +408,12 @@ export function ExamPreparationTracker() {
           </form>
 
           {/* Topic Checklist */}
-          <div className="rounded-2xl bg-white dark:bg-[#102B27] border border-teal-900/10 dark:border-teal-200/10 p-6">
+          <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-6">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-              <h3 className="text-base font-bold text-[#102A27] dark:text-white">
+              <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                 Syllabus Checklist
               </h3>
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#071C1A] border border-teal-900/10 dark:border-teal-200/10">
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/15">
                 {(['all', 'pending', 'completed'] as const).map((tab) => (
                   <button
                     key={tab}
@@ -421,8 +421,8 @@ export function ExamPreparationTracker() {
                     onClick={() => setFilter(tab)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
                       filter === tab
-                        ? 'bg-[#0F766E] text-white'
-                        : 'text-[#64748B] dark:text-teal-200/70 hover:text-[#102A27] dark:hover:text-white'
+                        ? 'bg-[#4F46E5] text-white'
+                        : 'text-[#64748B] dark:text-indigo-200/70 hover:text-[#1E1B4B] dark:hover:text-white'
                     }`}
                   >
                     {tab}
@@ -432,16 +432,16 @@ export function ExamPreparationTracker() {
             </div>
 
             {visibleTopics.length === 0 ? (
-              <div className="py-10 text-center border border-dashed border-teal-900/15 dark:border-teal-200/15 rounded-xl">
-                <p className="text-sm font-semibold text-[#102A27] dark:text-white">
+              <div className="py-10 text-center border border-dashed border-[#DCE3F2] dark:border-indigo-300/20 rounded-xl">
+                <p className="text-sm font-semibold text-[#1E1B4B] dark:text-white">
                   No syllabus topics here yet
                 </p>
-                <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-1">
+                <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-1">
                   Add chapters above to start tracking your exam readiness.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-teal-900/8 dark:divide-teal-200/10">
+              <ul className="divide-y divide-[#DCE3F2] dark:divide-indigo-300/15">
                 {visibleTopics.map((topic) => (
                   <li
                     key={topic.id}
@@ -453,21 +453,21 @@ export function ExamPreparationTracker() {
                       className="flex items-start gap-3 text-left flex-1 min-w-0 group"
                     >
                       {topic.completed ? (
-                        <CheckCircle2 className="w-5 h-5 text-[#0F766E] dark:text-[#A3E635] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#4F46E5] dark:text-[#EAB308] shrink-0 mt-0.5" />
                       ) : (
-                        <Circle className="w-5 h-5 text-[#64748B] group-hover:text-[#0F766E] shrink-0 mt-0.5" />
+                        <Circle className="w-5 h-5 text-[#64748B] group-hover:text-[#4F46E5] shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0">
                         <p
                           className={`text-sm sm:text-base font-semibold ${
                             topic.completed
-                              ? 'line-through text-[#64748B] dark:text-teal-200/50'
-                              : 'text-[#102A27] dark:text-white'
+                              ? 'line-through text-[#64748B] dark:text-indigo-200/50'
+                              : 'text-[#1E1B4B] dark:text-white'
                           }`}
                         >
                           {topic.title}
                         </p>
-                        <p className="text-xs text-[#64748B] dark:text-teal-200/70 mt-0.5">
+                        <p className="text-xs text-[#64748B] dark:text-indigo-200/70 mt-0.5">
                           {topic.unit} · {topic.completed ? 'Completed' : 'Pending'}
                         </p>
                       </div>
