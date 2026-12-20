@@ -1,661 +1,574 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Search,
+  SlidersHorizontal,
   ArrowRight,
-  BookOpen,
-  X,
-  BookmarkCheck,
+  Calculator,
+  ArrowLeftRight,
+  CalendarDays,
+  Trophy,
+  ShieldCheck,
+  Zap,
   Globe,
+  Smartphone,
+  X,
 } from 'lucide-react';
-import { TOOL_CATEGORIES, getCategoryBySlug } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
 import {
-  getPublishedTools,
   getFeaturedTools,
-  getPopularTools,
+  getPublishedTools,
   getRecentlyAddedTools,
   getToolsByCategory,
   searchTools,
-  filterAndSortTools,
 } from '../data/tools';
+import { COUNTRIES } from '../data/countries';
+import { TOOL_CATEGORIES } from '../data/categories';
 import { ToolCard } from '../components/ToolCard';
-import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
-import { FaqAccordion } from '../components/FaqAccordion';
+import { CategoryCarousel } from '../components/CategoryCarousel';
 import { useSEO } from '../hooks/useSEO';
 import { usePreferredCountry } from '../hooks/usePreferredCountry';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 
-const HERO_IMAGE_PATH = '/src/assets/images/hero_study_workspace_1796706178736.jpg';
+const HERO_IMAGE = '/src/assets/images/hero_rajstudybox_3d_1797750478585.jpg';
 
-const SUITE_TABS = [
-  { id: 'study-planning', label: 'Study Planning' },
-  { id: 'exam-preparation', label: 'Exam Preparation' },
-  { id: 'marks-and-grades', label: 'Marks & Grading' },
-  { id: 'time-management', label: 'Time Management' },
-  { id: 'academic-productivity', label: 'Academic Productivity' },
-] as const;
+const QUICK_ACCESS_ITEMS = [
+  {
+    label: 'Calculator',
+    to: '/tools/scientific-calculator',
+    icon: Calculator,
+    tileClass: 'from-[#8B5CF6] to-[#4F46E5] shadow-[0_6px_16px_rgba(79,70,229,0.4)]',
+  },
+  {
+    label: 'Converter',
+    to: '/tools/unit-converter',
+    icon: ArrowLeftRight,
+    tileClass: 'from-[#06B6D4] to-[#2563EB] shadow-[0_6px_16px_rgba(6,182,212,0.4)]',
+  },
+  {
+    label: 'Study Planner',
+    to: '/tools/daily-study-planner',
+    icon: CalendarDays,
+    tileClass: 'from-[#10B981] to-[#0891B2] shadow-[0_6px_16px_rgba(16,185,129,0.4)]',
+  },
+  {
+    label: 'Quiz',
+    to: '/tools/quiz-generator',
+    icon: Trophy,
+    tileClass: 'from-[#FACC15] to-[#F97316] shadow-[0_6px_16px_rgba(249,115,22,0.4)]',
+  },
+];
 
-const HOME_FAQS = [
+const WHY_CHOOSE_ITEMS = [
   {
-    question: 'Are all study tools and calculators on RajStudyBox completely free?',
-    answer:
-      'Yes. Every planner, grade calculator, GPA/CGPA converter, attendance calculator, timer, and learning tool on RajStudyBox is free to use in your browser without registration.',
+    title: 'Free & Instant Access',
+    description: 'Every calculator, planner, converter, and quiz utility runs right in your browser with zero sign-up.',
+    icon: Zap,
+    accent: 'text-[#FACC15] bg-[#FACC15]/15 border-[#FACC15]/30',
   },
   {
-    question: 'Which countries and grading systems does RajStudyBox support?',
-    answer:
-      'RajStudyBox supports 10 countries directly—India, United States, United Kingdom, Canada, Australia, Germany, France, UAE, Singapore, and Japan—with customizable grading scales for university-specific rules.',
+    title: 'Privacy-First Local Storage',
+    description: 'Study timetables, notes, goals, and saved tools remain privately inside your browser storage.',
+    icon: ShieldCheck,
+    accent: 'text-[#10B981] bg-[#10B981]/15 border-[#10B981]/30',
   },
   {
-    question: 'Where are my timetables, study goals, and notes saved?',
-    answer:
-      'All personal planners, study goals, notes, flashcards, and preferred country settings are stored locally inside your browser via localStorage and never sent to external servers.',
+    title: 'Built for 10+ Countries',
+    description: 'Switch between grading presets for India, USA, UK, Canada, Australia, Germany, France, UAE, Singapore, and Japan.',
+    icon: Globe,
+    accent: 'text-[#06B6D4] bg-[#06B6D4]/15 border-[#06B6D4]/30',
   },
   {
-    question: 'Where can I read full study tutorials and detailed educational guides?',
-    answer:
-      'RajStudyBox.online is strictly a tools-only platform for fast study calculators and productivity utilities. Detailed guides and tutorials belong on our companion guides site, RajStudyBox.info.',
+    title: 'Mobile-First Speed',
+    description: 'Touch-friendly inputs, responsive cards, and fast lightweight pages tuned for phones, tablets, and desktops.',
+    icon: Smartphone,
+    accent: 'text-[#A855F7] bg-[#A855F7]/15 border-[#A855F7]/30',
   },
 ];
 
 export function HomePage() {
-  const [heroQuery, setHeroQuery] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [heroImgError, setHeroImgError] = useState(false);
-  const [activeSuite, setActiveSuite] = useState<(typeof SUITE_TABS)[number]['id']>('study-planning');
-  const searchWrapRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { selectCountry } = usePreferredCountry();
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
-  const {
-    preferredCountry,
-    rememberCountry,
-    selectCountry,
-    setRemember,
-  } = usePreferredCountry();
+  const [query, setQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
 
   const allPublished = getPublishedTools();
-  const featuredTools = getFeaturedTools();
-  const popularTools = getPopularTools();
-  const recentTools = getRecentlyAddedTools();
-  const suiteTools = getToolsByCategory(activeSuite).slice(0, 6);
-  const relatedStripTools = filterAndSortTools({
-    country: preferredCountry,
-    sort: 'alphabetical',
-  }).slice(0, 6);
 
   useSEO({
-    title: 'RajStudyBox – Free Study Tools & Educational Calculators',
+    title: 'RajStudyBox – Free Online Study Tools & Educational Calculators',
     description:
-      'Learn Smarter. Study Better. Achieve More. Free international study planners, GPA/CGPA converters, exam calculators, and academic productivity tools across 10 countries.',
+      'Learn Smarter. Study Better. Explore free international study tools, scientific calculators, unit converters, GPA/CGPA tools, planners, and quiz makers across 15 categories.',
     path: '/',
-    faqs: HOME_FAQS,
   });
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        searchWrapRef.current &&
-        !searchWrapRef.current.contains(event.target as Node)
-      ) {
-        setDropdownOpen(false);
+    const onOutside = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
   }, []);
 
-  const quickMatches = heroQuery.trim()
-    ? searchTools(heroQuery).slice(0, 6)
-    : [];
+  const searchSuggestions = useMemo(() => {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    return searchTools(trimmed).slice(0, 6);
+  }, [query]);
 
-  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+  const featuredTools = useMemo(() => getFeaturedTools().slice(0, 6), []);
+  const popularCalculators = useMemo(
+    () =>
+      allPublished
+        .filter((t) => t.toolType === 'calculator' || t.toolType === 'converter')
+        .slice(0, 6),
+    [allPublished]
+  );
+  const examPrepTools = useMemo(
+    () => getToolsByCategory('exam-preparation-tools').slice(0, 6),
+    []
+  );
+  const productivityTools = useMemo(
+    () => getToolsByCategory('student-productivity-tools').slice(0, 6),
+    []
+  );
+  const recentlyAddedTools = useMemo(() => getRecentlyAddedTools().slice(0, 6), []);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = heroQuery.trim();
-    if (!trimmed) {
-      navigate('/tools');
-      return;
-    }
-    const matches = searchTools(trimmed);
-    if (matches.length === 1) {
-      navigate(`/tools/${matches[0].slug}`);
-    } else {
-      navigate(`/tools?q=${encodeURIComponent(trimmed)}`);
-    }
-    setDropdownOpen(false);
+    const trimmed = query.trim();
+    setSearchFocused(false);
+    navigate(trimmed ? `/tools?q=${encodeURIComponent(trimmed)}` : '/tools');
   };
 
-  const activeCountryObj =
-    preferredCountry !== 'all'
-      ? COUNTRIES.find((c) => c.slug === preferredCountry)
-      : undefined;
-
   return (
-    <div>
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#DCE3F2] dark:border-indigo-300/15 bg-gradient-to-b from-white via-[#F5F7FF] to-[#F5F7FF] dark:from-[#312E81]/30 dark:via-[#0B1020] dark:to-[#0B1020]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy + Search + CTA */}
-            <div className="lg:col-span-7 space-y-6">
-              <p className="text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
-                RajToolBox Network · Learn Smarter. Study Better. Achieve More.
-              </p>
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 space-y-10 sm:space-y-14">
+      {/* Section 2: Futuristic Hero Banner */}
+      <section
+        aria-label="Welcome to RajStudyBox"
+        className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#581C87] border border-white/15 dark:border-[#A855F7]/35 shadow-[0_20px_50px_rgba(30,27,75,0.45)] min-h-[300px] sm:min-h-[370px] lg:min-h-[410px] flex items-center"
+      >
+        {/* Background Generated 3D Hero Illustration */}
+        {!heroImgFailed && (
+          <img
+            src={HERO_IMAGE}
+            alt="Floating 3D graduation cap, stacked books, holographic globe, and glowing math symbols"
+            referrerPolicy="no-referrer"
+            onError={() => setHeroImgFailed(true)}
+            className="absolute inset-0 w-full h-full object-cover object-right opacity-90 pointer-events-none select-none"
+          />
+        )}
+        {/* Readability Gradient Overlay on Left */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#13103A]/95 via-[#1E1B4B]/82 to-[#1E1B4B]/18 sm:to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white leading-[1.12]">
-                Free Study Tools &amp; Educational Calculators
-              </h1>
+        {/* Hero Copy */}
+        <div className="relative z-10 p-6 sm:p-10 lg:p-14 max-w-2xl space-y-4 sm:space-y-5">
+          <p className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#06B6D4]">
+            Learn · Practice · Calculate · Excel
+          </p>
 
-              <p className="text-base sm:text-lg leading-relaxed text-[#64748B] dark:text-indigo-200/80 max-w-2xl">
-                Plan your study schedules, calculate exam percentages, convert GPA &amp; CGPA
-                across international scales, and track attendance with {allPublished.length} free
-                browser-based academic tools across 10 countries.
-              </p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
+            Free Online{' '}
+            <span className="text-[#FACC15] drop-shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+              Study Tools &amp; Calculators
+            </span>
+          </h1>
 
-              {/* Prominent Global Search Bar */}
-              <div ref={searchWrapRef} className="relative max-w-xl">
-                <form
-                  onSubmit={handleHeroSearchSubmit}
-                  className="flex items-center rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 shadow-sm focus-within:border-[#4F46E5] dark:focus-within:border-[#06B6D4] focus-within:ring-2 focus-within:ring-[#4F46E5]/20 transition-all p-1.5"
+          <p className="text-sm sm:text-base text-indigo-100/90 leading-relaxed max-w-xl">
+            Smart learning calculators, unit converters, planners, and interactive quiz
+            utilities for students, competitive exams, and lifelong learners across 10+ countries.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              to="/tools"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FACC15] hover:bg-yellow-300 text-[#1E1B4B] font-extrabold text-sm sm:text-base shadow-[0_10px_28px_rgba(250,204,21,0.35)] transition-all hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              <span>Explore Study Tools</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/categories"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm backdrop-blur-xs transition-colors whitespace-nowrap"
+            >
+              <span>Browse Categories</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Horizontal Rounded Glass Quick-Access Panel (4 Shortcuts) */}
+      <section aria-label="Quick access study shortcuts" className="-mt-6 sm:-mt-8 relative z-20 px-1 sm:px-0">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#151A35]/95 backdrop-blur-md border border-indigo-200/80 dark:border-[#A855F7]/30 shadow-[0_16px_38px_rgba(49,46,129,0.2)] dark:shadow-[0_16px_42px_rgba(6,8,24,0.65)] p-2.5 sm:p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+          {QUICK_ACCESS_ITEMS.map(({ label, to, icon: Icon, tileClass }) => (
+            <Link
+              key={label}
+              to={to}
+              className="group flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-2xl bg-[#F4F5FF] dark:bg-[#0B1020]/70 hover:bg-white dark:hover:bg-[#1B2246] border border-transparent hover:border-[#4F46E5]/30 dark:hover:border-[#06B6D4]/40 transition-all hover:-translate-y-0.5"
+            >
+              <span
+                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${tileClass} text-white flex items-center justify-center transition-transform group-hover:scale-105`}
+              >
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white text-center whitespace-nowrap">
+                {label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 4: Global Search Bar + Purple Rounded Filter Button */}
+      <section aria-label="Search study tools" className="relative z-30">
+        <div ref={searchWrapRef} className="relative max-w-4xl mx-auto">
+          <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5 sm:gap-3">
+            <div className="relative flex-1">
+              <Search
+                className="w-5 h-5 text-[#4F46E5] dark:text-[#4F46E5] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onFocus={() => setSearchFocused(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSearchFocused(true);
+                }}
+                placeholder="Search study tools, calculators or categories..."
+                aria-label="Search study tools, calculators or categories"
+                className="w-full h-12 sm:h-14 pl-11 sm:pl-12 pr-10 rounded-full bg-white text-[#1E1B4B] placeholder:text-[#64748B] border-2 border-indigo-200/80 dark:border-white/25 shadow-[0_8px_24px_rgba(30,27,75,0.18)] text-sm sm:text-base font-medium focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/25"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#1E1B4B]"
                 >
-                  <Search
-                    className="w-5 h-5 text-[#4F46E5] dark:text-[#06B6D4] ml-3 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="search"
-                    value={heroQuery}
-                    onChange={(e) => {
-                      setHeroQuery(e.target.value);
-                      setDropdownOpen(true);
-                    }}
-                    onFocus={() => setDropdownOpen(true)}
-                    placeholder="Search study tools, exam calculators and academic utilities..."
-                    aria-label="Search study tools, exam calculators and academic utilities"
-                    className="w-full px-3 py-2.5 bg-transparent text-sm sm:text-base text-[#1E1B4B] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-indigo-200/50 focus:outline-none"
-                  />
-                  {heroQuery && (
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            <Link
+              to={query.trim() ? `/tools?q=${encodeURIComponent(query.trim())}` : '/tools'}
+              aria-label="Open advanced tool filters"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#A855F7] hover:from-[#6D28D9] hover:to-[#9333EA] text-white flex items-center justify-center shadow-[0_8px_24px_rgba(168,85,247,0.45)] transition-transform hover:scale-105 shrink-0"
+            >
+              <SlidersHorizontal className="w-5 h-5" aria-hidden="true" />
+            </Link>
+          </form>
+
+          {/* Instant Search Suggestions Dropdown */}
+          {searchFocused && query.trim().length > 0 && (
+            <div className="absolute inset-x-0 top-full mt-2 rounded-2xl bg-white dark:bg-[#151A35] border border-indigo-200 dark:border-[#A855F7]/35 shadow-2xl overflow-hidden z-40">
+              {searchSuggestions.length > 0 ? (
+                <ul className="divide-y divide-indigo-100 dark:divide-indigo-400/15">
+                  {searchSuggestions.map((tool) => (
+                    <li key={tool.slug}>
+                      <Link
+                        to={`/tools/${tool.slug}`}
+                        onClick={() => setSearchFocused(false)}
+                        className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#F4F5FF] dark:hover:bg-[#0B1020] transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#1E1B4B] dark:text-white truncate">
+                            {tool.name}
+                          </div>
+                          <div className="text-xs text-[#64748B] dark:text-indigo-200/75 truncate">
+                            {tool.shortDescription}
+                          </div>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4] shrink-0" />
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
                     <button
                       type="button"
-                      onClick={() => {
-                        setHeroQuery('');
-                        setDropdownOpen(false);
-                      }}
-                      aria-label="Clear search"
-                      className="p-2 text-[#64748B] hover:text-[#1E1B4B] dark:hover:text-white shrink-0"
+                      onClick={handleSearchSubmit}
+                      className="w-full py-2.5 text-center text-xs font-bold text-[#4F46E5] dark:text-[#FACC15] hover:bg-[#F4F5FF] dark:hover:bg-[#0B1020] cursor-pointer"
                     >
-                      <X className="w-4 h-4" />
+                      View all results for &ldquo;{query.trim()}&rdquo; →
                     </button>
-                  )}
-                  <button
-                    type="submit"
-                    className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Search
-                  </button>
-                </form>
-
-                {/* Live Search Suggestions Dropdown */}
-                {dropdownOpen && heroQuery.trim().length > 0 && (
-                  <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 shadow-xl z-30 overflow-hidden">
-                    {quickMatches.length > 0 ? (
-                      <ul className="divide-y divide-[#DCE3F2] dark:divide-indigo-300/15">
-                        {quickMatches.map((tool) => {
-                          const cat = getCategoryBySlug(tool.category);
-                          return (
-                            <li key={tool.slug}>
-                              <Link
-                                to={`/tools/${tool.slug}`}
-                                onClick={() => setDropdownOpen(false)}
-                                className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#F5F7FF] dark:hover:bg-[#0B1020]/75 transition-colors"
-                              >
-                                <div className="flex items-center gap-3 min-w-0">
-                                  <ToolIcon
-                                    name={tool.icon}
-                                    className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4] shrink-0"
-                                  />
-                                  <div className="min-w-0">
-                                    <div className="text-sm font-semibold text-[#1E1B4B] dark:text-white truncate">
-                                      {tool.name}
-                                    </div>
-                                    <div className="text-xs text-[#64748B] dark:text-indigo-200/70 truncate">
-                                      {cat?.name} · {tool.countries.length === 10 ? '10 Countries' : tool.countries.join(', ')}
-                                    </div>
-                                  </div>
-                                </div>
-                                <ArrowRight className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4] shrink-0" />
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    ) : (
-                      <div className="p-4 text-center text-sm text-[#64748B] dark:text-indigo-200/75">
-                        No tools matched &ldquo;{heroQuery}&rdquo;. Try CGPA, GPA, Timetable, Attendance, or India.
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  to={
-                    activeCountryObj
-                      ? `/country/${activeCountryObj.slug}`
-                      : '/tools'
-                  }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#312E81] hover:from-[#312E81] hover:to-[#312E81] text-white text-sm sm:text-base font-semibold shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0"
-                >
-                  <span>
-                    {activeCountryObj
-                      ? `Explore ${activeCountryObj.shortName} Tools`
-                      : 'Explore All Tools'}
-                  </span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/tools/study-timetable-maker"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-white hover:border-[#4F46E5] dark:hover:border-[#06B6D4] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>Study Timetable Generator</span>
-                </Link>
-              </div>
+                  </li>
+                </ul>
+              ) : (
+                <div className="p-5 text-center text-sm text-[#64748B] dark:text-indigo-200/75">
+                  No matching tools found for &ldquo;{query.trim()}&rdquo;.
+                </div>
+              )}
             </div>
-
-            {/* Right Hero Education Illustration */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/20 shadow-lg aspect-[4/3] relative">
-                {!heroImgError ? (
-                  <img
-                    src={HERO_IMAGE_PATH}
-                    alt="Organized international student study desk with open textbook, study planner, and academic tools"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgError(true)}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#4F46E5] via-[#312E81] to-[#0B1020] p-8 flex flex-col items-center justify-center text-center text-white">
-                    <BookOpen className="w-12 h-12 text-[#EAB308] mb-3" />
-                    <p className="text-lg font-bold">RajStudyBox Workspace</p>
-                    <p className="text-sm text-indigo-100/80 mt-1">
-                      {allPublished.length} Free International Study Tools &amp; Calculators
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* 2. International Country Selection – 10 Countries */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-              Explore Study Tools by Country
-            </h2>
-            <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-              Choose your country to discover relevant study tools, examination calculators and academic utilities.
-            </p>
-          </div>
-
-          {/* Optional Remember My Country preference bar */}
-          <div className="flex flex-wrap items-center gap-3 rounded-xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 px-3.5 py-2.5 text-xs">
-            <Globe className="w-4 h-4 text-[#06B6D4] shrink-0" aria-hidden="true" />
-            <label className="flex items-center gap-2 font-medium text-[#1E1B4B] dark:text-indigo-100 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={rememberCountry}
-                onChange={(e) => setRemember(e.target.checked)}
-                className="rounded border-[#DCE3F2] text-[#4F46E5] focus:ring-[#4F46E5]"
-              />
-              <span>Remember My Country</span>
-            </label>
-            <select
-              aria-label="Preferred country filter"
-              value={preferredCountry}
-              onChange={(e) =>
-                selectCountry(e.target.value as typeof preferredCountry, true)
-              }
-              className="px-2.5 py-1 rounded-lg bg-[#F5F7FF] dark:bg-[#0B1020] border border-[#DCE3F2] dark:border-indigo-300/20 text-[#1E1B4B] dark:text-white font-medium"
+      {/* Sections 5 & 6: Popular Study Categories Heading + Automatic Circular Category Carousel */}
+      <section aria-labelledby="popular-categories-heading" className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-[#06B6D4] to-[#A855F7]" aria-hidden="true" />
+            <h2
+              id="popular-categories-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
             >
-              <option value="all">All Countries</option>
-              {COUNTRIES.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.flag} {c.name}
-                </option>
-              ))}
-            </select>
-            {preferredCountry !== 'all' && (
-              <button
-                type="button"
-                onClick={() => selectCountry('all', false)}
-                className="font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline"
-              >
-                Reset
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* 10 Country Cards Grid: 2 columns on mobile, 5 columns on wide desktop */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {COUNTRIES.map((country) => {
-            const isPreferred = preferredCountry === country.slug;
-            return (
-              <Link
-                key={country.slug}
-                to={`/country/${country.slug}`}
-                onClick={() => {
-                  if (rememberCountry) {
-                    selectCountry(country.slug, true);
-                  }
-                }}
-                className={`group rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md ${
-                  isPreferred
-                    ? 'bg-[#312E81] text-white border-[#4F46E5] shadow-sm'
-                    : 'bg-white dark:bg-[#121A33] border-[#DCE3F2] dark:border-indigo-300/15 hover:border-[#4F46E5]/60 dark:hover:border-[#06B6D4]/55'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-2xl sm:text-3xl leading-none" aria-hidden="true">
-                      {country.flag}
-                    </span>
-                    {isPreferred && (
-                      <BookmarkCheck className="w-4 h-4 text-[#EAB308] shrink-0" aria-label="Saved country" />
-                    )}
-                  </div>
-                  <h3
-                    className={`text-sm sm:text-base font-bold mb-1 ${
-                      isPreferred
-                        ? 'text-white'
-                        : 'text-[#1E1B4B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#06B6D4]'
-                    }`}
-                  >
-                    {country.name}
-                  </h3>
-                  <p
-                    className={`text-xs leading-snug line-clamp-2 ${
-                      isPreferred
-                        ? 'text-indigo-100/85'
-                        : 'text-[#64748B] dark:text-indigo-200/70'
-                    }`}
-                  >
-                    {country.educationFocus}
-                  </p>
-                </div>
-
-                <div
-                  className={`mt-3 pt-2.5 border-t flex items-center justify-between text-xs font-semibold ${
-                    isPreferred
-                      ? 'border-white/15 text-[#EAB308]'
-                      : 'border-[#DCE3F2] dark:border-indigo-300/15 text-[#4F46E5] dark:text-[#06B6D4]'
-                  }`}
-                >
-                  <span>Open tools</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3. Featured Study Tools */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-              Featured Study Tools
+              Popular Study Categories
             </h2>
-            <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-              High-utility planners, grade converters, and calculators trusted across school and university workflows.
-            </p>
           </div>
           <Link
-            to="/tools"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+            to="/categories"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#FACC15] hover:underline whitespace-nowrap shrink-0"
           >
-            <span>View all {allPublished.length} tools</span>
+            <span>View All</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <CategoryCarousel />
+      </section>
+
+      {/* Section 7: Featured Study Tools */}
+      <section aria-labelledby="featured-tools-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2
+              id="featured-tools-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
+            >
+              Featured Study Tools
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Most-used academic calculators, planners, and converters ready instantly.
+            </p>
+          </div>
+          <Link
+            to="/tools"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+          >
+            All {allPublished.length} Tools →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {featuredTools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
       </section>
 
-      {/* 4. Browse Tools by Category */}
-      <section className="bg-white/75 dark:bg-[#121A33]/40 border-y border-[#DCE3F2] dark:border-indigo-300/15 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-              Browse Tools by Category
-            </h2>
-            <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-              Explore focused tool categories covering study planning, exam prep, marks &amp; grades, attendance, writing, and time management.
-            </p>
-          </div>
+      {/* Preserved Adsterra 320x50 Banner */}
+      <AdsterraBanner320x50 key="home-banner-320x50" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {TOOL_CATEGORIES.map((category) => {
-              const count = getToolsByCategory(category.slug).length;
-              return (
-                <Link
-                  key={category.slug}
-                  to={`/category/${category.slug}`}
-                  className="group rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 p-5 hover:border-[#4F46E5]/60 dark:hover:border-[#06B6D4]/55 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#312E81] text-white flex items-center justify-center shadow-xs">
-                        <CategoryIcon name={category.iconName} className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-medium text-[#64748B] dark:text-indigo-200/65 tabular-nums">
-                        {count} {count === 1 ? 'tool' : 'tools'}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#06B6D4] transition-colors mb-1.5">
-                      {category.name}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-[#64748B] dark:text-indigo-200/75 line-clamp-2">
-                      {category.description}
-                    </p>
-                  </div>
-                  <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
-                    <span>Browse tools</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Interactive Study Suites (Study Planning, Exam Prep, Marks & Grades, Time, Productivity) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      {/* Section 8: International Countries Section (10 Circular Flag Cards) */}
+      <section aria-labelledby="countries-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-              Core Academic Tool Suites
+            <h2
+              id="countries-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
+            >
+              Explore by Country
             </h2>
-            <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-              Switch between planning, exam preparation, marks &amp; grading, time management, and productivity tools.
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Localized grading scales, GPA presets, and attendance benchmarks for 10 education systems.
             </p>
           </div>
           <Link
-            to={`/category/${activeSuite}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+            to="/countries"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#FACC15] hover:underline whitespace-nowrap shrink-0"
           >
-            <span>Open full category</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            All 10 Countries →
           </Link>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Study tool suites"
-          className="flex flex-wrap items-center gap-2 mb-8"
-        >
-          {SUITE_TABS.map((tab) => {
-            const active = activeSuite === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveSuite(tab.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-[#312E81] text-white shadow-xs'
-                    : 'bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 text-[#1E1B4B] dark:text-indigo-100 hover:border-[#4F46E5] dark:hover:border-[#06B6D4]'
-                }`}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+          {COUNTRIES.map((country) => (
+            <Link
+              key={country.slug}
+              to={`/country/${country.slug}`}
+              onClick={() => selectCountry(country.slug)}
+              className="group rsb-glass-card rounded-2xl p-4 flex flex-col items-center text-center gap-2 hover:border-[#06B6D4] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(6,182,212,0.18)] transition-all"
+            >
+              <span
+                className="w-12 h-12 rounded-full bg-[#F4F5FF] dark:bg-[#0B1020] border border-indigo-200 dark:border-[#A855F7]/35 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform"
+                aria-hidden="true"
               >
-                {tab.label}
-              </button>
-            );
-          })}
+                {country.flag}
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#06B6D4] truncate max-w-full">
+                {country.shortName}
+              </span>
+              <span className="text-[11px] font-mono text-[#64748B] dark:text-indigo-200/65">
+                {country.preferredGpaScale === 'german-5'
+                  ? '1–5 Scale'
+                  : country.preferredGpaScale === 'french-20'
+                    ? '0–20 Scale'
+                    : `${country.preferredGpaScale}.0 Scale`}
+              </span>
+            </Link>
+          ))}
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {suiteTools.map((tool) => (
+      {/* Section 9: Popular Calculators */}
+      <section aria-labelledby="calculators-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2
+              id="calculators-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
+            >
+              Popular Calculators &amp; Converters
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Accurate math, science, percentage, GPA, and CGPA conversion calculators.
+            </p>
+          </div>
+          <Link
+            to="/category/mathematics-tools"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+          >
+            View Math Tools →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {popularCalculators.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
       </section>
 
-      {/* 6. Popular Tools */}
-      <section className="bg-white/75 dark:bg-[#121A33]/40 border-y border-[#DCE3F2] dark:border-indigo-300/15 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-                Popular Study Tools
-              </h2>
-              <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-                Student favorites for weekly scheduling, GPA &amp; percentage checks, and daily study focus.
-              </p>
-            </div>
-            <Link
-              to="/tools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Browse directory</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
+      {/* Preserved Adsterra 300x250 Banner */}
+      <div className="flex justify-center">
+        <AdsterraBanner300x250 key="home-banner-300x250" />
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {popularTools.slice(0, 8).map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
+      {/* Section 10: Exam Preparation Tools */}
+      <section aria-labelledby="exam-prep-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2
+              id="exam-prep-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
+            >
+              Exam Preparation Tools
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Track exam countdowns, syllabus completion, mock tests, and marks goals.
+            </p>
           </div>
+          <Link
+            to="/category/exam-preparation-tools"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+          >
+            View All →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {examPrepTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
         </div>
       </section>
 
-      {/* 7. Recently Added Tools (only rendered when available) */}
-      {recentTools.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-                Recently Added Tools
-              </h2>
-              <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/75 mt-1.5">
-                Newly released calculators, converters, and academic trackers ready in your browser.
-              </p>
-            </div>
-            <Link
-              to="/tools?sort=recent"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+      {/* Section 11: Student Productivity Tools */}
+      <section aria-labelledby="productivity-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2
+              id="productivity-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
             >
-              <span>Sort by newest</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+              Student Productivity Tools
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Stay disciplined with Pomodoro intervals, goal tracking, and net study hour logs.
+            </p>
           </div>
+          <Link
+            to="/category/student-productivity-tools"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
+          >
+            View All →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {productivityTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {recentTools.slice(0, 4).map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Adsterra 320x50 Banner – preserved between sections */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <AdsterraBanner320x50 />
-      </div>
-
-      {/* 8. Related / Additional Study Utilities + FAQs + Sidebar 300x250 Ad */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Quick Links to Related / Directory Tools */}
-          <div className="lg:col-span-5 space-y-5">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-                Related Study Utilities
-              </h2>
-              <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
-                {activeCountryObj
-                  ? `Recommended utilities for ${activeCountryObj.name}.`
-                  : 'Explore specialized learning and writing utilities across RajStudyBox.'}
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white dark:bg-[#121A33] border border-[#DCE3F2] dark:border-indigo-300/15 divide-y divide-[#DCE3F2] dark:divide-indigo-300/15 overflow-hidden">
-              {relatedStripTools.map((tool) => (
-                <Link
-                  key={tool.slug}
-                  to={`/tools/${tool.slug}`}
-                  className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#F5F7FF] dark:hover:bg-[#0B1020]/60 transition-colors group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <ToolIcon
-                      name={tool.icon}
-                      className="w-4 h-4 text-[#4F46E5] dark:text-[#06B6D4] shrink-0"
-                    />
-                    <span className="text-sm font-semibold text-[#1E1B4B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#06B6D4] truncate">
-                      {tool.name}
-                    </span>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#4F46E5] dark:group-hover:text-[#06B6D4] shrink-0" />
-                </Link>
-              ))}
-            </div>
-            <Link
-              to="/tools"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] hover:underline"
+      {/* Section 12: Recently Added Tools */}
+      <section aria-labelledby="recent-tools-heading" className="space-y-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2
+              id="recent-tools-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
             >
-              <span>Open complete tool directory</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            {/* Adsterra 300x250 Banner – desktop left sidebar column, mobile inline flow */}
-            <AdsterraBanner300x250 className="pt-2" />
+              Recently Added Tools
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
+              Newly launched STEM, writing, and academic utilities ready to use free.
+            </p>
           </div>
+          <Link
+            to="/tools?sort=recent"
+            className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#FACC15] hover:underline whitespace-nowrap shrink-0"
+          >
+            Browse Latest →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {recentlyAddedTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      </section>
 
-          {/* FAQs */}
-          <div className="lg:col-span-7 space-y-5">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm text-[#64748B] dark:text-indigo-200/75 mt-1">
-                Everything you need to know about studying with RajStudyBox.
+      {/* Section 13: Why Choose RajStudyBox */}
+      <section
+        aria-labelledby="why-choose-heading"
+        className="rounded-3xl bg-gradient-to-br from-[#312E81]/8 via-[#4F46E5]/8 to-[#06B6D4]/8 dark:from-[#151A35] dark:via-[#1E1B4B] dark:to-[#2E1065] border border-indigo-200/70 dark:border-[#A855F7]/25 p-6 sm:p-10 space-y-8"
+      >
+        <div className="max-w-2xl">
+          <h2
+            id="why-choose-heading"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white"
+          >
+            Why Choose RajStudyBox?
+          </h2>
+          <p className="text-sm sm:text-base text-[#64748B] dark:text-indigo-200/80 mt-2">
+            Part of the RajToolBox Network — crafted strictly as a fast, privacy-first tools
+            platform supporting {allPublished.length} live utilities across {TOOL_CATEGORIES.length} study categories.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {WHY_CHOOSE_ITEMS.map(({ title, description, icon: Icon, accent }) => (
+            <div
+              key={title}
+              className="rounded-2xl bg-white/90 dark:bg-[#0B1020]/75 border border-indigo-200/60 dark:border-indigo-400/20 p-5 space-y-3"
+            >
+              <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${accent}`}>
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">{title}</h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#64748B] dark:text-indigo-200/75">
+                {description}
               </p>
             </div>
-            <FaqAccordion items={HOME_FAQS} />
-          </div>
+          ))}
         </div>
       </section>
     </div>

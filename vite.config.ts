@@ -29,9 +29,11 @@ function buildSitemapXml(): string {
     entries.push({loc, lastmod, changefreq, priority});
   };
 
-  // Core homepage & tools directory
+  // Core homepage & directory pages
   pushEntry('/', today, 'weekly', '1.0');
   pushEntry('/tools', today, 'weekly', '0.9');
+  pushEntry('/categories', today, 'weekly', '0.85');
+  pushEntry('/countries', today, 'weekly', '0.85');
 
   // Published study tools only (automatically skips drafts or duplicates)
   for (const tool of getPublishedTools()) {

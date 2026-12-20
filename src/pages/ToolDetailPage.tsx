@@ -97,6 +97,33 @@ const TOOL_COMPONENTS: Record<string, React.LazyExoticComponent<React.ComponentT
   'study-goal-tracker': lazy(() =>
     import('../tools/StudyGoalTracker').then((m) => ({ default: m.StudyGoalTracker }))
   ),
+  'scientific-calculator': lazy(() =>
+    import('../tools/ScientificCalculator').then((m) => ({ default: m.ScientificCalculator }))
+  ),
+  'unit-converter': lazy(() =>
+    import('../tools/UnitConverter').then((m) => ({ default: m.UnitConverter }))
+  ),
+  'physics-formula-calculator': lazy(() =>
+    import('../tools/PhysicsFormulaCalculator').then((m) => ({
+      default: m.PhysicsFormulaCalculator,
+    }))
+  ),
+  'chemistry-solution-calculator': lazy(() =>
+    import('../tools/ChemistrySolutionCalculator').then((m) => ({
+      default: m.ChemistrySolutionCalculator,
+    }))
+  ),
+  'punnett-square-calculator': lazy(() =>
+    import('../tools/PunnettSquareCalculator').then((m) => ({
+      default: m.PunnettSquareCalculator,
+    }))
+  ),
+  'text-case-converter': lazy(() =>
+    import('../tools/TextCaseConverter').then((m) => ({ default: m.TextCaseConverter }))
+  ),
+  'citation-formatter': lazy(() =>
+    import('../tools/CitationFormatter').then((m) => ({ default: m.CitationFormatter }))
+  ),
 };
 
 function ToolLoadingState() {

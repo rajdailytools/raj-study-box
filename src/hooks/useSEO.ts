@@ -83,7 +83,7 @@ export function useSEO({
 
     if (toolName) {
       graph.push({
-        '@type': 'SoftwareApplication',
+        '@type': 'WebApplication',
         name: `${toolName} – RajStudyBox`,
         url: canonicalUrl,
         applicationCategory: 'EducationalApplication',

@@ -10,6 +10,8 @@ const HILLTOPADS_SCRIPT_SRC =
 const ELIGIBLE_PATHS = new Set<string>([
   '/',
   '/tools',
+  '/categories',
+  '/countries',
   '/about',
   ...getPublishedTools().map((tool) => `/tools/${tool.slug}`),
   ...COUNTRIES.map((country) => `/country/${country.slug}`),

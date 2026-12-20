@@ -3,6 +3,9 @@ import { ThemeProvider } from './hooks/useTheme';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { CountriesPage } from './pages/CountriesPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import { CountryPage } from './pages/CountryPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { AboutPage } from './pages/AboutPage';
@@ -22,9 +25,12 @@ export default function App() {
       <BrowserRouter>
         <MainLayout>
           <Routes>
-            {/* Essential Pages */}
+            {/* Core & Directory Pages */}
             <Route path="/" element={<HomePage />} />
             <Route path="/tools" element={<AllToolsPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/countries" element={<CountriesPage />} />
+            <Route path="/saved" element={<SavedToolsPage />} />
             <Route path="/country/:slug" element={<CountryPage />} />
             <Route path="/country/:slug/" element={<CountryPage />} />
             <Route path="/category/:slug" element={<CategoryPage />} />
@@ -52,4 +58,3 @@ export default function App() {
     </ThemeProvider>
   );
 }
-

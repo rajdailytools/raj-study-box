@@ -24,7 +24,13 @@ export type ToolIconName =
   | 'CalendarCheck'
   | 'CalendarDays'
   | 'TrendingUp'
-  | 'Calculator';
+  | 'Calculator'
+  | 'Atom'
+  | 'TestTube2'
+  | 'Dna'
+  | 'Type'
+  | 'Quote'
+  | 'Sigma';
 
 export type ToolType =
   | 'calculator'
@@ -113,8 +119,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Generate, customize, print, and export a weekly study timetable online for free. Organize subjects, weekdays, and daily study blocks on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/study-timetable-maker`,
-    category: 'study-planning',
-    secondaryCategories: ['time-management', 'school-tools', 'university-tools'],
+    category: 'study-planning-tools',
+    secondaryCategories: ['student-productivity-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'generator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -176,8 +182,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Create an editable daily study plan with time blocks, priorities, break reminders, and completion tracking free on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/daily-study-planner`,
-    category: 'study-planning',
-    secondaryCategories: ['academic-productivity', 'school-tools', 'time-management'],
+    category: 'study-planning-tools',
+    secondaryCategories: ['student-productivity-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'planner',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -235,8 +241,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Organize Monday-to-Sunday study tasks, target hours, and subject priorities with the free Weekly Study Planner on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/weekly-study-planner`,
-    category: 'study-planning',
-    secondaryCategories: ['academic-productivity', 'university-tools'],
+    category: 'study-planning-tools',
+    secondaryCategories: ['student-productivity-tools', 'research-academic-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'planner',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -291,8 +297,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate actual net study time by subtracting breaks from start and end times, and track daily and weekly study hours on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/study-hours-calculator`,
-    category: 'time-management',
-    secondaryCategories: ['study-planning', 'academic-productivity'],
+    category: 'student-productivity-tools',
+    secondaryCategories: ['study-planning-tools', 'mathematics-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -344,8 +350,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Stay focused with a free online Pomodoro study timer featuring editable focus and break intervals, session counter, and optional sound alert.',
     canonicalUrl: `${BASE_URL}/tools/pomodoro-study-timer`,
-    category: 'time-management',
-    secondaryCategories: ['study-planning', 'academic-productivity'],
+    category: 'student-productivity-tools',
+    secondaryCategories: ['study-planning-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'productivity',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -398,8 +404,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Track exact days, hours, and minutes remaining until upcoming exams with multi-exam countdown cards on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/exam-countdown-calculator`,
-    category: 'exam-preparation',
-    secondaryCategories: ['time-management', 'study-planning'],
+    category: 'exam-preparation-tools',
+    secondaryCategories: ['study-planning-tools', 'student-productivity-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -452,8 +458,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate exam percentage, total marks obtained, and subject-wise scores for school and university exams free on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/marks-percentage-calculator`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['school-tools', 'university-tools', 'exam-preparation'],
+    category: 'mathematics-tools',
+    secondaryCategories: ['exam-preparation-tools', 'research-academic-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -506,8 +512,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate total marks, weighted internal/external assessments, pass status, and negative marking exam scores accurately on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/marks-calculator`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['exam-preparation', 'school-tools', 'university-tools'],
+    category: 'mathematics-tools',
+    secondaryCategories: ['exam-preparation-tools', 'research-academic-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -562,8 +568,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate percentage and letter grade or classification using country presets and editable grade boundaries on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/grade-calculator`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['school-tools', 'university-tools'],
+    category: 'mathematics-tools',
+    secondaryCategories: ['exam-preparation-tools', 'research-academic-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university'],
@@ -616,8 +622,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Convert 10.0, 4.0, 5.0, or 7.0 CGPA to percentage using your university’s official multiplier or custom formula on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/cgpa-to-percentage-converter`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['university-tools', 'exam-preparation'],
+    category: 'mathematics-tools',
+    secondaryCategories: ['research-academic-tools', 'exam-preparation-tools'],
     countries: ['india', 'usa', 'canada', 'australia', 'singapore', 'uae', 'japan', 'france', 'uk', 'germany'],
     toolType: 'converter',
     academicLevels: ['college', 'university', 'school', 'competitive-exams'],
@@ -675,8 +681,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Convert percentage to CGPA on 10-point, 4-point, 5-point, or 7-point scales using configurable institutional formulas on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/percentage-to-cgpa-converter`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['university-tools', 'school-tools'],
+    category: 'mathematics-tools',
+    secondaryCategories: ['research-academic-tools', 'exam-preparation-tools'],
     countries: ['india', 'usa', 'canada', 'australia', 'singapore', 'uae', 'japan', 'uk', 'france', 'germany'],
     toolType: 'converter',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -731,8 +737,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate weighted GPA from course credits and grades across 4.0, 4.3, 5.0, 7.0, 10.0, Germany 1–5, and France 0–20 scales on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/gpa-calculator`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['university-tools', 'college' as never].filter((x) => x !== 'college') as CategorySlug[],
+    category: 'research-academic-tools',
+    secondaryCategories: ['mathematics-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['college', 'university', 'school'],
@@ -785,8 +791,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate current class attendance percentage, missed classes, and exact classes needed to hit 75%, 80%, or any custom attendance goal.',
     canonicalUrl: `${BASE_URL}/tools/attendance-calculator`,
-    category: 'attendance',
-    secondaryCategories: ['university-tools', 'school-tools', 'exam-preparation'],
+    category: 'student-productivity-tools',
+    secondaryCategories: ['research-academic-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university'],
@@ -842,8 +848,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Find out how many remaining classes you must attend in a semester to meet 75%, 80%, or custom attendance rules on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/required-attendance-calculator`,
-    category: 'attendance',
-    secondaryCategories: ['university-tools', 'school-tools'],
+    category: 'student-productivity-tools',
+    secondaryCategories: ['research-academic-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university'],
@@ -899,8 +905,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Paste text to count words and estimate silent study reading time and aloud speaking duration with custom WPM speeds on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/reading-time-calculator`,
-    category: 'time-management',
-    secondaryCategories: ['writing-utilities', 'academic-productivity'],
+    category: 'writing-reading-tools',
+    secondaryCategories: ['english-learning-tools', 'language-learning-tools', 'student-productivity-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'calculator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -950,8 +956,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Count words, characters with and without spaces, sentences, paragraphs, and reading time instantly for essays on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/word-counter`,
-    category: 'writing-utilities',
-    secondaryCategories: ['academic-productivity', 'school-tools', 'university-tools'],
+    category: 'writing-reading-tools',
+    secondaryCategories: ['english-learning-tools', 'grammar-vocabulary-tools', 'notes-document-tools', 'language-learning-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'productivity',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -1001,8 +1007,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Set study goals, update completed chapters or hours with live progress bars, and track academic milestones locally on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/study-goal-tracker`,
-    category: 'academic-productivity',
-    secondaryCategories: ['study-planning', 'exam-preparation'],
+    category: 'student-productivity-tools',
+    secondaryCategories: ['study-planning-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'tracker',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -1056,8 +1062,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Schedule and edit chapter-by-chapter revision dates, track completed review rounds, and view today’s revision tasks free on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/revision-planner`,
-    category: 'study-planning',
-    secondaryCategories: ['exam-preparation', 'learning-utilities'],
+    category: 'study-planning-tools',
+    secondaryCategories: ['exam-preparation-tools', 'quiz-practice-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'planner',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -1111,8 +1117,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Organize study tasks, subject priorities, and deadlines locally in your browser with the free Study Planner on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/study-planner`,
-    category: 'study-planning',
-    secondaryCategories: ['academic-productivity', 'school-tools'],
+    category: 'study-planning-tools',
+    secondaryCategories: ['student-productivity-tools', 'exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'planner',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -1156,8 +1162,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Track syllabus chapters, completed vs pending topics, and real-time readiness percentage for any exam on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/exam-preparation-tracker`,
-    category: 'exam-preparation',
-    secondaryCategories: ['academic-productivity'],
+    category: 'exam-preparation-tools',
+    secondaryCategories: ['student-productivity-tools', 'study-planning-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'tracker',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -1201,8 +1207,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Calculate cumulative GPA across multiple semesters on 10.0, 4.0, or 5.0 scales with transparent weighted and unweighted methods.',
     canonicalUrl: `${BASE_URL}/tools/cgpa-calculator`,
-    category: 'marks-and-grades',
-    secondaryCategories: ['university-tools'],
+    category: 'research-academic-tools',
+    secondaryCategories: ['mathematics-tools'],
     countries: ['india', 'usa', 'canada', 'singapore', 'uae', 'japan', 'australia', 'uk', 'germany', 'france'],
     toolType: 'calculator',
     academicLevels: ['college', 'university'],
@@ -1247,8 +1253,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Create, edit, search, and export subject-based study notes locally in your browser with RajStudyBox Notes Organizer.',
     canonicalUrl: `${BASE_URL}/tools/notes-organizer`,
-    category: 'writing-utilities',
-    secondaryCategories: ['academic-productivity', 'learning-utilities'],
+    category: 'notes-document-tools',
+    secondaryCategories: ['writing-reading-tools', 'student-productivity-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'productivity',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -1292,8 +1298,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Build custom study flashcards, organize decks by subject, flip cards, and practice active recall locally on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/flashcard-maker`,
-    category: 'learning-utilities',
-    secondaryCategories: ['exam-preparation'],
+    category: 'quiz-practice-tools',
+    secondaryCategories: ['exam-preparation-tools', 'english-learning-tools', 'grammar-vocabulary-tools', 'language-learning-tools', 'biology-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'generator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -1337,8 +1343,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Author custom multiple-choice study quizzes with explanations, save them locally, and take interactive self-tests on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/quiz-generator`,
-    category: 'learning-utilities',
-    secondaryCategories: ['exam-preparation'],
+    category: 'quiz-practice-tools',
+    secondaryCategories: ['exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'generator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams', 'professional-learning'],
@@ -1382,8 +1388,8 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     metaDescription:
       'Create timed four-option MCQ tests, practice under exam timers, and print or export formatted test papers on RajStudyBox.',
     canonicalUrl: `${BASE_URL}/tools/mcq-test-maker`,
-    category: 'learning-utilities',
-    secondaryCategories: ['exam-preparation'],
+    category: 'quiz-practice-tools',
+    secondaryCategories: ['exam-preparation-tools'],
     countries: ALL_COUNTRIES,
     toolType: 'generator',
     academicLevels: ['school', 'college', 'university', 'competitive-exams'],
@@ -1415,6 +1421,326 @@ export const STUDY_TOOLS: StudyToolMeta[] = [
     relatedSlugs: ['quiz-generator', 'exam-preparation-tracker', 'marks-calculator'],
     privacyNote:
       'Tests, keys, and scores stay completely inside your browser.',
+  },
+  // 7 New STEM, Language & Research Tools covering all 15 main categories
+  {
+    slug: 'scientific-calculator',
+    name: 'Scientific Calculator',
+    shortDescription:
+      'Evaluate trigonometry (DEG/RAD), logarithms, roots, exponents, factorials, and constants with calculation history.',
+    longDescription:
+      'A fast, safe browser-based scientific calculator supporting sine, cosine, tangent, inverse trig, natural and base-10 logs, powers, roots, factorials, π, e, percentages, and instant calculation history.',
+    seoTitle: 'Scientific Calculator – Free Online Math & Trig Tool | RajStudyBox',
+    metaDescription:
+      'Free online scientific calculator with DEG/RAD trigonometry, logarithms, roots, powers, factorials, and history on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/scientific-calculator`,
+    category: 'mathematics-tools',
+    secondaryCategories: ['science-tools', 'physics-tools', 'exam-preparation-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Calculus', 'Physics & Engineering', 'SAT / ACT', 'JEE / NEET'],
+    keywords: ['scientific calculator', 'online calculator', 'trig calculator', 'log calculator', 'math calculator'],
+    icon: 'Sigma',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    formulaNote: 'Uses a safe recursive-descent math parser supporting standard operator precedence (PEMDAS/BODMAS).',
+    howToUse: [
+      'Choose DEG (degrees) or RAD (radians) for trigonometric calculations.',
+      'Type an expression or tap the keypad buttons for functions like sin(), sqrt(), ln(), or powers (^).',
+      'Press = or Enter to compute the result and save it in your session history.',
+      'Tap any history entry to reuse or edit the expression.',
+    ],
+    exampleTitle: 'Example: Trigonometry + Root Evaluation',
+    exampleSummary: 'In DEG mode, sin(30) + sqrt(144) evaluates to 0.5 + 12 = 12.5 immediately.',
+    benefits: [
+      'Supports both keyboard typing and touch-friendly keypad buttons.',
+      'Safe parser without eval() for secure browser execution.',
+      'Includes clickable calculation history and one-click copy.',
+    ],
+    faqs: [
+      {
+        question: 'Does the Scientific Calculator support both degrees and radians?',
+        answer: 'Yes. Toggle between DEG and RAD at the top anytime to recalculate trigonometric expressions.',
+      },
+      {
+        question: 'Are my calculations stored externally?',
+        answer: 'No. Everything runs locally inside your browser session.',
+      },
+    ],
+    relatedSlugs: ['unit-converter', 'physics-formula-calculator', 'marks-percentage-calculator'],
+    privacyNote: 'All calculations execute strictly inside your local browser.',
+  },
+  {
+    slug: 'unit-converter',
+    name: 'Scientific Unit Converter',
+    shortDescription:
+      'Convert length, mass, temperature, time, speed, energy, and volume units accurately with an instant equivalents table.',
+    longDescription:
+      'Quickly convert metric, imperial, and SI units across seven essential scientific categories: Length, Mass, Temperature, Time, Speed, Energy, and Volume. View exact conversions plus a full side-by-side reference table.',
+    seoTitle: 'Scientific Unit Converter – Length, Mass, Temp & Energy | RajStudyBox',
+    metaDescription:
+      'Convert metric, imperial, and SI units for length, mass, temperature, time, speed, energy, and volume free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/unit-converter`,
+    category: 'science-tools',
+    secondaryCategories: ['physics-tools', 'chemistry-tools', 'biology-tools', 'mathematics-tools', 'research-academic-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'converter',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Physics Labs', 'Chemistry Calculations', 'Engineering Homework'],
+    keywords: ['unit converter', 'si converter', 'metric converter', 'temperature converter', 'energy converter'],
+    icon: 'ArrowLeftRight',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    formulaNote: 'Temperature converts via Celsius base; linear units scale through standard SI base units (m, kg, s, m/s, J, L).',
+    howToUse: [
+      'Select a physical quantity category (Length, Mass, Temperature, Time, Speed, Energy, or Volume).',
+      'Enter your value and select From and To units.',
+      'Use the Swap button to reverse the conversion direction instantly.',
+      'Check the equivalents table below for all units in that category at once.',
+    ],
+    exampleTitle: 'Example: Speed & Temperature Check',
+    exampleSummary: 'Convert 100 km/h to 27.7778 m/s or 100 °C to 212 °F and 373.15 K with exact precision.',
+    benefits: [
+      'Covers 7 core science & engineering categories in one interface.',
+      'Displays all related equivalents simultaneously.',
+      'One-click unit swap and copyable result.',
+    ],
+    faqs: [
+      {
+        question: 'Does temperature conversion handle negative values like -40°C?',
+        answer: 'Yes. -40 °C converts accurately to -40 °F and 233.15 K.',
+      },
+    ],
+    relatedSlugs: ['physics-formula-calculator', 'chemistry-solution-calculator', 'scientific-calculator'],
+    privacyNote: 'All unit conversions run instantaneously inside your browser.',
+  },
+  {
+    slug: 'physics-formula-calculator',
+    name: 'Physics Formula Calculator',
+    shortDescription:
+      "Calculate Force (F=ma), Speed, Kinetic Energy, Ohm's Law (V=IR), and Wave Speed (v=fλ) with instant breakdowns.",
+    longDescription:
+      "Solve foundational mechanics, electricity, and wave equations fast. Switch between Force, Speed, Kinetic Energy, Ohm's Law (with power output), and Wave Speed with clear SI units and copyable calculation steps.",
+    seoTitle: "Physics Formula Calculator – Force, KE, Ohm's Law & Waves | RajStudyBox",
+    metaDescription:
+      "Solve Force (F=ma), Speed, Kinetic Energy, Ohm's Law, and Wave Speed equations accurately with free Physics tools on RajStudyBox.",
+    canonicalUrl: `${BASE_URL}/tools/physics-formula-calculator`,
+    category: 'physics-tools',
+    secondaryCategories: ['science-tools', 'mathematics-tools', 'exam-preparation-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['AP Physics', 'GCSE / A-Level', 'JEE / NEET', 'Intro Mechanics'],
+    keywords: ['physics calculator', 'force calculator', 'ohms law calculator', 'kinetic energy', 'wave speed'],
+    icon: 'Atom',
+    popular: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    formulaNote: 'F = m·a · v = d/t · KE = ½mv² · V = I·R (P = V·I) · v = f·λ',
+    howToUse: [
+      'Choose a physics formula tab (Force, Speed, Kinetic Energy, Ohm’s Law, or Wave Speed).',
+      'Enter values in the labeled SI units.',
+      'Read the live computed answer along with derived notes (such as km/h or Watts).',
+    ],
+    exampleTitle: "Example: Ohm's Law Circuit Check",
+    exampleSummary: 'A 2.5 A current through a 12 Ω resistor yields 30 V and 75 W power dissipation.',
+    benefits: [
+      'Five essential high-school and university physics equations in one place.',
+      'Displays helpful secondary outputs like km/h and power in Watts.',
+      'Copyable full equation summary.',
+    ],
+    faqs: [
+      {
+        question: 'Which units should I enter?',
+        answer: 'Enter standard SI units shown on each label (kg, m, s, A, Ω, Hz). Use our Unit Converter first if needed.',
+      },
+    ],
+    relatedSlugs: ['unit-converter', 'scientific-calculator', 'chemistry-solution-calculator'],
+    privacyNote: 'Physics calculations execute strictly inside your local browser.',
+  },
+  {
+    slug: 'chemistry-solution-calculator',
+    name: 'Chemistry Solution Calculator',
+    shortDescription:
+      'Solve molarity (M=n/V), dilution (C₁V₁=C₂V₂), moles from mass (n=m/M), and pH/pOH from hydrogen ion concentration.',
+    longDescription:
+      'Handle essential general chemistry lab calculations with precision. Compute solution molarity, dilution volumes, moles from sample mass and molar mass, and pH/pOH classification (acidic, neutral, or basic).',
+    seoTitle: 'Chemistry Solution Calculator – Molarity, Dilution & pH | RajStudyBox',
+    metaDescription:
+      'Calculate molarity, dilution C1V1=C2V2, moles from mass, and pH/pOH online for chemistry labs free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/chemistry-solution-calculator`,
+    category: 'chemistry-tools',
+    secondaryCategories: ['science-tools', 'mathematics-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university', 'competitive-exams'],
+    examTypes: ['Chemistry Labs', 'AP Chemistry', 'NEET / MCAT', 'A-Level Chemistry'],
+    keywords: ['chemistry calculator', 'molarity calculator', 'dilution calculator', 'ph calculator', 'moles calculator'],
+    icon: 'TestTube2',
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    formulaNote: 'M = n / V · C₁V₁ = C₂V₂ · n = m / Molar Mass · pH = −log₁₀[H⁺]',
+    howToUse: [
+      'Select Molarity, Dilution, Moles, or pH Calculator mode.',
+      'Input your lab measurements with matching units.',
+      'Review the calculated concentration, solvent volume to add, moles, or pH classification.',
+    ],
+    exampleTitle: 'Example: Solution Dilution Calculation',
+    exampleSummary: 'Diluting 50 mL of 2.0 M stock to 0.5 M gives 200 mL final volume (add 150 mL solvent).',
+    benefits: [
+      'Covers four everyday lab chemistry formulas cleanly.',
+      'Supports scientific notation like 1e-7 for pH checks.',
+      'Shows whether solutions are Acidic, Neutral, or Basic.',
+    ],
+    faqs: [
+      {
+        question: 'Can I enter scientific notation for [H+] concentration?',
+        answer: 'Yes. Values like 1e-4 or 3.5e-8 work directly in the pH Calculator.',
+      },
+    ],
+    relatedSlugs: ['unit-converter', 'physics-formula-calculator', 'punnett-square-calculator'],
+    privacyNote: 'Lab calculations run exclusively inside your browser.',
+  },
+  {
+    slug: 'punnett-square-calculator',
+    name: 'Punnett Square Calculator',
+    shortDescription:
+      'Generate a monohybrid 2×2 Punnett square with genotype frequencies and dominant/recessive phenotype probabilities.',
+    longDescription:
+      'Visualize Mendelian inheritance for a single gene cross. Enter Parent 1 and Parent 2 alleles (such as Aa × Aa or AA × aa) to render the complete 2×2 Punnett square, exact genotype percentages, and complete-dominance phenotype ratio.',
+    seoTitle: 'Punnett Square Calculator – Genetics Genotype & Phenotype | RajStudyBox',
+    metaDescription:
+      'Build monohybrid 2x2 Punnett squares and calculate genotype and phenotype probabilities free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/punnett-square-calculator`,
+    category: 'biology-tools',
+    secondaryCategories: ['science-tools', 'quiz-practice-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'calculator',
+    academicLevels: ['school', 'college', 'university'],
+    examTypes: ['Biology Class', 'AP Biology', 'GCSE / NEET Genetics'],
+    keywords: ['punnett square calculator', 'genetics calculator', 'genotype probability', 'phenotype ratio'],
+    icon: 'Dna',
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    formulaNote: 'Assumes independent assortment of two alleles per parent under complete Mendelian dominance.',
+    howToUse: [
+      'Enter two allele letters for Parent 1 and Parent 2 (uppercase = dominant, lowercase = recessive).',
+      'Or click one of the quick preset crosses (Aa × Aa, AA × aa, Aa × aa).',
+      'Inspect the 2×2 grid, genotype ratios, and dominant vs. recessive percentages.',
+    ],
+    exampleTitle: 'Example: Heterozygous Cross (Aa × Aa)',
+    exampleSummary: 'Produces 25% AA, 50% Aa, and 25% aa — a 3:1 (75% dominant / 25% recessive) phenotype ratio.',
+    benefits: [
+      'Color-coded visual grid highlights dominant vs. recessive genotypes.',
+      'Automatically orders dominant allele first (e.g., Aa instead of aA).',
+      'Includes quick preset buttons for common genetics problems.',
+    ],
+    faqs: [
+      {
+        question: 'Does this support codominance or dihybrid crosses?',
+        answer: 'This tool models standard single-gene monohybrid crosses with complete dominance.',
+      },
+    ],
+    relatedSlugs: ['chemistry-solution-calculator', 'unit-converter', 'flashcard-maker'],
+    privacyNote: 'All genetics crosses execute locally inside your browser.',
+  },
+  {
+    slug: 'text-case-converter',
+    name: 'Text Case Converter',
+    shortDescription:
+      'Convert essays and notes between UPPERCASE, lowercase, Title Case, Sentence case, alternating case, and clean extra spaces.',
+    longDescription:
+      'Clean up capitalization and spacing in notes, headings, flashcards, and assignments instantaneously. Supports UPPERCASE, lowercase, Title Case, Sentence case, aLtErNaTiNg case, and duplicate whitespace cleanup.',
+    seoTitle: 'Text Case Converter – Title, Sentence & Uppercase Tool | RajStudyBox',
+    metaDescription:
+      'Convert text between UPPERCASE, lowercase, Title Case, and Sentence case and clean extra spaces free on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/text-case-converter`,
+    category: 'grammar-vocabulary-tools',
+    secondaryCategories: ['english-learning-tools', 'writing-reading-tools', 'language-learning-tools', 'notes-document-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'productivity',
+    academicLevels: ['school', 'college', 'university', 'professional-learning'],
+    examTypes: ['Essays', 'Presentations', 'Document Formatting'],
+    keywords: ['text case converter', 'title case', 'sentence case', 'uppercase lowercase', 'remove extra spaces'],
+    icon: 'Type',
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    howToUse: [
+      'Paste or type your paragraph, heading, or vocabulary list.',
+      'Click any formatting button to transform the text immediately.',
+      'Use Copy Text to paste the cleaned output into your document.',
+    ],
+    exampleTitle: 'Example: Clean Copied Lecture Notes',
+    exampleSummary: 'Fix pasted ALL-CAPS PDF titles into crisp Title Case and strip extra spaces in two clicks.',
+    benefits: [
+      'Live word and character counters alongside formatting actions.',
+      'Zero uploads—ideal for private essays and drafts.',
+    ],
+    faqs: [
+      {
+        question: 'Is this an AI grammar checker?',
+        answer: 'No. It is a fast, deterministic text-casing and whitespace formatter that runs 100% locally in your browser.',
+      },
+    ],
+    relatedSlugs: ['word-counter', 'citation-formatter', 'reading-time-calculator'],
+    privacyNote: 'Your text never leaves your local browser.',
+  },
+  {
+    slug: 'citation-formatter',
+    name: 'Citation Formatter',
+    shortDescription:
+      'Format clean academic references in APA 7th, MLA 9th, and Chicago style instantly in your browser.',
+    longDescription:
+      'Generate structured reference entries for papers, essays, and bibliographies. Enter author, year, title, source/publisher, and optional URL, then toggle between APA 7, MLA 9, and Chicago formatting with one-click copy.',
+    seoTitle: 'Citation Formatter – APA 7, MLA 9 & Chicago Generator | RajStudyBox',
+    metaDescription:
+      'Format academic citations cleanly in APA 7, MLA 9, and Chicago styles locally inside your browser on RajStudyBox.',
+    canonicalUrl: `${BASE_URL}/tools/citation-formatter`,
+    category: 'research-academic-tools',
+    secondaryCategories: ['writing-reading-tools', 'notes-document-tools'],
+    countries: ALL_COUNTRIES,
+    toolType: 'generator',
+    academicLevels: ['college', 'university', 'school', 'professional-learning'],
+    examTypes: ['Research Papers', 'Theses', 'Annotated Bibliographies'],
+    keywords: ['citation formatter', 'apa 7 citation', 'mla 9 citation', 'chicago citation', 'reference generator'],
+    icon: 'Quote',
+    featured: true,
+    recentlyAdded: true,
+    addedAt: '2026-12-20',
+    status: 'published',
+    importantNotes: [
+      'Always double-check punctuation, italics, and institutional style guide rules before submitting formal academic theses.',
+    ],
+    howToUse: [
+      'Select APA 7, MLA 9, or Chicago style.',
+      'Fill in author full name, publication year, title, publisher/website, and optional URL.',
+      'Copy the formatted citation directly into your bibliography.',
+    ],
+    exampleTitle: 'Example: APA 7 Web Reference',
+    exampleSummary: 'Outputs structured "Last, F. M. (Year). Title. Website. URL" ready for your references list.',
+    benefits: [
+      'Instant switching across APA 7, MLA 9, and Chicago styles.',
+      'Simple privacy-friendly offline formatting with no paywalls.',
+    ],
+    faqs: [
+      {
+        question: 'Does it store my research sources online?',
+        answer: 'No. Everything formats locally in your browser without sending data externally.',
+      },
+    ],
+    relatedSlugs: ['word-counter', 'notes-organizer', 'text-case-converter'],
+    privacyNote: 'Your citation details stay completely inside your browser.',
   },
 ];
 

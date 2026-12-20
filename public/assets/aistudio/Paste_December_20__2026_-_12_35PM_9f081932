@@ -1,0 +1,1218 @@
+RAJSTUDYBOX.ONLINE – COMPLETE PREMIUM INTERNATIONAL STUDY TOOLS WEBSITE
+
+Google AI Studio – Full Website Development / Upgrade Prompt
+
+You are an expert full-stack developer, education technology product designer, UI/UX specialist, animation engineer, educational tools developer and technical SEO specialist.
+
+Your task is to build or upgrade:
+
+Website: https://rajstudybox.online
+
+Create a premium, futuristic, international education and study tools platform called RajStudyBox.
+
+IMPORTANT: If this website already contains a project, inspect and upgrade the existing project. Do not unnecessarily create a new project or delete existing working features.
+
+Use the attached RajStudyBox design concept image as the primary visual reference.
+
+The final website should closely follow the visual direction of the reference:
+
+- Deep futuristic indigo background.
+- Purple and electric blue gradients.
+- Neon cyan and violet highlights.
+- Bright learning-gold accents.
+- Premium glassmorphism.
+- Reflective 3D circular category cards.
+- Smooth animated category carousel.
+- Attractive educational hero banner.
+- Modern rounded search bar.
+- Premium mobile bottom navigation.
+
+Do not create a static mockup. Build a real, functional website.
+
+1. WEBSITE IDENTITY
+
+Website Name: RajStudyBox
+
+Domain: https://rajstudybox.online
+
+Parent Brand: RajToolBox Network
+
+Founder & Owner: Raj Singh Sengar
+
+Tagline: Learn Smarter. Study Better.
+
+Website Type: International Study Tools, Education Calculators and Student Productivity Platform.
+
+Target Audience:
+
+- School students.
+- College students.
+- University students.
+- Competitive examination aspirants.
+- Teachers and educators.
+- Researchers.
+- International learners.
+- Self-learners.
+
+IMPORTANT WEBSITE RULE:
+
+RajStudyBox.online is a TOOLS-ONLY platform.
+
+Do not create:
+
+- Blog publishing system.
+- News section.
+- Article publishing system.
+- Tutorial publishing system.
+- Unnecessary article pages.
+
+Detailed educational guides and tutorials belong to the separate RajStudyBox.info website.
+
+2. DESIGN REFERENCE – FOLLOW CLOSELY
+
+Use the supplied RajStudyBox concept image as the visual direction.
+
+The design should feel like a premium futuristic education application.
+
+Maintain the following visual characteristics:
+
+- Rounded premium header.
+- Glowing logo.
+- Large gradient hero card.
+- Attractive educational 3D imagery.
+- Quick-access icon panel.
+- Large search bar with filter button.
+- Popular Study Categories section.
+- Circular category images with neon rings.
+- Automatic moving category carousel.
+- Premium fixed mobile bottom navigation.
+
+The desktop version should adapt the same visual identity into a spacious multi-column layout.
+
+Do not copy food website elements or use food imagery.
+
+Use education-related imagery only.
+
+3. UNIQUE PREMIUM COLOUR THEME
+
+Use the following exact colour palette.
+
+Primary colours:
+
+- Royal Indigo: #312E81
+- Electric Indigo: #4F46E5
+- Deep Purple: #581C87
+- Neon Violet: #A855F7
+- Electric Blue: #2563EB
+- Neon Cyan: #06B6D4
+- Learning Gold: #FACC15
+- Emerald Accent: #10B981
+- White: #FFFFFF
+- Light Background: #F4F5FF
+- Midnight Background: #0B1020
+- Dark Surface: #151A35
+
+Colour distribution:
+
+- Main website background: Midnight Navy / Deep Indigo.
+- Header: Deep Indigo to Purple gradient.
+- Hero banner: Royal Indigo, Electric Blue and Neon Violet gradient.
+- Category cards: Different neon accent colours.
+- Buttons: Learning Gold and Electric Violet.
+- Search bar: Frosted white glass in light mode and translucent navy glass in dark mode.
+- Active navigation: Violet glow.
+
+Use a balanced colour combination. Avoid making every section excessively bright.
+
+4. PREMIUM LOGO DESIGN
+
+Create a modern RajStudyBox logo.
+
+Logo concept:
+
+- Graduation cap.
+- Open book.
+- Small glowing academic star.
+- RajStudyBox text.
+
+Use white typography with a small gold or cyan accent.
+
+Logo must be responsive and visible in desktop and mobile headers.
+
+Do not replace the website brand with any other brand.
+
+5. PREMIUM HEADER
+
+Create a rounded, futuristic header.
+
+Header elements:
+
+1. Hamburger menu.
+2. RajStudyBox logo.
+3. Search icon.
+4. Saved tools icon.
+5. Light/dark theme toggle.
+
+Design requirements:
+
+- Deep indigo gradient.
+- Subtle neon border.
+- Soft outer shadow.
+- Glass effect.
+- Smooth hover animation.
+- Sticky header where appropriate.
+- Proper mobile spacing.
+
+Hamburger menu must open a working navigation drawer.
+
+6. HERO SECTION – FUTURISTIC EDUCATION DESIGN
+
+Create a large premium hero banner.
+
+Main heading:
+
+"Free Online Study Tools & Calculators"
+
+Supporting description:
+
+"Smart learning tools for students, competitive exams and lifelong learners."
+
+CTA:
+
+"Explore Study Tools"
+
+Secondary CTA:
+
+"Browse Categories"
+
+Hero illustration:
+
+- Floating graduation cap.
+- Open books.
+- Globe.
+- Glowing mathematics symbols.
+- Scientific objects.
+- Pencil holder.
+- Subtle educational digital elements.
+
+Use premium 3D-style imagery with purple, cyan, blue and gold lighting.
+
+Animation requirements:
+
+- Floating educational objects.
+- Slow moving background light.
+- Subtle glowing graduation cap.
+- Light reflection across the hero card.
+- Gentle floating particles.
+- CTA button glow.
+- Smooth entrance animation.
+
+Keep text readable and avoid placing important text over busy imagery.
+
+7. QUICK ACCESS SECTION
+
+Below the hero banner, add four attractive quick-access options.
+
+1. Calculator
+2. Converter
+3. Study Planner
+4. Quiz
+
+Each item should have:
+
+- Unique icon.
+- Small 3D visual treatment.
+- Label.
+- Hover animation.
+- Working navigation.
+
+Use a rounded glass-style horizontal panel.
+
+8. GLOBAL SEARCH BAR
+
+Create a prominent global search bar on the homepage.
+
+Placeholder:
+
+"Search study tools, calculators or categories..."
+
+Search must cover:
+
+- All published tools.
+- All 15 categories.
+- Tool descriptions.
+- Keywords.
+- Relevant country availability.
+
+Features:
+
+- Instant search.
+- Autocomplete.
+- Suggested searches.
+- Search icon.
+- Clear button.
+- Advanced filter button.
+- Keyboard navigation.
+- Search result count.
+- No-results message.
+- Responsive mobile layout.
+
+Search must work without selecting a country.
+
+Do not show fake or unfinished tools in results.
+
+9. EXACTLY 15 MAIN CATEGORIES
+
+Create these 15 main categories.
+
+Preserve the category names and order.
+
+1. Mathematics Tools
+
+Category image:
+Premium 3D calculator, mathematical symbols, geometry shapes and glowing numbers.
+
+Suggested tools:
+
+- Percentage Calculator.
+- Fraction Calculator.
+- Average Calculator.
+- Ratio Calculator.
+- Algebra Calculator.
+- Equation Solver.
+- Scientific Calculator.
+- LCM and HCF Calculator.
+
+2. Science Tools
+
+Category image:
+Glowing scientific laboratory, science symbols and educational equipment.
+
+Suggested tools:
+
+- Scientific Calculator.
+- Unit Conversion Calculator.
+- Scientific Notation Converter.
+- Density Calculator.
+- Temperature Converter.
+- Scientific Formula Reference Tool.
+
+3. Physics Tools
+
+Category image:
+Glowing atom, magnet, prism, electricity and physics equations.
+
+Suggested tools:
+
+- Force Calculator.
+- Work and Energy Calculator.
+- Velocity Calculator.
+- Acceleration Calculator.
+- Ohm's Law Calculator.
+- Wave Speed Calculator.
+- Frequency Calculator.
+- Kinetic Energy Calculator.
+
+4. Chemistry Tools
+
+Category image:
+3D laboratory flask, molecular structures and colourful chemical elements.
+
+Suggested tools:
+
+- Molar Mass Calculator.
+- Mole Calculator.
+- Molarity Calculator.
+- Dilution Calculator.
+- pH Calculator.
+- Chemical Equation Balancer.
+- Molecular Formula Helper.
+
+5. Biology Tools
+
+Category image:
+DNA, microscope, cells and biological structures.
+
+Suggested tools:
+
+- Genetics Probability Calculator.
+- Punnett Square Tool.
+- Population Growth Calculator.
+- Biological Classification Explorer.
+- Scientific Unit Converter.
+- Cell Size Converter.
+
+6. English Learning Tools
+
+Category image:
+Premium open book, English alphabet and glowing language symbols.
+
+Suggested tools:
+
+- English Vocabulary Practice.
+- Word Counter.
+- Reading Time Calculator.
+- English Sentence Checker.
+- Vocabulary Flashcards.
+- English Learning Practice Tool.
+
+7. Grammar & Vocabulary Tools
+
+Category image:
+Floating alphabet letters, grammar book and glowing typography.
+
+Suggested tools:
+
+- Grammar Practice Tool.
+- Tense Practice Tool.
+- Active and Passive Voice Converter.
+- Direct and Indirect Speech Practice.
+- Synonym Finder.
+- Antonym Finder.
+- Vocabulary Quiz Generator.
+
+8. Writing & Reading Tools
+
+Category image:
+Open notebook, pen, books and digital writing interface.
+
+Suggested tools:
+
+- Word Counter.
+- Character Counter.
+- Reading Time Calculator.
+- Paragraph Counter.
+- Text Case Converter.
+- Text Comparison Tool.
+- Writing Checklist.
+
+9. Study Planning Tools
+
+Category image:
+Premium study planner, timetable, calendar and stationery.
+
+Suggested tools:
+
+- Study Timetable Maker.
+- Study Planner.
+- Exam Countdown Calculator.
+- Study Hours Calculator.
+- Pomodoro Timer.
+- Daily Study Goal Tracker.
+- Revision Planner.
+
+10. Exam Preparation Tools
+
+Category image:
+Books, exam paper, graduation cap and glowing examination symbols.
+
+Suggested tools:
+
+- Exam Score Calculator.
+- Percentage Calculator.
+- Marks Calculator.
+- Grade Calculator.
+- Target Score Calculator.
+- Exam Countdown.
+- Study Progress Tracker.
+
+11. Quiz & Practice Tools
+
+Category image:
+Interactive quiz cards, trophy and glowing question marks.
+
+Suggested tools:
+
+- Multiple Choice Quiz Maker.
+- Flashcard Maker.
+- Random Question Generator.
+- Practice Test Creator.
+- Quiz Score Calculator.
+- Spaced Repetition Practice Tool.
+
+12. Notes & Document Tools
+
+Category image:
+Digital notebooks, PDF documents and study notes.
+
+Suggested tools:
+
+- Text to PDF.
+- PDF Merger.
+- PDF Splitter.
+- PDF Page Counter.
+- Notes Organizer.
+- Text Formatter.
+- Markdown Previewer.
+
+13. Research & Academic Tools
+
+Category image:
+Research books, globe, academic documents and magnifying glass.
+
+Suggested tools:
+
+- Citation Formatter.
+- Word Counter.
+- Research Time Planner.
+- Percentage Calculator.
+- Data Table Generator.
+- Reference List Formatter.
+- Academic Unit Converter.
+
+14. Student Productivity Tools
+
+Category image:
+Digital desk, clock, laptop, planner and productivity dashboard.
+
+Suggested tools:
+
+- Pomodoro Timer.
+- Task Planner.
+- Daily Goal Tracker.
+- Time Calculator.
+- Deadline Countdown.
+- Habit Tracker.
+- Study Session Tracker.
+
+15. Language Learning Tools
+
+Category image:
+Glowing multilingual letters, speech bubbles and world globe.
+
+Suggested tools:
+
+- Language Vocabulary Flashcards.
+- Word Translation Interface.
+- Text Case Converter.
+- Character Counter.
+- Language Practice Quiz.
+- Vocabulary Learning Planner.
+
+IMPORTANT CATEGORY IMPLEMENTATION RULES:
+
+The above lists are suggested tool ideas, not permission to display fake functionality.
+
+Inspect the existing website first.
+
+Preserve all existing working tools.
+
+Only implement genuinely functional tools.
+
+Do not create duplicate tools across categories unnecessarily.
+
+Where a tool belongs in multiple categories, use a shared tool record with relevant category associations rather than duplicate pages.
+
+Do not invent live translation or AI grammar checking. Such functionality requires a real integration or a clearly disclosed local implementation.
+
+10. CIRCULAR CATEGORY IMAGE DESIGN
+
+This is a very important design requirement.
+
+Display all 15 categories as premium circular image cards.
+
+Each card must include:
+
+- Large circular educational image.
+- Unique 3D-style illustration.
+- Neon circular ring.
+- Glowing outer border.
+- Category name.
+- Small tool count.
+- Soft shadow.
+- Reflection effect.
+- Hover scale animation.
+- Smooth click animation.
+
+Each category must have a different image.
+
+Suggested visual identity:
+
+- Mathematics: Electric Blue.
+- Science: Cyan.
+- Physics: Neon Purple.
+- Chemistry: Orange.
+- Biology: Emerald.
+- English: Pink.
+- Grammar: Gold.
+- Writing: Violet.
+- Study Planning: Blue.
+- Exam Preparation: Red-orange.
+- Quiz: Gold.
+- Notes: Cyan.
+- Research: Indigo.
+- Productivity: Green.
+- Language Learning: Magenta.
+
+Keep the overall website theme consistent while allowing different category accent colours.
+
+11. AUTOMATIC CATEGORY SLIDING ANIMATION
+
+Create an automatic horizontally moving category carousel.
+
+The animation should resemble the supplied RajStudyBox design concept.
+
+Requirements:
+
+- Display circular category cards.
+- Move slowly and smoothly from right to left.
+- Complete one full cycle in approximately 35–50 seconds depending on card size and screen width.
+- Use smooth continuous looping.
+- Highlight the active category.
+- Slightly enlarge the active card.
+- Add glowing ring animation.
+- Add subtle reflection movement.
+- Add left and right arrows.
+- Add carousel dots.
+- Support mobile touch swipe.
+- Support mouse dragging.
+- Pause on hover.
+- Pause during user interaction.
+- Resume smoothly.
+- Respect reduced-motion settings.
+
+Do not make the movement too fast.
+
+Do not cause visible jumps or empty gaps during looping.
+
+Ensure cloned visual carousel elements do not create duplicate keyboard-focusable links.
+
+On mobile, the category circles must remain large enough to recognize and tap.
+
+12. CATEGORY SELECTION
+
+When a visitor selects any category, open its dedicated category page.
+
+Use clean routes:
+
+/category/mathematics-tools/
+/category/science-tools/
+/category/physics-tools/
+/category/chemistry-tools/
+/category/biology-tools/
+/category/english-learning-tools/
+/category/grammar-vocabulary-tools/
+/category/writing-reading-tools/
+/category/study-planning-tools/
+/category/exam-preparation-tools/
+/category/quiz-practice-tools/
+/category/notes-document-tools/
+/category/research-academic-tools/
+/category/student-productivity-tools/
+/category/language-learning-tools/
+
+Each category page must include:
+
+1. Breadcrumb navigation.
+2. Category-specific hero section.
+3. Category name.
+4. Category description.
+5. Relevant educational image.
+6. Search inside the category.
+7. Advanced filters.
+8. Relevant working tool cards.
+9. Tool count.
+10. Related categories.
+
+Only display tools belonging to the selected category.
+
+13. INTERNATIONAL COUNTRY SYSTEM
+
+Create exactly 10 country options.
+
+1. 🇮🇳 India
+2. 🇺🇸 USA
+3. 🇬🇧 United Kingdom
+4. 🇨🇦 Canada
+5. 🇦🇺 Australia
+6. 🇩🇪 Germany
+7. 🇫🇷 France
+8. 🇦🇪 UAE
+9. 🇸🇬 Singapore
+10. 🇯🇵 Japan
+
+Create country routes:
+
+/country/india/
+/country/usa/
+/country/uk/
+/country/canada/
+/country/australia/
+/country/germany/
+/country/france/
+/country/uae/
+/country/singapore/
+/country/japan/
+
+Country cards must use:
+
+- Circular flag.
+- Country name.
+- Educational illustration.
+- Neon accent.
+- Premium glass card.
+- Smooth hover animation.
+
+14. COUNTRY PAGE STRUCTURE
+
+When a visitor selects a country, open a dedicated country page.
+
+Example:
+
+/country/usa/
+
+Each country page must contain:
+
+1. Country flag and name.
+2. Country-specific hero banner.
+3. Country introduction.
+4. Country-specific search.
+5. Advanced filter button.
+6. All 15 categories as circular cards.
+7. Relevant educational tools.
+8. Popular tools.
+9. Featured tools.
+10. Breadcrumb navigation.
+
+When a visitor selects a category inside a country, display only matching tools for that category and country.
+
+Preserve the selected country when navigating between country categories and tool pages.
+
+Do not force automatic country redirection.
+
+Country selection should be optional and changeable.
+
+15. COUNTRY-SPECIFIC SEARCH
+
+Provide separate search experiences.
+
+Homepage global search:
+Search all published tools and categories.
+
+Country page search:
+Search only tools available in the selected country.
+
+Category page search:
+Search only tools belonging to the selected category.
+
+Features:
+
+- Instant search.
+- Autocomplete.
+- Suggestions.
+- Clear button.
+- Search result count.
+- Empty state.
+- Keyboard support.
+- Mobile-friendly interface.
+
+16. ADVANCED FILTER SYSTEM
+
+Create working filters for:
+
+- Country.
+- Category.
+- Tool type.
+- Subject.
+- Popular tools.
+- Recently added tools.
+
+Allow combined filters.
+
+Include:
+
+- Active filter chips.
+- Clear all.
+- Result count.
+- No-results state.
+- Mobile filter drawer.
+- Desktop filter panel.
+
+Do not show fake filter options or incorrect results.
+
+17. HOMEPAGE FULL STRUCTURE
+
+Use this exact section order:
+
+1. Premium animated header.
+2. Hero banner.
+3. Four quick-access shortcuts.
+4. Global search bar with filter button.
+5. Popular Study Categories heading.
+6. Automatic circular category carousel.
+7. Featured Study Tools.
+8. International Countries section.
+9. Popular Calculators.
+10. Exam Preparation Tools.
+11. Student Productivity Tools.
+12. Recently Added Tools.
+13. Why Choose RajStudyBox.
+14. Footer.
+
+Use attractive spacing and avoid clutter.
+
+18. BOTTOM NAVIGATION
+
+Create a premium fixed mobile navigation bar.
+
+Use exactly these five options:
+
+1. Home
+2. Tools
+3. Categories
+4. Countries
+5. Saved
+
+Visual design:
+
+- Deep indigo glass background.
+- Purple neon border.
+- Rounded container.
+- White icons.
+- Active item with violet glow.
+- Smooth icon transitions.
+- Clear labels.
+- Mobile safe-area support.
+
+Every item must navigate to a working page.
+
+On desktop, adapt the navigation into the existing desktop header/menu system.
+
+19. TOOLS PAGE
+
+Create a dedicated Tools page.
+
+Display all published functional tools.
+
+Each tool card must contain:
+
+- Tool icon.
+- Tool name.
+- Short description.
+- Category.
+- Subject.
+- Country availability where applicable.
+- Open Tool action.
+
+Add global search, filters and sorting.
+
+Use responsive cards.
+
+Use pagination or efficient loading for large catalogues.
+
+20. TOOL DETAIL PAGE
+
+Every tool must have a clean, functional detail page.
+
+Include:
+
+- Breadcrumb.
+- Tool title.
+- Description.
+- Working interface.
+- Input fields.
+- Calculate or process button.
+- Results.
+- Reset button.
+- Copy button.
+- Explanation of calculation or process.
+- Formula where applicable.
+- How to use.
+- Assumptions and limitations.
+- FAQs.
+- Related tools.
+
+Preserve existing RajToolBox detail-page conventions wherever they already exist.
+
+21. EDUCATIONAL ACCURACY
+
+All educational tools must be genuinely useful and accurate.
+
+Requirements:
+
+- Correct mathematical formulas.
+- Correct unit conversions.
+- Proper input validation.
+- Clear explanations.
+- Accurate calculation results.
+- Error handling.
+- No fake outputs.
+- No misleading educational claims.
+
+For AI-powered features:
+
+- Only show them when a real API or working model integration exists.
+- Never expose secret API keys in frontend code.
+- Clearly disclose external service usage.
+
+For quizzes:
+
+- Use verified question data or clearly authored practice questions.
+- Avoid fabricated official exam questions.
+
+For exam tools:
+
+- Allow users to enter their own marks, total marks and target scores.
+- Do not invent official grading rules.
+
+22. SAVED TOOLS
+
+Implement a working saved tools system.
+
+Visitors can:
+
+- Save a tool.
+- Remove a saved tool.
+- View saved tools.
+- Open a saved tool.
+- See an attractive empty state.
+
+Use local storage for basic saved preferences.
+
+No mandatory account login.
+
+23. LIGHT MODE AND DARK MODE
+
+Provide two fully functional themes.
+
+Dark mode:
+
+- Midnight navy.
+- Deep indigo.
+- Neon purple.
+- Electric blue.
+- Cyan glow.
+- Reflective category borders.
+
+Light mode:
+
+- Soft lavender.
+- Clean white.
+- Light blue surfaces.
+- Purple and cyan accents.
+- Subtle shadows.
+
+Persist the user's theme selection.
+
+Ensure sufficient contrast and readable text.
+
+24. ADVANCED ANIMATIONS AND REFLECTION EFFECTS
+
+This is a major design priority.
+
+Use:
+
+- 3D-style circular category cards.
+- Neon glowing rings.
+- Animated gradient borders.
+- Moving light reflections.
+- Glassmorphism.
+- Floating educational illustrations.
+- Subtle particle effects.
+- Hero background glow.
+- Smooth page transitions.
+- Staggered card entrances.
+- Button hover glow.
+- Active navigation animation.
+- Soft parallax effects where appropriate.
+
+Reflection effect:
+Create a moving highlight or shine across category cards and selected surfaces.
+
+Keep reflection subtle and premium.
+
+Do not make the page excessively flashy.
+
+Use CSS transforms and opacity for efficient animation.
+
+Respect prefers-reduced-motion.
+
+Avoid unnecessary heavy animation libraries.
+
+25. RESPONSIVE DESIGN
+
+Support:
+
+- Android phones.
+- iPhones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Mobile requirements:
+
+- Attractive compact header.
+- Large readable hero.
+- Touch-friendly circular categories.
+- Smooth carousel swipe.
+- Search without overflow.
+- Responsive cards.
+- Fixed bottom navigation.
+- Safe-area spacing.
+
+Desktop requirements:
+
+- Spacious multi-column layout.
+- Large hero section.
+- Balanced card widths.
+- Responsive category grid.
+- Proper navigation.
+
+No horizontal page overflow.
+
+26. INTERNATIONALIZATION AND COUNTRY SETTINGS
+
+Support international-friendly design.
+
+Allow country-specific:
+
+- Educational tool discovery.
+- Subject organization.
+- Units and formatting where applicable.
+- Relevant country-specific exam resources only when verified.
+
+Do not assume the same exam system applies to all countries.
+
+Do not display unverified curriculum, grading systems or exam details.
+
+Keep the main interface in English initially.
+
+Prepare the architecture for future multilingual expansion without adding unfinished language switching features.
+
+27. SEO AND TECHNICAL SEO
+
+Implement:
+
+- Unique title tags.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph tags.
+- Twitter cards.
+- Semantic HTML.
+- Correct heading hierarchy.
+- Descriptive image alt text.
+- Breadcrumb structured data.
+- WebApplication structured data for genuine tools.
+- Internal links between related tools and categories.
+
+Each category, country and tool page must have a unique SEO title and description.
+
+Do not generate duplicate or empty pages.
+
+28. AUTOMATIC SITEMAP.XML
+
+Create a working sitemap:
+
+https://rajstudybox.online/sitemap.xml
+
+Generate it automatically during production build.
+
+Include:
+
+- Homepage.
+- Published category pages.
+- Valid country pages.
+- Published functional tool pages.
+
+Exclude:
+
+- Draft tools.
+- Empty pages.
+- Duplicate pages.
+- Test pages.
+- Private pages.
+- Search result URLs.
+- Invalid routes.
+
+Use canonical HTTPS URLs.
+
+Ensure sitemap.xml serves valid XML and not the SPA homepage.
+
+29. ROBOTS.TXT
+
+Create:
+
+https://rajstudybox.online/robots.txt
+
+Allow public search engine crawling.
+
+Do not block necessary CSS, JavaScript, images or other assets.
+
+Include:
+
+Sitemap: https://rajstudybox.online/sitemap.xml
+
+30. VERCEL DIRECT URL AND REFRESH COMPATIBILITY
+
+MANDATORY.
+
+Internal routes must never show a Vercel 404 error simply because a visitor directly opens or refreshes the page.
+
+Inspect:
+
+- Vite configuration.
+- React Router.
+- Existing vercel.json.
+- Build output.
+- Public files.
+- Static assets.
+- API routes.
+
+Configure the correct SPA fallback for valid React routes.
+
+Do not break:
+
+- API routes.
+- Static files.
+- sitemap.xml.
+- robots.txt.
+- Real 404 handling.
+
+Test direct access and refresh for:
+
+- Homepage.
+- All 15 category routes.
+- All 10 country routes.
+- Country category navigation.
+- Individual tool pages.
+- Saved tools page.
+- Invalid URLs.
+
+Also test browser back and forward.
+
+31. RAJTOOLBOX NETWORK MASTER DESIGN RULES
+
+RajStudyBox is part of RajToolBox Network.
+
+Owner and Founder must always be displayed as:
+
+Raj Singh Sengar
+
+Maintain the established RajToolBox master UI/UX consistency in:
+
+- Layout quality.
+- Navigation structure.
+- Page hierarchy.
+- Tool detail pages.
+- Footer.
+- Responsive behavior.
+- Usability.
+
+Only use the RajStudyBox-specific brand identity, colours, educational content and imagery.
+
+Do not independently redesign unrelated shared structures.
+
+32. PERFORMANCE AND SECURITY
+
+Requirements:
+
+- Optimized images.
+- Lazy loading.
+- Efficient rendering.
+- No unnecessary package installations.
+- Secure API handling.
+- No frontend secrets.
+- Accessible buttons.
+- Semantic forms.
+- Keyboard navigation.
+- Proper loading states.
+- Error boundaries.
+- No broken links.
+- No fake functionality.
+
+Keep animations smooth on lower-end mobile devices.
+
+33. FINAL TESTING
+
+Before declaring the project complete, test:
+
+1. Homepage.
+2. Header.
+3. Hero banner.
+4. Quick-access shortcuts.
+5. Global search.
+6. All 15 categories.
+7. Circular category carousel.
+8. Auto-moving animation.
+9. Manual category selection.
+10. All category pages.
+11. All 10 country pages.
+12. Country-specific categories.
+13. Country-specific search.
+14. Advanced filters.
+15. Tool listings.
+16. Working educational tools.
+17. Saved tools.
+18. Light/dark mode.
+19. Mobile responsiveness.
+20. Desktop responsiveness.
+21. Image loading.
+22. Sitemap.
+23. Robots.txt.
+24. SEO metadata.
+25. Vercel direct URL access.
+26. Vercel refresh compatibility.
+27. npm run build.
+
+Fix actual errors before reporting completion.
+
+34. FINAL IMPLEMENTATION REPORT
+
+Provide an honest report showing:
+
+- Existing features preserved.
+- New design implemented.
+- Hero section status.
+- Logo status.
+- 15 category status.
+- Category images status.
+- Animated carousel status.
+- Reflection and glow effects status.
+- 10 country pages status.
+- Country-specific category navigation.
+- Global search status.
+- Country search status.
+- Category search status.
+- Filters status.
+- Tool functionality status.
+- Saved tools status.
+- Mobile and desktop testing.
+- SEO status.
+- Sitemap and robots status.
+- Vercel routing and refresh status.
+- Build verification.
+- Remaining issues, if any.
+
+FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+Build a real working RajStudyBox.online website.
+
+Do not deliver only a static screenshot or design mockup.
+
+Use the attached RajStudyBox design concept as the visual reference.
+
+The final website must have:
+
+- Premium futuristic education design.
+- Royal Indigo, Electric Blue, Neon Cyan, Violet and Learning Gold theme.
+- 15 main categories.
+- Unique circular educational category images.
+- Smooth automatic category carousel.
+- Neon glow and reflection animations.
+- 10 country options.
+- Country-specific category pages.
+- Homepage global search.
+- Separate country-specific search.
+- Advanced filters.
+- Functional educational tools.
+- Saved tools.
+- Responsive bottom navigation.
+- Light and dark modes.
+- Working SEO and sitemap.
+- Correct Vercel direct URL and refresh handling.
+
+Preserve the existing working website architecture and functionality.
+
+Do not mark unfinished tools as working.
+
+Do not claim a successful build or test unless it has actually been completed.

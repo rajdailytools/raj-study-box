@@ -8,6 +8,7 @@ import {
   AlertCircle,
   ExternalLink,
   Calculator,
+  Bookmark,
 } from 'lucide-react';
 import type { StudyToolMeta } from '../data/tools';
 import { getToolBySlug } from '../data/tools';
@@ -16,6 +17,7 @@ import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useSEO } from '../hooks/useSEO';
+import { useSavedTools } from '../hooks/useSavedTools';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 
@@ -26,6 +28,8 @@ interface ToolPageLayoutProps {
 
 export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   const category = getCategoryBySlug(tool.category);
+  const { isSaved, toggleSaved } = useSavedTools();
+  const saved = isSaved(tool.slug);
 
   const breadcrumbs = useMemo(
     () => [
@@ -104,21 +108,37 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       </nav>
 
       {/* 2 & 3. Tool Title & Description */}
-      <div className="mb-8 max-w-3xl no-print">
-        <div className="flex items-center gap-3.5 mb-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#4F46E5] to-[#312E81] text-white flex items-center justify-center shadow-sm shrink-0">
-            <ToolIcon name={tool.icon} className="w-6 h-6" />
+      <div className="mb-8 max-w-4xl no-print">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#06B6D4] text-white flex items-center justify-center shadow-[0_0_20px_rgba(124,58,237,0.35)] shrink-0">
+              <ToolIcon name={tool.icon} className="w-6 h-6" />
+            </div>
+            <div>
+              {category && (
+                <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
+                  {category.name}
+                </p>
+              )}
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
+                {tool.name}
+              </h1>
+            </div>
           </div>
-          <div>
-            {category && (
-              <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
-                {category.name}
-              </p>
-            )}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
-              {tool.name}
-            </h1>
-          </div>
+
+          <button
+            type="button"
+            onClick={() => toggleSaved(tool.slug)}
+            aria-pressed={saved}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all self-start sm:self-center shrink-0 cursor-pointer ${
+              saved
+                ? 'bg-[#FACC15] text-[#1E1B4B] shadow-[0_0_16px_rgba(250,204,21,0.4)]'
+                : 'rsb-glass-card text-[#1E1B4B] dark:text-white hover:border-[#FACC15]'
+            }`}
+          >
+            <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+            <span>{saved ? 'Saved' : 'Save Tool'}</span>
+          </button>
         </div>
         <p className="text-base leading-relaxed text-[#64748B] dark:text-indigo-200/80">
           {tool.longDescription}

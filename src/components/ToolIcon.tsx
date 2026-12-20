@@ -28,6 +28,18 @@ import {
   ArrowLeftRight,
   CalendarCheck,
   TrendingUp,
+  FlaskConical,
+  Atom,
+  TestTube2,
+  Dna,
+  SpellCheck,
+  Trophy,
+  FolderOpen,
+  SearchCheck,
+  Languages,
+  Quote,
+  Type,
+  Sigma,
 } from 'lucide-react';
 import type { ToolIconName } from '../data/tools';
 import type { ToolCategory } from '../data/categories';
@@ -56,6 +68,12 @@ const TOOL_ICON_MAP = {
   CalendarDays,
   TrendingUp,
   Calculator,
+  Atom,
+  TestTube2,
+  Dna,
+  Type,
+  Quote,
+  Sigma,
 };
 
 const CATEGORY_ICON_MAP = {
@@ -70,6 +88,15 @@ const CATEGORY_ICON_MAP = {
   GraduationCap,
   School,
   HelpCircle,
+  FlaskConical,
+  Atom,
+  TestTube2,
+  Dna,
+  SpellCheck,
+  Trophy,
+  FolderOpen,
+  SearchCheck,
+  Languages,
 };
 
 export function ToolIcon({
